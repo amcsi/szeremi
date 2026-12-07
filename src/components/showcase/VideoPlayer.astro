@@ -1,0 +1,105 @@
+---
+import { formatTimestamp, staticUrl, type ShowcaseVideo } from '../../lib/showcase';
+
+interface Props {
+  video: ShowcaseVideo;
+  url: string;
+}
+
+const { video, url } = Astro.props;
+---
+
+<div class="video-player" data-video-player>
+  <video
+    src={url}
+    poster={staticUrl(video.poster)}
+    width={video.width}
+    height={video.height}
+    controls
+    preload="none"
+    muted={video.muted}
+    playsinline
+    aria-label={video.title}
+  ></video>
+  {
+    video.chapters.length > 0 && (
+      <ol class="chapters" aria-label={`Chapters of ${video.title}`}>
+        {video.chapters.map((c) => (
+          <li>
+            <button type="button" data-start={c.start}>
+              <span class="time">{formatTimestamp(c.start)}</span>
+              <span class="feature">{c.feature}</span>
+              <span class="chip">{c.chip}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</div>
+
+<script>
+  for (const player of document.querySelectorAll<HTMLElement>('[data-video-player]')) {
+    const video = player.querySelector('video')!;
+    player.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-start]');
+      if (!button) return;
+      const start = Number(button.dataset.start);
+      // With preload="none" there is nothing to seek in yet: play() starts loading, then seek.
+      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+        video.currentTime = start;
+      } else {
+        video.addEventListener('loadedmetadata', () => (video.currentTime = start), { once: true });
+      }
+      // The element shows its own error state if the file can't load.
+      video.play().catch(() => {});
+    });
+  }
+</script>
+
+<style>
+  .video-player video {
+    display: block;
+    width: 100%;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .chapters {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .chapters button {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .chapters button:hover,
+  .chapters button:focus-visible {
+    border-color: var(--accent);
+  }
+  .time {
+    color: var(--accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .feature {
+    flex: 1;
+  }
+  .chip {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+</style>

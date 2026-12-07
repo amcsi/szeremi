@@ -12,7 +12,8 @@
     "build": "astro check && astro build && node scripts/check-dist.mjs",
     "preview": "astro preview",
     "test": "vitest run tests/unit",
-    "test:dist": "vitest run tests/dist"
+    "test:dist": "vitest run tests/dist",
+    "test:dist:media": "MEDIA_BASE_URL=https://media.szeremi.org astro build --outDir dist-media && node scripts/check-dist.mjs dist-media && vitest run tests/media-dist"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

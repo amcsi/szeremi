@@ -1,0 +1,154 @@
+---
+import { staticUrl, type ShowcaseScreenshot } from '../../lib/showcase';
+
+interface Props {
+  shots: ShowcaseScreenshot[];
+}
+
+const { shots } = Astro.props;
+---
+
+<div class="gallery" data-gallery>
+  <ul class="grid">
+    {
+      shots.map((s) => (
+        <li>
+          <button
+            type="button"
+            data-src={staticUrl(s.src)}
+            data-alt={s.alt}
+            data-caption={s.caption}
+            data-width={s.width}
+            data-height={s.height}
+            aria-label={`Enlarge: ${s.caption}`}
+          >
+            <img src={staticUrl(s.thumb)} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+          </button>
+          <p class="caption">{s.caption}</p>
+          <p class="chip">{s.chip}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <dialog aria-label="Screenshot">
+    <figure>
+      <img alt="" />
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="close" data-close>Close</button>
+  </dialog>
+</div>
+
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const dialog = gallery.querySelector('dialog')!;
+    const img = dialog.querySelector('img')!;
+    const caption = dialog.querySelector('figcaption')!;
+    let trigger: HTMLButtonElement | null = null;
+
+    gallery.querySelector('.grid')!.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-src]');
+      if (!button) return;
+      const { src, alt, caption: text, width, height } = button.dataset;
+      // Size the image before it loads so the dialog does not jump.
+      img.width = Number(width);
+      img.height = Number(height);
+      img.alt = alt ?? '';
+      img.src = src!;
+      caption.textContent = text ?? '';
+      trigger = button;
+      dialog.showModal();
+    });
+
+    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+    // A click on the dialog element itself (not its content) is a click on the backdrop.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      trigger?.focus();
+      trigger = null;
+    });
+  }
+</script>
+
+<style>
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .grid button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-media);
+    background: none;
+    cursor: zoom-in;
+  }
+  .grid button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .grid img {
+    display: block;
+    width: 100%;
+    /* One shape for every thumbnail keeps the grid rows even; the dialog shows the whole shot. */
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    box-shadow: var(--shadow);
+  }
+  .caption {
+    margin: 10px 0 0;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .chip {
+    margin: 2px 0 0;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+  dialog {
+    width: min(1200px, 100vw - 32px);
+    max-height: calc(100vh - 32px);
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-media);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+  dialog::backdrop {
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+  }
+  figure {
+    margin: 0;
+  }
+  dialog img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 140px);
+    object-fit: contain;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  .close {
+    margin-top: 12px;
+    padding: 6px 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>

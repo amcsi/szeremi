@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import EmployerChip from '../../components/showcase/EmployerChip.astro';
+import Gallery from '../../components/showcase/Gallery.astro';
+import VideoPlayer from '../../components/showcase/VideoPlayer.astro';
+import manifest from '../../data/showcase/media-manifest.json';
+import { renderInline } from '../../lib/i18n';
+import {
+  employerLabel,
+  extraFor,
+  loadShowcase,
+  projectsWithMedia,
+  screenshotsFor,
+  videoUrl,
+  videosEnabled,
+  videosFor,
+  type ShowcaseProject,
+} from '../../lib/showcase';
+
+export function getStaticPaths() {
+  return projectsWithMedia(loadShowcase(), { videosEnabled: videosEnabled() }).map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ShowcaseProject;
+}
+
+const { project } = Astro.props;
+const sc = loadShowcase();
+const extra = extraFor(project.id);
+const base = import.meta.env.MEDIA_BASE_URL;
+const videos = videosFor(sc, project.id).flatMap((video) => {
+  const url = videoUrl(video.src, base, manifest);
+  return url ? [{ video, url }] : [];
+});
+const shots = screenshotsFor(sc, project.id);
+
+const media = [videos.length > 0 && 'video', shots.length > 0 && 'screenshots'].filter(Boolean).join(' and ');
+const description = `${project.name}: ${project.tagline}. What Attila Szeremi built, with ${media}.`;
+---
+
+<Base title={project.name} description={description} path={`/work/${project.id}`} ogSlug={`work-${project.id}`}>
+  <article class="project">
+    <a class="back" href="/work">← All work</a>
+    <h1>{project.name}</h1>
+    <p class="tagline">{project.tagline}</p>
+    <EmployerChip label={`${employerLabel(sc, project)} · ${extra.years}`} />
+    <p class="owned" set:html={renderInline(extra.owned)} />
+
+    {
+      videos.length > 0 && (
+        <section aria-labelledby="video-heading">
+          <h2 id="video-heading">Video</h2>
+          {videos.map(({ video, url }) => (
+            <VideoPlayer video={video} url={url} />
+          ))}
+        </section>
+      )
+    }
+
+    {
+      shots.length > 0 && (
+        <section aria-labelledby="screenshots-heading">
+          <h2 id="screenshots-heading">Screenshots</h2>
+          <Gallery shots={shots} />
+        </section>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .project {
+    padding-block: 32px 64px;
+  }
+  .back {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  h1 {
+    margin: 16px 0 4px;
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .tagline {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+  }
+  .owned {
+    max-width: 70ch;
+    margin: 20px 0 0;
+  }
+  section {
+    margin-top: 48px;
+  }
+  h2 {
+    margin: 0 0 20px;
+    color: var(--accent);
+  }
+</style>
