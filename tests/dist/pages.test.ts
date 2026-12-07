@@ -43,6 +43,14 @@ describe('dist/404.html', () => {
     expect(root.querySelector('link[rel="canonical"]')).toBeNull();
     expect(root.querySelector('meta[property="og:url"]')).toBeNull();
   });
+  it('says Not found, then the sad line, then the links', () => {
+    const main = root.querySelector('main')!;
+    expect(main.querySelector('h1')!.text.trim()).toBe('Not found');
+    const [line, links] = main.querySelectorAll('p');
+    expect(line.text.trim()).toBe("You just hit a route that doesn't exist... the sadness.");
+    expect(line.nextElementSibling).toBe(links);
+    expect(links.querySelectorAll('a').map((a) => a.getAttribute('href'))).toEqual(['/', '/cv']);
+  });
   it('is noindex and links home and to the CV', () => {
     expect(root.querySelector('meta[name="robots"]')!.getAttribute('content')).toBe('noindex');
     const hrefs = root.querySelector('main')!.querySelectorAll('a').map((a) => a.getAttribute('href'));

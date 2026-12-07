@@ -31,7 +31,7 @@ const huBasics = getResume('hu').basics;
 export const OG_PAGES: OgPage[] = [
   { slug: 'index', title: PITCH_HEADLINE, subtitle: PITCH_LINE },
   { slug: 'about', title: 'About', subtitle: PITCH_HEADLINE },
-  { slug: 'not-found', title: 'Page not found', subtitle: PITCH_HEADLINE },
+  { slug: 'not-found', title: 'Not found', subtitle: PITCH_HEADLINE },
   { slug: 'cv', title: `${SITE_NAME} — CV`, subtitle: getResume('en').basics.label },
   { slug: 'cv-hu', title: `${huBasics.name} — Önéletrajz`, subtitle: huBasics.label, name: huBasics.name },
   ...projectPages(),
