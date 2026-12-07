@@ -20,9 +20,12 @@
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@jsonresume/schema": "~1.11.0",
+    "@resvg/resvg-js": "^2.6.2",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "astro": "~7.4.14",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
