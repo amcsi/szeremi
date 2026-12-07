@@ -4,6 +4,7 @@ publish = "dist"
 
 [build.environment]
 NODE_VERSION = "24"
+MEDIA_BASE_URL = "https://media.szeremi.org"
 
 [[redirects]]
 from = "/hu"

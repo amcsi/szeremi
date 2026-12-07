@@ -40,7 +40,7 @@ Strip metadata from any JPEG added to `public/img/` with `node scripts/strip-jpe
 
 ## Deploy
 
-Netlify runs `pnpm build` and publishes `dist/` (see `netlify.toml`, Node 24). `/hu` is a 301 redirect to `/cv/hu`, and `/work` to `/`, where the work hub lives. Set `MEDIA_BASE_URL` in the Netlify environment to enable the videos.
+Netlify runs `pnpm build` and publishes `dist/` (see `netlify.toml`, Node 24). `/hu` is a 301 redirect to `/cv/hu`, and `/work` to `/`, where the work hub lives. `netlify.toml` also sets `MEDIA_BASE_URL`, so production builds include the videos; remove it there to turn them off.
 
 ## Notes
 
