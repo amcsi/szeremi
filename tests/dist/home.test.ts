@@ -11,7 +11,6 @@ const read = (file: string) => parse(readFileSync(join(process.cwd(), 'dist', fi
 const root = read('index.html');
 const main = root.querySelector('main')!;
 const hrefs = main.querySelectorAll('a').map((a) => a.getAttribute('href'));
-const howIWork = readFileSync(join(process.cwd(), 'src/data/how-i-work.md'), 'utf8').trim();
 const basics = getResume('en').basics;
 
 describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
@@ -64,13 +63,6 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
       'Eight years on the same products: Treehouse Technology Group from 2018, then Wolf & Company from 2024.',
     );
   });
-  it('follows the How I work heading with the paragraph from how-i-work.md', () => {
-    const heading = main.querySelectorAll('h2').find((h) => h.text.trim() === 'How I work');
-    expect(heading).toBeDefined();
-    const next = heading!.nextElementSibling!;
-    expect(next.tagName).toBe('P');
-    expect(next.text.trim()).toBe(howIWork);
-  });
   it('links each personal project with its build note', () => {
     const projects = getResume('en').projects;
     for (const url of ['https://lycee-tcg.eu/', 'https://jogging.szeremi.org/', 'https://yugiohverseny.netlify.app/']) {
@@ -95,9 +87,9 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
     const cv = main.querySelectorAll('a').find((a) => a.getAttribute('href') === '/cv');
     expect(cv?.text.trim()).toBe('Full CV →');
   });
-  it('orders the sections: work, how I work, personal projects, contact', () => {
+  it('orders the sections: work, personal projects, contact', () => {
     const headings = main.querySelectorAll('h2').map((h) => h.text.trim());
-    expect(headings).toEqual(['Work', 'How I work', 'Personal projects', 'Contact']);
+    expect(headings).toEqual(['Work', 'Personal projects', 'Contact']);
   });
   it('has Person JSON-LD', () => {
     const script = root.querySelector('script[type="application/ld+json"]');

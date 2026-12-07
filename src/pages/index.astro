@@ -6,8 +6,6 @@ import PersonJsonLd from '../components/PersonJsonLd.astro';
 import ProjectCard from '../components/showcase/ProjectCard.astro';
 import VideoPlayer from '../components/showcase/VideoPlayer.astro';
 import manifest from '../data/showcase/media-manifest.json';
-import howIWork from '../data/how-i-work.md?raw';
-import { renderInline } from '../lib/i18n';
 import { getResume } from '../lib/resume';
 import {
   EMPLOYER_WORK_NAMES,
@@ -118,11 +116,6 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
     }
   </section>
 
-  <section aria-labelledby="how-heading">
-    <h2 id="how-heading">How I work</h2>
-    <p class="how" set:html={renderInline(howIWork.trim())} />
-  </section>
-
   <section aria-labelledby="personal-heading">
     <h2 id="personal-heading">Personal projects</h2>
     <PersonalProjects resume={resume} />
@@ -218,11 +211,6 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
     grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 32px;
     margin-top: 32px;
-  }
-  .how {
-    max-width: 70ch;
-    margin: 0;
-    font-size: 1.1rem;
   }
   .cv-link {
     margin: 56px 0 64px;
