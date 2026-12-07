@@ -17,6 +17,7 @@ pnpm install
 - `pnpm test:dist`: tests against the built output; run `pnpm build` first
 - `pnpm test:dist:media`: builds with `MEDIA_BASE_URL` set into `dist-media/`, then checks and tests that build
 - `pnpm preview`: serves the last build
+- `pnpm favicon`: regenerates `public/favicon.svg`, `favicon.png` and `apple-touch-icon.png` (the committed "AS" monogram); only needed after changing its design in `scripts/build-favicon.mjs`
 
 ## Environment variables
 

@@ -86,6 +86,20 @@ describe('header navigation', () => {
   });
 });
 
+describe('favicons', () => {
+  it.each(PAGES)('%s links the SVG icon, the 32px PNG and the Apple touch icon', (file) => {
+    const links = read(file)
+      .querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')
+      .map((l) => ({ rel: l.getAttribute('rel'), href: l.getAttribute('href'), type: l.getAttribute('type'), sizes: l.getAttribute('sizes') }));
+    expect(links).toEqual([
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: undefined },
+      { rel: 'icon', href: '/favicon.png', type: 'image/png', sizes: '32x32' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', type: undefined, sizes: '180x180' },
+    ]);
+    for (const { href } of links) expect(existsSync(dist(href!.slice(1))), href!).toBe(true);
+  });
+});
+
 describe('footer', () => {
   it.each(PAGES)('%s links to About and to the source', (file) => {
     const hrefs = read(file)

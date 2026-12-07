@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "test": "vitest run tests/unit",
     "test:dist": "vitest run tests/dist",
+    "favicon": "node scripts/build-favicon.mjs",
     "test:dist:media": "MEDIA_BASE_URL=https://media.szeremi.org astro build --outDir dist-media && node scripts/check-dist.mjs dist-media && vitest run tests/media-dist"
   },
   "dependencies": {
