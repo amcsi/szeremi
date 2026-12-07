@@ -89,7 +89,7 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
   }
 
   <section aria-labelledby="work-heading">
-    <h2 id="work-heading">Work</h2>
+    <h2 class="accent-underline" id="work-heading">Work</h2>
     <ul class="cards">
       {
         cards.map((card) => (
@@ -117,12 +117,12 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
   </section>
 
   <section aria-labelledby="personal-heading">
-    <h2 id="personal-heading">Personal projects</h2>
+    <h2 class="accent-underline" id="personal-heading">Personal projects</h2>
     <PersonalProjects resume={resume} />
   </section>
 
   <section aria-labelledby="contact-heading">
-    <h2 id="contact-heading">Contact</h2>
+    <h2 class="accent-underline" id="contact-heading">Contact</h2>
     <ContactLinks resume={resume} />
   </section>
 
@@ -178,9 +178,7 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
   }
   h2 {
     display: inline-block;
-    margin: 0 0 24px;
-    padding-bottom: 2px;
-    border-bottom: 4px solid var(--accent-2);
+    margin: 0 0 30px;
     font-size: 1.8rem;
   }
   h3 {

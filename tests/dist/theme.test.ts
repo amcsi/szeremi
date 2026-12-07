@@ -33,6 +33,22 @@ describe('theme tokens', () => {
     expect([...darkProps].sort()).toEqual([...lightProps].sort());
   });
 
+  it('draws accent underlines as a thin, rounded accent-to-accent-2 gradient', () => {
+    const at = css.search(/\.accent-underline:{1,2}after\s*\{/);
+    expect(at).toBeGreaterThan(-1);
+    const rule = blockAfter(css, at);
+    expect(rule).toMatch(/background(-image)?:\s*linear-gradient\(90deg,\s*var\(--accent\),\s*var\(--accent-2\)\)/);
+    const height = Number(rule.match(/(?:^|;)\s*height:\s*(\d+(?:\.\d+)?)px/)?.[1]);
+    expect(height).toBeGreaterThanOrEqual(2);
+    expect(height).toBeLessThanOrEqual(3);
+    expect(rule).toMatch(/border-radius:\s*\d+px/);
+  });
+
+  it('has no solid accent bars under headings or nav items', () => {
+    expect(css).not.toMatch(/border-bottom:\s*\d+px solid var\(--accent(-2)?\)/);
+    expect(css).not.toMatch(/text-decoration-color:\s*var\(--accent(-2)?\)/);
+  });
+
   it('does not hide horizontal overflow on body', () => {
     expect(css).not.toMatch(/overflow-x:\s*hidden/);
   });

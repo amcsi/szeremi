@@ -100,6 +100,18 @@ describe('favicons', () => {
   });
 });
 
+describe('accent underlines', () => {
+  it.each(['index.html', 'cv.html', 'cv/hu.html'])('%s underlines every section heading', (file) => {
+    const h2s = read(file).querySelectorAll('main h2');
+    expect(h2s.length).toBeGreaterThan(2);
+    for (const h2 of h2s) expect(h2.classList.contains('accent-underline'), h2.text).toBe(true);
+  });
+  it('underlines only the current nav item', () => {
+    const links = read('cv.html').querySelectorAll('header nav a');
+    expect(links.filter((a) => a.classList.contains('accent-underline')).map((a) => a.getAttribute('href'))).toEqual(['/cv']);
+  });
+});
+
 describe('footer', () => {
   it.each(PAGES)('%s links to About and to the source', (file) => {
     const hrefs = read(file)

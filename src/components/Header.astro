@@ -20,7 +20,13 @@ const current = ({ href, section }: (typeof links)[number]) =>
   <div class="container bar">
     <a class="brand" href="/">{siteName}</a>
     <nav aria-label="Main">
-      {links.map((l) => <a href={l.href} aria-current={current(l)}>{l.label}</a>)}
+      {
+        links.map((l) => (
+          <a href={l.href} aria-current={current(l)} class:list={[{ 'accent-underline': current(l) }]}>
+            {l.label}
+          </a>
+        ))
+      }
     </nav>
   </div>
 </header>
@@ -57,9 +63,5 @@ const current = ({ href, section }: (typeof links)[number]) =>
   }
   nav a[aria-current] {
     color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: var(--accent-2);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 6px;
   }
 </style>

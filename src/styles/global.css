@@ -56,6 +56,21 @@ video {
   transform: none;
 }
 
+/* Section headings and the current nav item: a thin rounded line in the photo ring's gradient. */
+.accent-underline {
+  position: relative;
+}
+.accent-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
 .container {
   width: 100%;
   max-width: 960px;
