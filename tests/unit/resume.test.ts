@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import en from '../../src/data/resume/en.json';
+import hu from '../../src/data/resume/hu.json';
 import { getResume, PERSONAL_PROJECT_ORDER, validateResume } from '../../src/lib/resume';
 
 describe('resume en.json', () => {
@@ -52,5 +53,29 @@ describe('resume en.json', () => {
   it('getResume returns the validated, memoised resume', () => {
     expect(getResume('en')).toBe(getResume('en'));
     expect(getResume('en').basics.name).toBe('Attila Szeremi');
+  });
+});
+
+describe('resume hu.json', () => {
+  it('validates', () => {
+    expect(validateResume(hu)).toEqual([]);
+  });
+
+  it('has Hungarian meta pointing back to the English CV', () => {
+    expect(hu.meta.language).toBe('hu');
+    expect(hu.meta.translations).toEqual([{ language: 'en', url: 'https://www.szeremi.org/cv' }]);
+  });
+
+  it('keeps the English work dates', () => {
+    expect(hu.work.length).toBe(en.work.length);
+    hu.work.forEach((w, i) => {
+      const e = en.work[i] as { startDate: string; endDate?: string };
+      expect(w.startDate).toBe(e.startDate);
+      expect((w as { endDate?: string }).endDate).toBe(e.endDate);
+    });
+  });
+
+  it('puts the surname first', () => {
+    expect(hu.basics.name).toBe('Szeremi Attila');
   });
 });

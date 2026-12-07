@@ -1,0 +1,280 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/jsonresume.org/master/packages/schema/schema.json",
+  "basics": {
+    "name": "Szeremi Attila",
+    "label": "Webprogramozó (backend és frontend)",
+    "image": "/img/attila-szeremi.jpg",
+    "email": "a@szeremi.org",
+    "phone": "",
+    "url": "https://www.szeremi.org",
+    "summary": "Szeremi Attila vagyok, webes backend- és frontendfejlesztéssel foglalkozom. 2007-ben egy fizetős PHP-tanfolyammal kezdtem el programozni tanulni, és ennek köszönhetően tettem dinamikussá a Dreamweaverben készült, addig statikus HTML-weboldalaimat. Az első PHP-fejlesztői munkámat 2009 nyarán, még a tanulmányaim mellett kaptam, 2012 végén pedig Londonba költöztem dolgozni.\n\nPályafutásom során mindig szenvedélyesen szerettem programozni: folyamatosan találok új utakat a fejlődésre, és naprakészen követem a legújabb webes technológiákat és gyakorlatokat. Bár backend terén több tapasztalatom van, frontendben is majdnem ugyanolyan jó vagyok, és azt is kifejezetten szívesen csinálom.",
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "amcsi",
+        "url": "https://github.com/amcsi"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "Attila Szeremi",
+        "url": "https://www.linkedin.com/in/attila-szeremi-2733b525"
+      },
+      {
+        "network": "StackOverflow",
+        "username": "Attila Szeremi",
+        "url": "http://stackoverflow.com/users/1381550/attila-szeremi"
+      },
+      {
+        "network": "Facebook",
+        "username": "amcsi",
+        "url": "https://facebook.com/amcsi"
+      },
+      {
+        "network": "Twitter",
+        "username": "amcsi_san",
+        "url": "https://twitter.com/amcsi_san"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Wolf & Company",
+      "position": "Full-stack fejlesztő és DevOps-mérnök",
+      "url": "https://wolfandco.com/",
+      "startDate": "2024-05",
+      "summary": "A Wolf & Company, P.C. vezető könyvvizsgáló és tanácsadó cég, amely könyvvizsgálati, adózási, kockázatkezelési és üzleti tanácsadási szolgáltatásokat nyújt. 1911 óta ismert iparágspecifikus megoldásairól és megbízható ügyfélkapcsolatairól.",
+      "highlights": [
+        "Egy CLI-alkalmazást egy hét alatt Laravel-webalkalmazássá építettem át a Cursor segítségével.",
+        "Széles körben használok AI-t a munka gyorsítására, a fejlesztés támogatására és a hibakeresésre.",
+        "OAuth-alapú kétfaktoros hitelesítést vezettem be egy 200–300 végpontos, nagy PHP-Laravel backendben.",
+        "Egy összetett React és Redux-Toolkit alapú projekt biztonságát TypeScripttel garantáltam.",
+        "Több környezetet kezelő Terraform-projekteket hoztam létre AWS-re, CI-jal és push-to-deploy telepítéssel.",
+        "CI-ként a Bitbucket Pipelines szolgáltatást használtam az alkalmazások buildelésére, a tesztek futtatására és a frontend S3-ra telepítésére.",
+        "Meglévő Python ETL-projekteket láttam el healthcheck-alapú monitorozással.",
+        "Adatfogadó API-t készítettem, amely atomi adatbázis-upsertekkel biztosítja a párhuzamos kérések biztonságos kezelését."
+      ]
+    },
+    {
+      "name": "Treehouse Technology Group",
+      "position": "Full-stack fejlesztő",
+      "url": "https://treehousetechgroup.com/",
+      "startDate": "2018-04",
+      "endDate": "2024-04",
+      "summary": "A Treehouse Technology Group technológiai stratégiai tanácsadással és egyedi szoftvermegoldások fejlesztésével foglalkozó cég.",
+      "highlights": [
+        "ERC-20 kriptotoken-tárcát fejlesztettem SPA-ként, Laravel/Vue alapon.",
+        "AWS frontend-szolgáltatásokat konfiguráltam S3, CloudFront és ACM (tanúsítványok) használatával.",
+        "CI-ként a Bitbucket Pipelines szolgáltatást használtam az alkalmazások buildelésére, a tesztek futtatására és a frontend S3-ra telepítésére.",
+        "Diagramokat készítettem chart.js-sel és Recharts-szal egy kórházi betegfelmérések adatait összesítő SPA-hoz.",
+        "WebSocket-alapú feladatállapot- és folyamatjelzést valósítottam meg a Pusher Channels segítségével.",
+        "Laravelt futtató szervereket üzemeltettem; a konfigurációt és a telepítést a Laravel Forge segítségével végeztem.",
+        "JWT-alapú OAuth-tokenekkel működő kétfaktoros hitelesítést valósítottam meg.",
+        "Formázott táblázatokat generáltam dinamikusan egy orvosi praxismenedzsment-szolgáltatás számára."
+      ]
+    },
+    {
+      "name": "Toptal",
+      "position": "Szabadúszó full-stack fejlesztő",
+      "url": "https://toptal.com/",
+      "startDate": "2018-04",
+      "summary": "A Toptal a legtehetségesebb szakembereket válogatja ki, hogy minőségi szabadúszó munkát végezzenek kiváló ügyfeleknek.",
+      "highlights": [
+        "Lásd fent: Treehouse Technology Group."
+      ]
+    },
+    {
+      "name": "LifeWorks",
+      "position": "Backend PHP-fejlesztő",
+      "url": "http://workangel.com/",
+      "startDate": "2015-01",
+      "endDate": "2018-12",
+      "summary": "A londoni LifeWorks (korábbi nevén WorkAngel) munkavállalói juttatási rendszert kínáló platformot fejleszt, amely játékosan, teljesítmények és kitűzők gyűjtésével erősíti a munkahelyi közösséget. Itt tanultam a legtöbbet: nagyon tehetséges és inspiráló programozó kollégák vettek körül, és a problémamegoldás sokféle megközelítésével ismerkedtem meg.",
+      "highlights": [
+        "PHP-ban fejlesztettem a JSON REST API backendjét, amelyet a webes frontend, valamint az Android- és iOS-alkalmazás használt.",
+        "ReactJS-szel és jQueryvel gazdagítottam az adminisztrációs platform frontendjét, amely egy különálló, ugyanazt az API-t használó projekt volt.",
+        "Az adminisztrációs projekt JavaScript-eszközkészletét Gulpról és Bowerről NPM-re és Webpackre migráltam.",
+        "Unit- és end-to-end teszteket írtam, hogy a platform a jövőben is biztonságosan bővíthető legyen.",
+        "Code review-kat végeztem és kaptam."
+      ]
+    },
+    {
+      "name": "NetEfficiency",
+      "position": "PHP- és JavaScript-fejlesztő",
+      "url": "http://netefficiency.co.uk/",
+      "startDate": "2012-11",
+      "endDate": "2014-11",
+      "summary": "A NetEfficiency Ltd. webfejlesztő ügynökség, az első londoni munkahelyem. Itt különböző weboldalak fejlesztéséért feleltem, többek között a Smallcharities és az Autoglass számos nemzetközi változatáért.",
+      "highlights": [
+        "PHP-val és JavaScripttel teljes, interaktív foglalási folyamatokat készítettem autóüveg-javításhoz.",
+        "Egy régi PHP-projektet ZF1-ről ZF2-re migráltam.",
+        "Az alapoktól újraírtam egy foglaláskezelő eszközt úgy, hogy teljesen független legyen a kötött foglalási folyamattól; így bővíthetővé vált, a különálló API-ját pedig több projekt is használhatta.",
+        "Egy régi foglaláskezelő adminisztrációs rendszert Bootstrapre és AngularJS-re állítottam át.",
+        "Segítettem a kollégáknak átállni az elavult SVN verziókezelőről a Gitre."
+      ]
+    },
+    {
+      "name": "Stylers Ltd.",
+      "position": "PHP- és JavaScript-fejlesztő",
+      "url": "http://stylers.hu/",
+      "startDate": "2011-04",
+      "endDate": "2012-10",
+      "summary": "A Stylers budapesti webfejlesztő ügynökség. Itt sokféle weboldalt fejlesztettem a nulláról, köztük promóciós Facebook-alkalmazásokat.",
+      "highlights": [
+        "Számos kisebb weboldalprojektet fejlesztettem PHP-ban és JavaScriptben egy saját fejlesztésű CMS-re építve, szoros határidőkkel.",
+        "A Facebook OAuth-jával és más közösségi oldalak API-jaival dolgoztam Facebook-alkalmazások készítésén és a platformunkba való integrálásán.",
+        "A CMS egyes részeit úgy refaktoráltam, hogy egy új projekt elindítása jóval kevesebb lépésből álljon.",
+        "Alaposan ismertem az egyes böngészők sajátosságait, különösen az IE7-ét."
+      ]
+    },
+    {
+      "name": "PPT Group Ltd.",
+      "position": "ExtJS-fejlesztő",
+      "url": "http://ppt.eu/",
+      "startDate": "2010-09",
+      "endDate": "2011-04",
+      "summary": "A PPT Group budapesti webfejlesztő cég, amelynek saját belső projektjei is voltak. Én a legnagyobbért feleltem közülük.",
+      "highlights": [
+        "Fél év alatt jutottam el a csekély előismerettől a profi szintű JavaScript-tudásig.",
+        "Gazdag felhasználói felületű közösségi platformot fejlesztettem ExtJS 3-mal.",
+        "Hibakereséshez mélyen beleástam magam a keretrendszer forráskódjába."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Rajongói fordítóoldal egy japán kártyajátékhoz",
+      "url": "https://lycee-tcg.eu/",
+      "summary": "Nyílt forráskódú weboldalam, Laravellel és VueJS-szel készült. A japán szövegek angolra fordításához sokat támaszkodom reguláris kifejezésekre, amelyekkel a visszatérő mintákat cserélem le.",
+      "custom": {
+        "personal": {
+          "buildNote": "Kézzel írtam Laravellel és Vue.js-szel, és évek óta karbantartom."
+        }
+      }
+    },
+    {
+      "name": "Kocogásnapló",
+      "url": "https://jogging.szeremi.org/",
+      "summary": "Nyílt forráskódú weboldal, amelyet Laravellel és VueJS-szel készítettem. Regisztráció után naponta rögzíthető, mennyit kocogott a felhasználó, az adatokból pedig összesítések készíthetők.",
+      "custom": {
+        "personal": {
+          "buildNote": "Kézzel írtam Laravellel és Vue.js-szel."
+        }
+      }
+    },
+    {
+      "name": "Yu-Gi-Oh! versenykereső",
+      "url": "https://yugiohverseny.netlify.app/",
+      "summary": "Weboldal Yu-Gi-Oh! versenyek kereséséhez.",
+      "custom": {
+        "personal": {
+          "buildNote": "React és TypeScript alapon, a Cursor segítségével készült."
+        }
+      }
+    }
+  ],
+  "skills": [
+    {
+      "name": "Webprogramozás",
+      "level": "Szakértő",
+      "keywords": [
+        "TypeScript",
+        "JavaScript",
+        "CSS",
+        "PHP"
+      ]
+    },
+    {
+      "name": "PHP-keretrendszerek",
+      "level": "Szakértő",
+      "keywords": [
+        "Laravel"
+      ]
+    },
+    {
+      "name": "JavaScript-technológiák",
+      "level": "Haladó",
+      "keywords": [
+        "Vue.js",
+        "Node.js"
+      ]
+    },
+    {
+      "name": "Adatbázisok",
+      "level": "Haladó",
+      "keywords": [
+        "MySQL",
+        "SQL Server",
+        "PostgreSQL",
+        "MongoDB"
+      ]
+    },
+    {
+      "name": "DevOps",
+      "level": "Haladó",
+      "keywords": [
+        "Terraform",
+        "AWS",
+        "Docker",
+        "Linux"
+      ]
+    },
+    {
+      "name": "Egyéb webes technológiák",
+      "level": "Haladó",
+      "keywords": [
+        "Biztonság",
+        "Git",
+        "Tesztelés"
+      ]
+    },
+    {
+      "name": "Egyéb programozási nyelvek",
+      "level": "Középhaladó",
+      "keywords": [
+        "Python"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Magyar",
+      "fluency": "anyanyelv"
+    },
+    {
+      "language": "Angol",
+      "fluency": "teljes szakmai jártasság"
+    },
+    {
+      "language": "Spanyol",
+      "fluency": "korlátozott szakmai jártasság"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Spanyol nyelv"
+    },
+    {
+      "name": "Hispán kultúra"
+    },
+    {
+      "name": "Utazás"
+    },
+    {
+      "name": "Programozás"
+    },
+    {
+      "name": "Anime"
+    }
+  ],
+  "meta": {
+    "version": "v1.11.0",
+    "lastModified": "2026-12-07T14:11:00.061Z",
+    "language": "hu",
+    "translations": [
+      {
+        "language": "en",
+        "url": "https://www.szeremi.org/cv"
+      }
+    ]
+  }
+}

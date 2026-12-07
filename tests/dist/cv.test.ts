@@ -29,8 +29,11 @@ describe('dist/cv.html', () => {
     expect(root.text).toContain('Last updated');
   });
   it('links to the Hungarian CV', () => {
-    const a = root.querySelectorAll('a').find((x) => x.getAttribute('href') === '/cv/hu');
-    expect(a?.text.trim()).toBe('Magyarul');
+    const labels = root
+      .querySelectorAll('a')
+      .filter((x) => x.getAttribute('href') === '/cv/hu')
+      .map((x) => x.text.trim());
+    expect(labels).toContain('Magyarul');
   });
   it('has Person JSON-LD', () => {
     const script = root.querySelector('script[type="application/ld+json"]');
@@ -50,5 +53,53 @@ describe('dist/cv.html', () => {
   });
   it('does not render empty contact fields', () => {
     expect(html).not.toContain('tel:');
+  });
+});
+
+const huHtml = readFileSync(join(process.cwd(), 'dist/cv/hu.html'), 'utf8');
+const huRoot = parse(huHtml);
+
+describe('dist/cv/hu.html', () => {
+  it('is Hungarian', () => {
+    expect(huRoot.querySelector('html')?.getAttribute('lang')).toBe('hu');
+  });
+  it('has the Hungarian name order in h1', () => {
+    expect(huRoot.querySelector('h1')?.text).toContain('Szeremi Attila');
+  });
+  it('labels the current role with jelenleg', () => {
+    expect(huRoot.text).toContain('jelenleg');
+  });
+  it('is indexable', () => {
+    expect(huRoot.querySelector('meta[name="robots"]') === null).toBe(true);
+  });
+});
+
+describe('CV hreflang alternates', () => {
+  const expected = [
+    { hreflang: 'en', href: 'https://www.szeremi.org/cv' },
+    { hreflang: 'hu', href: 'https://www.szeremi.org/cv/hu' },
+    { hreflang: 'x-default', href: 'https://www.szeremi.org/cv' },
+  ];
+  for (const [name, page] of [
+    ['cv.html', root],
+    ['cv/hu.html', huRoot],
+  ] as const) {
+    it(`${name} declares en, hu and x-default`, () => {
+      const links = page
+        .querySelectorAll('link[rel="alternate"][hreflang]')
+        .map((l) => ({ hreflang: l.getAttribute('hreflang'), href: l.getAttribute('href') }));
+      expect(links).toEqual(expected);
+    });
+  }
+});
+
+describe('Hungarian banner on dist/cv.html', () => {
+  it('is hidden in the static HTML and links to /cv/hu', () => {
+    const banner = root
+      .querySelectorAll('[hidden]')
+      .find((el) => el.text.includes('Magyarul is elérhető →'));
+    expect(banner).toBeDefined();
+    const link = banner!.querySelectorAll('a').find((a) => a.text.includes('Magyarul is elérhető →'));
+    expect(link?.getAttribute('href')).toBe('/cv/hu');
   });
 });

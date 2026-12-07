@@ -1,8 +1,17 @@
 ---
-// Temporary stub so the /cv/hu link resolves; Task 4 replaces it with the real Hungarian CV.
 import Base from '../../layouts/Base.astro';
+import CvPage from '../../components/cv/CvPage.astro';
+import { cvLabels } from '../../lib/i18n';
+import { CV_ALTERNATES } from '../../lib/site';
 ---
 
-<Base title="Önéletrajz" description="Önéletrajz." path="/cv/hu" lang="hu" ogSlug="cv" noindex>
-  <h1>Önéletrajz</h1>
+<Base
+  title={cvLabels.hu.title}
+  description="Szeremi Attila önéletrajza: full-stack webfejlesztő 2009 óta, Laravel, PHP, TypeScript, React és Vue."
+  path="/cv/hu"
+  lang="hu"
+  ogSlug="cv-hu"
+  alternates={CV_ALTERNATES}
+>
+  <CvPage lang="hu" />
 </Base>

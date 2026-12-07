@@ -1,0 +1,67 @@
+---
+// Suggests the Hungarian CV to visitors whose browser prefers Hungarian. Never redirects.
+// The markup ships hidden; only the script below reveals it, so it stays hidden without JS.
+---
+
+<aside class="hu-banner" lang="hu" hidden data-hu-banner>
+  <a href="/cv/hu" hreflang="hu">Magyarul is elérhető →</a>
+  <button type="button" aria-label="Bezárás" title="Bezárás" data-hu-banner-dismiss>
+    <span aria-hidden="true">×</span>
+  </button>
+</aside>
+
+<script>
+  import { dismiss, isDismissed, prefersHungarian } from '../lib/hu-banner';
+
+  function safeLocalStorage(): Storage | null {
+    try {
+      return window.localStorage;
+    } catch {
+      return null;
+    }
+  }
+
+  const banner = document.querySelector<HTMLElement>('[data-hu-banner]');
+  if (banner && prefersHungarian(navigator.languages ?? []) && !isDismissed(safeLocalStorage())) {
+    banner.hidden = false;
+    banner.querySelector('[data-hu-banner-dismiss]')?.addEventListener('click', () => {
+      banner.hidden = true;
+      dismiss(safeLocalStorage());
+    });
+  }
+</script>
+
+<style>
+  .hu-banner:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 10px 12px 10px 16px;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    border-radius: var(--radius-media);
+  }
+  a {
+    color: inherit;
+    font-weight: 700;
+  }
+  button {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  button:hover,
+  button:focus-visible {
+    background: var(--surface);
+  }
+</style>

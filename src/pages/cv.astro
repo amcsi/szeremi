@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import CvPage from '../components/cv/CvPage.astro';
+import HuBanner from '../components/HuBanner.astro';
 import PersonJsonLd from '../components/PersonJsonLd.astro';
 import { getResume } from '../lib/resume';
 import { cvLabels } from '../lib/i18n';
-import { SITE_URL } from '../lib/site';
+import { CV_ALTERNATES } from '../lib/site';
 
 const resume = getResume('en');
 ---
@@ -14,11 +15,9 @@ const resume = getResume('en');
   description="CV of Attila Szeremi, full-stack web developer since 2009: Laravel, PHP, TypeScript, React and Vue."
   path="/cv"
   ogSlug="cv"
-  alternates={[
-    { hreflang: 'en', href: `${SITE_URL}/cv` },
-    { hreflang: 'hu', href: `${SITE_URL}/cv/hu` },
-  ]}
+  alternates={CV_ALTERNATES}
 >
   <PersonJsonLd slot="head" resume={resume} />
+  <HuBanner />
   <CvPage lang="en" />
 </Base>
