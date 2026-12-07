@@ -20,8 +20,8 @@
     "years": "2019"
   },
   "digital-signage": {
-    "owned": "Built the playlist and media system largely from scratch in Laravel and Vue: the playlist builder with day scheduling, media folders, playlist subscriptions for device groups, and token-based device authentication.",
-    "years": "2019"
+    "owned": "Built the whole platform from scratch in Laravel and Vue in 2019: a media repository with folders, drag-and-drop uploads and a restorable trash, a playlist builder with day-of-week and date-range scheduling and separate draft and published versions, playlist subscriptions for device groups, and an API the hospital screens call with token-based authentication. Came back in 2022 to upgrade it to Laravel 9 and add screen regions, each with its own playlist, plus support for external links.",
+    "years": "2019–2022"
   },
   "envision": {
     "owned": "Built the Contract Log Feed from scratch (table, filters, editing, change tracking and Excel export), plus multi-sheet Excel report exports and Vue dashboard charts in the Laravel app.",
