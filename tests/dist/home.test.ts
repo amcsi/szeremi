@@ -60,7 +60,7 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
   });
   it('states the continuity line', () => {
     expect(main.text).toContain(
-      'Eight years on the same products: Treehouse Technology Group from 2018, then Wolf & Company from 2024.',
+      'Eight years on the same products, 2018–2026: first at Treehouse Technology Group, then at Wolf & Company after it acquired Treehouse in 2024.',
     );
   });
   it('links each personal project with its host and build note, in order', () => {
