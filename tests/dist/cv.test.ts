@@ -1,4 +1,3 @@
-import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'node-html-parser';
@@ -7,10 +6,8 @@ import { describe, expect, it } from 'vitest';
 const html = readFileSync(join(process.cwd(), 'dist/cv.html'), 'utf8');
 const root = parse(html);
 
-const toptalUrl = (() => {
-  const src = execSync('git show master:app/components/atoms/ToptalBadge.tsx', { encoding: 'utf8' });
-  return src.match(/href="(https:\/\/www\.toptal\.com[^"]+)"/)![1];
-})();
+// The Toptal profile link the old Next.js site's ToptalBadge used.
+const toptalUrl = 'https://www.toptal.com/developers/resume/attila-szeremi#NJPMyL';
 
 describe('dist/cv.html', () => {
   it('is English', () => {
