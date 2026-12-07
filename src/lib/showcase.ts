@@ -75,9 +75,16 @@ export type ShowcaseVideo = z.infer<typeof videoSchema>;
 export type ShowcaseScreenshot = z.infer<typeof screenshotSchema>;
 export type ReelId = 'mix-all' | 'mix-ttg' | 'mix-wolf';
 
-// Showcase employer keys mapped to the employer names used in resume.json `work[].name`.
-export const EMPLOYER_WORK_NAMES: Record<string, string> = {
+// Showcase employer keys spelled out in full, for headings such as the homepage mix reels.
+export const EMPLOYER_NAMES: Record<string, string> = {
   ttg: 'Treehouse Technology Group',
+  wolf: 'Wolf & Company',
+};
+
+// The resume.json `work[].name` each showcase employer's projects are listed under. Wolf & Company
+// acquired TTG and the CV shows the whole run as one role, so both keys point at that entry.
+export const EMPLOYER_WORK_NAMES: Record<string, string> = {
+  ttg: 'Wolf & Company',
   wolf: 'Wolf & Company',
 };
 
@@ -104,6 +111,10 @@ export function projectsWithMedia(sc: Showcase, opts: { videosEnabled: boolean }
   return sc.projects.filter(
     (p) => screenshotsFor(sc, p.id).length > 0 || (opts.videosEnabled && videosFor(sc, p.id).length > 0),
   );
+}
+
+export function projectsForWork(projects: ShowcaseProject[], workName: string): ShowcaseProject[] {
+  return projects.filter((p) => p.employers.some((key) => EMPLOYER_WORK_NAMES[key] === workName));
 }
 
 export function reel(sc: Showcase, id: ReelId): ShowcaseVideo | undefined {

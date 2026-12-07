@@ -121,16 +121,10 @@ const workLinks = (entry: HTMLElement) =>
     .filter((h) => h?.startsWith('/work/'));
 
 describe('CV entries link to the showcase', () => {
-  it('links the Wolf & Company entry to its projects in dist/cv.html', () => {
+  it('links the one Wolf & Company entry to every TTG and Wolf project that has a page', () => {
     expect(workLinks(workEntry('cv.html', 'Wolf & Company'))).toEqual([
       '/work/insightout',
       '/work/insightout-mission-control',
-      '/work/channel-dynamics',
-    ]);
-  });
-  it('links the Treehouse entry to its projects that have a page', () => {
-    expect(workLinks(workEntry('cv.html', 'Treehouse Technology Group'))).toEqual([
-      '/work/insightout',
       '/work/sentrics',
       '/work/channel-dynamics',
       '/work/allentek-analytics',
@@ -140,7 +134,7 @@ describe('CV entries link to the showcase', () => {
     ]);
   });
   it('adds no showcase links to other employers', () => {
-    expect(workLinks(workEntry('cv.html', 'Toptal'))).toEqual([]);
+    expect(workLinks(workEntry('cv.html', 'LifeWorks'))).toEqual([]);
   });
   it('labels the links in English on /cv and in Hungarian on /cv/hu', () => {
     expect(workEntry('cv.html', 'Wolf & Company').text).toContain('Project showcase:');

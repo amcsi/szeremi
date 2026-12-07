@@ -19,11 +19,42 @@ describe('dist/cv.html', () => {
   it('has the name in h1', () => {
     expect(root.querySelector('h1')?.text).toContain('Attila Szeremi');
   });
-  it('lists Wolf & Company before Treehouse Technology Group', () => {
-    const wolf = html.indexOf('Wolf &amp; Company');
-    const tree = html.indexOf('Treehouse Technology Group');
-    expect(wolf).toBeGreaterThan(-1);
-    expect(tree).toBeGreaterThan(wolf);
+  it('shows TTG and Toptal as a note on the one Wolf & Company entry', () => {
+    const jobs = root.querySelectorAll('article.work');
+    expect(jobs.map((j) => j.querySelector('h3')?.text.trim())).toEqual([
+      'Wolf & Company',
+      'LifeWorks',
+      'Net Efficiency Ltd',
+      'Stylers Group',
+      'PPT Consulting',
+      'Ingatlannet.hu',
+    ]);
+    const note = jobs[0].querySelector('.note')!;
+    expect(note.text).toBe('Formerly Treehouse Technology Group; engagement began via Toptal.');
+    expect(note.querySelectorAll('a').map((a) => a.getAttribute('href'))).toEqual([
+      'https://treehousetechgroup.com/',
+      'https://toptal.com/',
+    ]);
+    expect(jobs[0].text).toContain('May 2018 – Oct 2026');
+    expect(jobs[0].text).toContain('Full-time · Budapest, Hungary · Remote');
+  });
+  it('shows the Wolf & Company bullets under their sub-headings', () => {
+    const wolf = root.querySelector('article.work')!;
+    expect(wolf.querySelectorAll('h4').map((h) => h.text.trim())).toEqual([
+      'Data & platform',
+      'Front-end & product',
+      'Backend, auth & infrastructure',
+    ]);
+    expect(wolf.querySelectorAll('ul').map((u) => u.querySelectorAll('li').length)).toEqual([3, 4, 3]);
+  });
+  it('lists technologies per role', () => {
+    const lifeworks = root.querySelectorAll('article.work')[1];
+    expect(lifeworks.querySelector('.tech')?.text).toBe(
+      'Technologies: PHP, Zend Framework 2+, TDD, PHPUnit, ReactJS, MongoDB, Vagrant',
+    );
+  });
+  it('shows the location under the headline', () => {
+    expect(root.querySelector('.intro .location')?.text).toBe('Budapest, Hungary (remote / hybrid)');
   });
   it('shows Last updated, with a space before the date', () => {
     expect(root.text).toMatch(/Last updated: [A-Z][a-z]+ \d{1,2}, \d{4}/);
@@ -71,8 +102,16 @@ describe('dist/cv/hu.html', () => {
   it('has the Hungarian name order in h1', () => {
     expect(huRoot.querySelector('h1')?.text).toContain('Szeremi Attila');
   });
-  it('labels the current role with jelenleg', () => {
-    expect(huRoot.text).toContain('jelenleg');
+  it('uses Hungarian dates, labels and location', () => {
+    const wolf = huRoot.querySelector('article.work')!;
+    expect(wolf.text).toContain('2018. máj. – 2026. okt.');
+    expect(wolf.querySelectorAll('h4').map((h) => h.text.trim())).toEqual([
+      'Adat és platform',
+      'Frontend és termék',
+      'Backend, hitelesítés és infrastruktúra',
+    ]);
+    expect(huRoot.querySelectorAll('article.work')[1].querySelector('.tech')?.text).toMatch(/^Technológiák: PHP,/);
+    expect(huRoot.querySelector('.intro .location')?.text).toBe('Budapest, Magyarország (távmunka / hibrid)');
   });
   it('is indexable', () => {
     expect(huRoot.querySelector('meta[name="robots"]') === null).toBe(true);

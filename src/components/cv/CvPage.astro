@@ -6,7 +6,7 @@ import WorkEntry from './WorkEntry.astro';
 import ProjectEntry from './ProjectEntry.astro';
 import SkillGroup from './SkillGroup.astro';
 import ToptalBadge from '../ToptalBadge.astro';
-import { EMPLOYER_WORK_NAMES, loadShowcase, projectsWithMedia, videosEnabled } from '../../lib/showcase';
+import { loadShowcase, projectsForWork, projectsWithMedia, videosEnabled } from '../../lib/showcase';
 
 interface Props {
   lang: Lang;
@@ -24,14 +24,8 @@ const contacts = [
 const paragraphs = basics.summary.split(/\n{2,}/);
 const location = formatLocation(basics.location, basics.custom?.workMode, lang);
 
-// Showcase projects that have a /work page, keyed by the resume.json employer name.
+// Showcase projects that have a /work page; each CV entry links back to its own.
 const showcaseProjects = projectsWithMedia(loadShowcase(), { videosEnabled: videosEnabled() });
-const projectsByEmployer = new Map(
-  Object.entries(EMPLOYER_WORK_NAMES).map(([key, name]) => [
-    name,
-    showcaseProjects.filter((p) => p.employers.includes(key)),
-  ]),
-);
 ---
 
 <article class="cv">
@@ -61,7 +55,7 @@ const projectsByEmployer = new Map(
     <h2 class="accent-underline">{labels.work}</h2>
     {
       resume.work.map((job) => {
-        const projects = projectsByEmployer.get(job.name) ?? [];
+        const projects = projectsForWork(showcaseProjects, job.name);
         return (
           <WorkEntry job={job} lang={lang}>
             {projects.length > 0 && (

@@ -4,11 +4,13 @@ import { describe, expect, it } from 'vitest';
 import manifest from '../../src/data/showcase/media-manifest.json';
 import { getResume } from '../../src/lib/resume';
 import {
+  EMPLOYER_NAMES,
   EMPLOYER_WORK_NAMES,
   employerLabel,
   extraFor,
   formatTimestamp,
   loadShowcase,
+  projectsForWork,
   projectsWithMedia,
   reel,
   screenshotsFor,
@@ -118,10 +120,35 @@ describe('extraFor', () => {
 describe('EMPLOYER_WORK_NAMES', () => {
   it('covers every showcase employer and matches CV employer names', () => {
     expect(Object.keys(EMPLOYER_WORK_NAMES).sort()).toEqual(Object.keys(sc.employers).sort());
-    const workNames = getResume('en').work.map((w) => w.name);
-    for (const name of Object.values(EMPLOYER_WORK_NAMES)) {
-      expect(workNames).toContain(name);
+    for (const lang of ['en', 'hu'] as const) {
+      const workNames = getResume(lang).work.map((w) => w.name);
+      for (const name of Object.values(EMPLOYER_WORK_NAMES)) {
+        expect(workNames).toContain(name);
+      }
     }
+  });
+
+  it('folds TTG into the Wolf & Company entry, which the CV shows as one role', () => {
+    expect(EMPLOYER_WORK_NAMES).toEqual({ ttg: 'Wolf & Company', wolf: 'Wolf & Company' });
+  });
+});
+
+describe('EMPLOYER_NAMES', () => {
+  it('spells out every showcase employer for headings', () => {
+    expect(EMPLOYER_NAMES).toEqual({ ttg: 'Treehouse Technology Group', wolf: 'Wolf & Company' });
+    expect(Object.keys(EMPLOYER_NAMES).sort()).toEqual(Object.keys(sc.employers).sort());
+  });
+});
+
+describe('projectsForWork', () => {
+  const withMedia = projectsWithMedia(sc, { videosEnabled: true });
+
+  it('lists TTG and Wolf projects once each, in showcase.json order, under Wolf & Company', () => {
+    expect(projectsForWork(withMedia, 'Wolf & Company').map((p) => p.id)).toEqual(ids(true));
+  });
+
+  it('lists nothing under other employers', () => {
+    expect(projectsForWork(withMedia, 'LifeWorks')).toEqual([]);
   });
 });
 
