@@ -1,0 +1,11 @@
+[build]
+command = "pnpm build"
+publish = "dist"
+
+[build.environment]
+NODE_VERSION = "24"
+
+[[redirects]]
+from = "/hu"
+to = "/cv/hu"
+status = 301

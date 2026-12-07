@@ -1,0 +1,46 @@
+---
+import { SITE_NAME } from '../lib/site';
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/">{SITE_NAME}</a>
+    <nav aria-label="Main">
+      <a href="/work">Work</a>
+      <a href="/cv">CV</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-block: 16px;
+  }
+  .brand {
+    color: var(--text);
+    font-weight: var(--heading-weight);
+    font-size: 1.15rem;
+    text-decoration: none;
+  }
+  nav {
+    display: flex;
+    gap: 20px;
+  }
+  nav a {
+    color: var(--text-muted);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--accent);
+  }
+</style>

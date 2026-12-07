@@ -1,0 +1,29 @@
+{
+  "name": "szeremi",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build && node scripts/check-dist.mjs",
+    "preview": "astro preview",
+    "test": "vitest run tests/unit",
+    "test:dist": "vitest run tests/dist"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "astro": "~7.4.14",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "cookie": "^2.0.2",
+    "node-html-parser": "^9.0.14",
+    "vitest": "^5.1.2"
+  }
+}
