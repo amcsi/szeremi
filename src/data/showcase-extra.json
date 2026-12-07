@@ -28,7 +28,7 @@
     "years": "2018–2020"
   },
   "obxcoin": {
-    "owned": "Worked on the Vue.js front end of the wallet: guest redirects, balance refresh, amount validation and the logout flow.",
+    "owned": "Built the whole Vue front end from scratch: sign-up and login, wallet creation with a key backup warning, the balance page with a coin/USD toggle, sending with amount validation and a USD estimate, receiving by QR code, and transaction history, all responsive down to small phones.",
     "years": "2018"
   },
   "ici": {
