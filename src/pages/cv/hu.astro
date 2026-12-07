@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CvPage from '../../components/cv/CvPage.astro';
 import { cvLabels } from '../../lib/i18n';
+import { getResume } from '../../lib/resume';
 import { CV_ALTERNATES } from '../../lib/site';
 ---
 
@@ -12,6 +13,7 @@ import { CV_ALTERNATES } from '../../lib/site';
   lang="hu"
   ogSlug="cv-hu"
   alternates={CV_ALTERNATES}
+  siteName={getResume('hu').basics.name}
 >
   <CvPage lang="hu" />
 </Base>

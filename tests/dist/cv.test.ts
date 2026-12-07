@@ -72,6 +72,12 @@ describe('dist/cv/hu.html', () => {
   it('is indexable', () => {
     expect(huRoot.querySelector('meta[name="robots"]') === null).toBe(true);
   });
+  it('uses the Hungarian name order in the title, og:title and og:site_name', () => {
+    expect(huRoot.querySelector('title')!.text).toBe('Önéletrajz · Szeremi Attila');
+    expect(huRoot.querySelector('meta[property="og:title"]')!.getAttribute('content')).toBe('Önéletrajz · Szeremi Attila');
+    expect(huRoot.querySelector('meta[property="og:site_name"]')!.getAttribute('content')).toBe('Szeremi Attila');
+    expect(huHtml).not.toContain('Attila Szeremi');
+  });
 });
 
 describe('CV hreflang alternates', () => {

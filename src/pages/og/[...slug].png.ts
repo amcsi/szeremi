@@ -8,6 +8,6 @@ export const getStaticPaths = (() =>
 
 export const GET: APIRoute<{ page: OgPage }> = async ({ props: { page } }) => {
   const image = page.imageFile ? readFileSync(join(process.cwd(), 'public', page.imageFile)) : undefined;
-  const png = await renderOgPng({ title: page.title, subtitle: page.subtitle, image });
+  const png = await renderOgPng({ title: page.title, subtitle: page.subtitle, name: page.name, image });
   return new Response(png, { headers: { 'Content-Type': 'image/png' } });
 };

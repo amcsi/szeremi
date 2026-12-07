@@ -13,6 +13,8 @@ interface Props {
   alternates?: { hreflang: string; href: string }[];
   noindex?: boolean;
   showHeader?: boolean;
+  /** Name in the title suffix and og:site_name; /cv/hu passes the Hungarian name order. */
+  siteName?: string;
 }
 
 const {
@@ -24,9 +26,10 @@ const {
   alternates = [],
   noindex = false,
   showHeader = true,
+  siteName = SITE_NAME,
 } = Astro.props;
 
-const fullTitle = path === '/' ? SITE_NAME : `${title} · ${SITE_NAME}`;
+const fullTitle = path === '/' ? siteName : `${title} · ${siteName}`;
 const canonical = path === '/' ? SITE_URL : SITE_URL + path;
 const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
 ---
@@ -38,20 +41,25 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={lang === 'hu' ? 'hu_HU' : 'en_GB'} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <slot name="head" />
   </head>
   <body>
-    {showHeader && <Header />}
+    {showHeader && <Header siteName={siteName} />}
     <main class="container">
       <slot />
     </main>

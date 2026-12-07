@@ -41,11 +41,25 @@ describe('dist/about.html', () => {
 
 describe('dist/404.html', () => {
   const root = read('404.html');
+  it('declares no canonical URL or og:url', () => {
+    expect(root.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(root.querySelector('meta[property="og:url"]')).toBeNull();
+  });
   it('is noindex and links home and to /work', () => {
     expect(root.querySelector('meta[name="robots"]')!.getAttribute('content')).toBe('noindex');
     const hrefs = root.querySelector('main')!.querySelectorAll('a').map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('/');
     expect(hrefs).toContain('/work');
+  });
+});
+
+describe('robots.txt', () => {
+  it('allows crawling and points at the sitemap index', () => {
+    const lines = readFileSync(dist('robots.txt'), 'utf8').split('\n').map((l) => l.trim());
+    expect(lines).toContain('User-agent: *');
+    expect(lines).toContain('Allow: /');
+    expect(lines).toContain('Sitemap: https://www.szeremi.org/sitemap-index.xml');
+    expect(existsSync(dist('sitemap-index.xml'))).toBe(true);
   });
 });
 

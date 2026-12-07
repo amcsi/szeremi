@@ -1,8 +1,15 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import satori from 'satori';
 import { describe, expect, it, vi } from 'vitest';
 import { OG_PAGES, renderOgPng } from '../../src/lib/og';
 import { loadShowcase, projectsWithMedia } from '../../src/lib/showcase';
+
+// The real satori, wrapped so tests can inspect the element tree it was given.
+vi.mock('satori', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('satori')>();
+  return { default: vi.fn(actual.default) };
+});
 
 const PNG_SIGNATURE = [0x89, 0x50, 0x4e, 0x47];
 
@@ -19,6 +26,14 @@ describe('renderOgPng', () => {
     expect([...png.slice(0, 4)]).toEqual(PNG_SIGNATURE);
     expect(pngSize(png)).toEqual({ width: 1200, height: 630 });
     expect(loadAdditionalAsset).not.toHaveBeenCalled();
+  });
+  it('puts the given name in the header, defaulting to the site name', async () => {
+    const tree = () => JSON.stringify(vi.mocked(satori).mock.lastCall![0]);
+    await renderOgPng({ title: 'T', subtitle: 'S' });
+    expect(tree()).toContain('"Attila Szeremi"');
+    await renderOgPng({ title: 'T', subtitle: 'S', name: 'Szeremi Attila' });
+    expect(tree()).toContain('"Szeremi Attila"');
+    expect(tree()).not.toContain('Attila Szeremi');
   });
 });
 
@@ -38,6 +53,9 @@ describe('OG_PAGES', () => {
   });
   it('titles the Hungarian CV in Hungarian', () => {
     expect(OG_PAGES.find((p) => p.slug === 'cv-hu')?.title).toBe('Szeremi Attila — Önéletrajz');
+  });
+  it('uses the Hungarian name order in the Hungarian CV header', () => {
+    expect(OG_PAGES.find((p) => p.slug === 'cv-hu')?.name).toBe('Szeremi Attila');
   });
   it('gives every project an image that exists under public/', () => {
     for (const page of OG_PAGES.filter((p) => p.slug.startsWith('work-'))) {

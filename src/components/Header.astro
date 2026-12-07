@@ -1,10 +1,15 @@
 ---
 import { SITE_NAME } from '../lib/site';
+
+interface Props {
+  siteName?: string;
+}
+const { siteName = SITE_NAME } = Astro.props;
 ---
 
 <header class="site-header">
   <div class="container bar">
-    <a class="brand" href="/">{SITE_NAME}</a>
+    <a class="brand" href="/">{siteName}</a>
     <nav aria-label="Main">
       <a href="/work">Work</a>
       <a href="/cv">CV</a>

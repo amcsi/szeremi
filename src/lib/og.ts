@@ -11,6 +11,8 @@ export interface OgPage {
   slug: string;
   title: string;
   subtitle: string;
+  /** Name in the image header; defaults to SITE_NAME. */
+  name?: string;
   /** Path under public/, as served (e.g. /showcase/media/shots/x.webp). */
   imageFile?: string;
 }
@@ -24,6 +26,8 @@ function projectPages(): OgPage[] {
   });
 }
 
+const huBasics = getResume('hu').basics;
+
 export const OG_PAGES: OgPage[] = [
   { slug: 'index', title: PITCH_HEADLINE, subtitle: PITCH_LINE },
   { slug: 'about', title: 'About', subtitle: PITCH_HEADLINE },
@@ -34,7 +38,7 @@ export const OG_PAGES: OgPage[] = [
     subtitle: 'Eight years of client projects for Treehouse Technology Group and Wolf & Company.',
   },
   { slug: 'cv', title: `${SITE_NAME} — CV`, subtitle: getResume('en').basics.label },
-  { slug: 'cv-hu', title: 'Szeremi Attila — Önéletrajz', subtitle: getResume('hu').basics.label },
+  { slug: 'cv-hu', title: `${huBasics.name} — Önéletrajz`, subtitle: huBasics.label, name: huBasics.name },
   ...projectPages(),
 ];
 
@@ -110,6 +114,7 @@ const h = (type: string, style: Record<string, unknown>, children?: unknown, ext
 export async function renderOgPng(opts: {
   title: string;
   subtitle: string;
+  name?: string;
   image?: Uint8Array;
   loadAdditionalAsset?: SatoriOptions['loadAdditionalAsset'];
 }): Promise<Uint8Array<ArrayBuffer>> {
@@ -133,7 +138,7 @@ export async function renderOgPng(opts: {
       }),
     ),
     h('div', { display: 'flex', flexDirection: 'column', marginLeft: 24 }, [
-      h('div', { fontSize: 34, fontWeight: 800, color: C.accent, lineHeight: 1.1 }, SITE_NAME),
+      h('div', { fontSize: 34, fontWeight: 800, color: C.accent, lineHeight: 1.1 }, opts.name ?? SITE_NAME),
       h('div', { fontSize: 24, color: C.textMuted, marginTop: 4 }, 'szeremi.org'),
     ]),
   ]);
