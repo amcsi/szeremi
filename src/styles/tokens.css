@@ -5,6 +5,9 @@
   --text-muted: #5d5878;
   --accent: #7b5cff;
   --accent-2: #ff8a5b;
+  /* The accents are for decoration; text uses these darker shades, which meet WCAG AA (4.5:1). */
+  --accent-text: #6a48f5;
+  --accent-2-text: #b8471c;
   --border: #e4e0f5;
   --chip-bg: #efeaff;
   --chip-text: #4a2fd1;
@@ -23,6 +26,8 @@
     --text-muted: #b0aacb;
     --accent: #9a82ff;
     --accent-2: #ff9d78;
+    --accent-text: #9a82ff;
+    --accent-2-text: #ff9d78;
     --border: #2e2a47;
     --chip-bg: #2a2450;
     --chip-text: #cfc4ff;
