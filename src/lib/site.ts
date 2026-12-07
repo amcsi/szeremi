@@ -2,7 +2,7 @@ export const SITE_URL = 'https://www.szeremi.org';
 export const SITE_NAME = 'Attila Szeremi';
 export const PITCH_HEADLINE = 'Full-stack web developer since 2009.';
 export const PITCH_LINE =
-  'Today I build with AI at full speed, and 15+ years of experience is what keeps it shippable.';
+  '15+ years in PHP and JavaScript, eight of them owning long-lived production systems in Laravel and React.';
 
 /** hreflang alternates shared by /cv and /cv/hu. */
 export const CV_ALTERNATES = [

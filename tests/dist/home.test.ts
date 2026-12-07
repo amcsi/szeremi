@@ -19,6 +19,12 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
     expect(root.querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://www.szeremi.org');
     expect(root.querySelector('title')!.text).toBe('Attila Szeremi');
   });
+  it('has a plain, factual description that does not mention AI', () => {
+    const desc = root.querySelector('meta[name="description"]')!.getAttribute('content')!;
+    expect(desc).toMatch(/^Attila Szeremi, full-stack web developer since 2009/);
+    expect(desc).toContain('Laravel and React');
+    expect(desc).not.toMatch(/\bAI\b/);
+  });
   it('has the pitch headline as h1 and the pitch line', () => {
     expect(root.querySelectorAll('h1')).toHaveLength(1);
     expect(root.querySelector('h1')!.text.trim()).toBe(PITCH_HEADLINE);
