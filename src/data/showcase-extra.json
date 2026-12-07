@@ -1,0 +1,38 @@
+{
+  "insightout": {
+    "owned": "Worked across the Laravel API and React front end for six years. Built the visual chart editor, the chart JSON editor, the Magic Chart Starter, report writebacks, two-factor authentication, live WebSocket updates in the Active Table data grid, global search, and the chat UI of the AI data assistant (a colleague built the sidebar it sits in).",
+    "years": "2020–2026"
+  },
+  "insightout-mission-control": {
+    "owned": "Built the two-way JSON diff and the promotion status UI for promoting tenant configuration between environments, and sped up promotions by caching related tables.",
+    "years": "2025"
+  },
+  "sentrics": {
+    "owned": "Built front-end features of the React reporting app: the dark theme and responsive alarm dashboards, the COVID-19 contact-tracing wizard, and disease case management with exposures and direct contacts. Also built the per-facility feature flags that switched these features on.",
+    "years": "2019–2022"
+  },
+  "channel-dynamics": {
+    "owned": "Worked on the React front end and Laravel API from 2019 to 2025: the admin control panel, the report editor, KPI pages, ElasticSearch report search, ticker symbol-change tracking, scheduled report publishing and readership statistics.",
+    "years": "2019–2025"
+  },
+  "allentek-analytics": {
+    "owned": "Replaced placeholder data with real aggregated data on the Experience, Efficiency, Education and Patient Satisfaction dashboards, building the Laravel aggregation and the Vue and TypeScript filters and charts.",
+    "years": "2019"
+  },
+  "digital-signage": {
+    "owned": "Built the playlist and media system largely from scratch in Laravel and Vue: the playlist builder with day scheduling, media folders, playlist subscriptions for device groups, and token-based device authentication.",
+    "years": "2019"
+  },
+  "envision": {
+    "owned": "Built the Contract Log Feed from scratch (table, filters, editing, change tracking and Excel export), plus multi-sheet Excel report exports and Vue dashboard charts in the Laravel app.",
+    "years": "2018–2020"
+  },
+  "obxcoin": {
+    "owned": "Worked on the Vue.js front end of the wallet: guest redirects, balance refresh, amount validation and the logout flow.",
+    "years": "2018"
+  },
+  "ici": {
+    "owned": "Built the travel insurance quote and purchase flow in Laravel and TypeScript: the GeoBlue carrier integration, the multi-page quote, address and payment steps, and the AWS infrastructure in Terraform.",
+    "years": "2023–2024"
+  }
+}

@@ -1,0 +1,998 @@
+{
+ "version": 1,
+ "employers": {
+  "ttg": {
+   "name": "TTG"
+  },
+  "wolf": {
+   "name": "Wolf & Co"
+  }
+ },
+ "projects": [
+  {
+   "id": "insightout",
+   "name": "InsightOut",
+   "tagline": "Multi-tenant BI & analytics platform",
+   "employers": [
+    "ttg",
+    "wolf"
+   ]
+  },
+  {
+   "id": "insightout-mission-control",
+   "name": "InsightOut Mission Control",
+   "tagline": "Tenant promotion tool",
+   "employers": [
+    "wolf"
+   ]
+  },
+  {
+   "id": "sentrics",
+   "name": "Sentrics Reporting",
+   "tagline": "Senior-care alarms, case management & contact tracing",
+   "employers": [
+    "ttg"
+   ]
+  },
+  {
+   "id": "channel-dynamics",
+   "name": "Channel Dynamics",
+   "tagline": "Equity research portal",
+   "employers": [
+    "ttg",
+    "wolf"
+   ]
+  },
+  {
+   "id": "allentek-analytics",
+   "name": "AllenTek Analytics",
+   "tagline": "Hospital patient-experience analytics",
+   "employers": [
+    "ttg"
+   ]
+  },
+  {
+   "id": "digital-signage",
+   "name": "AllenTek Digital Signage",
+   "tagline": "Playlists for in-hospital screens",
+   "employers": [
+    "ttg"
+   ]
+  },
+  {
+   "id": "envision",
+   "name": "Envision",
+   "tagline": "Physician staffing & recruiting reports",
+   "employers": [
+    "ttg"
+   ]
+  },
+  {
+   "id": "obxcoin",
+   "name": "OBXcoin",
+   "tagline": "ERC-20 crypto wallet",
+   "employers": [
+    "ttg"
+   ]
+  },
+  {
+   "id": "ici",
+   "name": "ICI",
+   "tagline": "Travel insurance quote & purchase flow",
+   "employers": [
+    "ttg"
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "mix-all",
+   "kind": "mix",
+   "title": "Work showcase",
+   "project": null,
+   "employer": null,
+   "projects": [
+    "insightout",
+    "sentrics",
+    "channel-dynamics",
+    "digital-signage"
+   ],
+   "src": "media/videos/mix-all.mp4",
+   "poster": "media/videos/mix-all.webp",
+   "width": 1920,
+   "height": 1080,
+   "duration": 74.9,
+   "muted": true,
+   "chapters": [
+    {
+     "start": 0.0,
+     "project": "insightout",
+     "feature": "Multi-tenant BI & analytics platform",
+     "chip": "TTG & Wolf · 2020–26",
+     "employer": "both"
+    },
+    {
+     "start": 5.7,
+     "project": "insightout",
+     "feature": "Visual chart editor (built from scratch)",
+     "chip": "TTG · 2022",
+     "employer": "ttg"
+    },
+    {
+     "start": 16.2,
+     "project": "insightout",
+     "feature": "Writebacks: edit warehouse data from a report",
+     "chip": "TTG · 2022",
+     "employer": "ttg"
+    },
+    {
+     "start": 27.0,
+     "project": "insightout",
+     "feature": "Live-updating data grid over WebSockets",
+     "chip": "Wolf & Co · 2024",
+     "employer": "wolf"
+    },
+    {
+     "start": 37.0,
+     "project": "insightout",
+     "feature": "AI data assistant chat",
+     "chip": "Wolf & Co · 2025",
+     "employer": "wolf"
+    },
+    {
+     "start": 45.8,
+     "project": "sentrics",
+     "feature": "COVID-19 contact tracing",
+     "chip": "TTG · 2020",
+     "employer": "ttg"
+    },
+    {
+     "start": 53.47,
+     "project": "channel-dynamics",
+     "feature": "Ticker symbol-change tracking",
+     "chip": "TTG · 2023",
+     "employer": "ttg"
+    },
+    {
+     "start": 64.9,
+     "project": "digital-signage",
+     "feature": "Device groups & playlist subscriptions",
+     "chip": "TTG · 2019",
+     "employer": "ttg"
+    }
+   ]
+  },
+  {
+   "id": "mix-ttg",
+   "kind": "mix",
+   "title": "TTG showcase",
+   "project": null,
+   "employer": "ttg",
+   "projects": [
+    "insightout",
+    "sentrics",
+    "channel-dynamics",
+    "digital-signage"
+   ],
+   "src": "media/videos/mix-ttg.mp4",
+   "poster": "media/videos/mix-ttg.webp",
+   "width": 1920,
+   "height": 1080,
+   "duration": 86.2,
+   "muted": true,
+   "chapters": [
+    {
+     "start": 0.0,
+     "project": "insightout",
+     "feature": "Writebacks: edit warehouse data from a report",
+     "chip": "TTG · 2022",
+     "employer": "ttg"
+    },
+    {
+     "start": 10.8,
+     "project": "insightout",
+     "feature": "Visual chart editor (built from scratch)",
+     "chip": "TTG · 2022",
+     "employer": "ttg"
+    },
+    {
+     "start": 21.3,
+     "project": "insightout",
+     "feature": "Magic Chart Starter: a chart in three steps",
+     "chip": "TTG · 2022",
+     "employer": "ttg"
+    },
+    {
+     "start": 29.7,
+     "project": "sentrics",
+     "feature": "COVID-19 contact tracing",
+     "chip": "TTG · 2020",
+     "employer": "ttg"
+    },
+    {
+     "start": 37.37,
+     "project": "sentrics",
+     "feature": "Disease case management & exposures",
+     "chip": "TTG · 2020",
+     "employer": "ttg"
+    },
+    {
+     "start": 44.73,
+     "project": "sentrics",
+     "feature": "Engage360 repairs & TV engagement dashboards",
+     "chip": "TTG · 2021",
+     "employer": "ttg"
+    },
+    {
+     "start": 52.73,
+     "project": "channel-dynamics",
+     "feature": "Ticker symbol-change tracking",
+     "chip": "TTG · 2023",
+     "employer": "ttg"
+    },
+    {
+     "start": 64.16,
+     "project": "channel-dynamics",
+     "feature": "Admin control panel: customers, teams, users",
+     "chip": "TTG · 2019",
+     "employer": "ttg"
+    },
+    {
+     "start": 72.16,
+     "project": "digital-signage",
+     "feature": "Device groups & playlist subscriptions",
+     "chip": "TTG · 2019",
+     "employer": "ttg"
+    }
+   ]
+  },
+  {
+   "id": "mix-wolf",
+   "kind": "mix",
+   "title": "Wolf & Co showcase",
+   "project": null,
+   "employer": "wolf",
+   "projects": [
+    "insightout",
+    "channel-dynamics"
+   ],
+   "src": "media/videos/mix-wolf.mp4",
+   "poster": "media/videos/mix-wolf.webp",
+   "width": 1920,
+   "height": 1080,
+   "duration": 55.5,
+   "muted": true,
+   "chapters": [
+    {
+     "start": 0.0,
+     "project": "insightout",
+     "feature": "Multi-tenant BI & analytics platform",
+     "chip": "TTG & Wolf · 2020–26",
+     "employer": "both"
+    },
+    {
+     "start": 5.7,
+     "project": "insightout",
+     "feature": "AI data assistant chat",
+     "chip": "Wolf & Co · 2025",
+     "employer": "wolf"
+    },
+    {
+     "start": 22.7,
+     "project": "insightout",
+     "feature": "Live-updating data grid over WebSockets",
+     "chip": "Wolf & Co · 2024",
+     "employer": "wolf"
+    },
+    {
+     "start": 32.7,
+     "project": "insightout",
+     "feature": "Data grid: attachments, checkboxes, row editing",
+     "chip": "Wolf & Co · 2024",
+     "employer": "wolf"
+    },
+    {
+     "start": 42.0,
+     "project": "insightout",
+     "feature": "Global search",
+     "chip": "Wolf & Co · 2025",
+     "employer": "wolf"
+    },
+    {
+     "start": 50.0,
+     "project": "channel-dynamics",
+     "feature": "Release schedule",
+     "chip": "Wolf & Co · 2024",
+     "employer": "wolf"
+    }
+   ]
+  },
+  {
+   "id": "insightout",
+   "kind": "project",
+   "title": "InsightOut",
+   "project": "insightout",
+   "employer": null,
+   "projects": [
+    "insightout"
+   ],
+   "src": "media/videos/insightout.mp4",
+   "poster": "media/videos/insightout.webp",
+   "width": 1920,
+   "height": 1080,
+   "duration": 86.3,
+   "muted": true,
+   "chapters": [
+    {
+     "start": 0.0,
+     "project": "insightout",
+     "feature": "Multi-tenant BI & analytics platform",
+     "chip": "TTG & Wolf · 2020–26",
+     "employer": "both"
+    },
+    {
+     "start": 5.7,
+     "project": "insightout",
+     "feature": "Visual chart editor (built from scratch)",
+     "chip": "TTG · 2022",
+     "employer": "ttg"
+    },
+    {
+     "start": 16.2,
+     "project": "insightout",
+     "feature": "Chart JSON editor with autocomplete",
+     "chip": "TTG · 2022",
+     "employer": "ttg"
+    },
+    {
+     "start": 24.66,
+     "project": "insightout",
+     "feature": "Magic Chart Starter: a chart in three steps",
+     "chip": "TTG · 2022",
+     "employer": "ttg"
+    },
+    {
+     "start": 33.06,
+     "project": "insightout",
+     "feature": "Visualization version history",
+     "chip": "TTG · 2023",
+     "employer": "ttg"
+    },
+    {
+     "start": 38.86,
+     "project": "insightout",
+     "feature": "Writebacks: edit warehouse data from a report",
+     "chip": "TTG · 2022",
+     "employer": "ttg"
+    },
+    {
+     "start": 49.66,
+     "project": "insightout",
+     "feature": "Live-updating data grid over WebSockets",
+     "chip": "Wolf & Co · 2024",
+     "employer": "wolf"
+    },
+    {
+     "start": 57.66,
+     "project": "insightout",
+     "feature": "Data grid: attachments, checkboxes, row editing",
+     "chip": "Wolf & Co · 2024",
+     "employer": "wolf"
+    },
+    {
+     "start": 66.96,
+     "project": "insightout",
+     "feature": "AI data assistant chat",
+     "chip": "Wolf & Co · 2025",
+     "employer": "wolf"
+    },
+    {
+     "start": 78.29,
+     "project": "insightout",
+     "feature": "Global search",
+     "chip": "Wolf & Co · 2025",
+     "employer": "wolf"
+    }
+   ]
+  },
+  {
+   "id": "sentrics",
+   "kind": "project",
+   "title": "Sentrics Reporting",
+   "project": "sentrics",
+   "employer": null,
+   "projects": [
+    "sentrics"
+   ],
+   "src": "media/videos/sentrics.mp4",
+   "poster": "media/videos/sentrics.webp",
+   "width": 1920,
+   "height": 1080,
+   "duration": 37.8,
+   "muted": true,
+   "chapters": [
+    {
+     "start": 0.0,
+     "project": "sentrics",
+     "feature": "COVID-19 contact tracing",
+     "chip": "TTG · 2020",
+     "employer": "ttg"
+    },
+    {
+     "start": 10.07,
+     "project": "sentrics",
+     "feature": "Disease case management & exposures",
+     "chip": "TTG · 2020",
+     "employer": "ttg"
+    },
+    {
+     "start": 23.43,
+     "project": "sentrics",
+     "feature": "Engage360 repairs & TV engagement dashboards",
+     "chip": "TTG · 2021",
+     "employer": "ttg"
+    },
+    {
+     "start": 31.43,
+     "project": "sentrics",
+     "feature": "Alarm events with filters",
+     "chip": "TTG · 2020",
+     "employer": "ttg"
+    }
+   ]
+  },
+  {
+   "id": "channel-dynamics",
+   "kind": "project",
+   "title": "Channel Dynamics",
+   "project": "channel-dynamics",
+   "employer": null,
+   "projects": [
+    "channel-dynamics"
+   ],
+   "src": "media/videos/channel-dynamics.mp4",
+   "poster": "media/videos/channel-dynamics.webp",
+   "width": 1920,
+   "height": 1080,
+   "duration": 29.2,
+   "muted": true,
+   "chapters": [
+    {
+     "start": 0.0,
+     "project": "channel-dynamics",
+     "feature": "KPIs and tickers by sector",
+     "chip": "TTG · 2020",
+     "employer": "ttg"
+    },
+    {
+     "start": 4.3,
+     "project": "channel-dynamics",
+     "feature": "Ticker symbol-change tracking",
+     "chip": "TTG · 2023",
+     "employer": "ttg"
+    },
+    {
+     "start": 15.73,
+     "project": "channel-dynamics",
+     "feature": "Admin control panel: customers, teams, users",
+     "chip": "TTG · 2019",
+     "employer": "ttg"
+    },
+    {
+     "start": 23.73,
+     "project": "channel-dynamics",
+     "feature": "Release schedule",
+     "chip": "Wolf & Co · 2024",
+     "employer": "wolf"
+    }
+   ]
+  },
+  {
+   "id": "digital-signage",
+   "kind": "project",
+   "title": "AllenTek Digital Signage",
+   "project": "digital-signage",
+   "employer": null,
+   "projects": [
+    "digital-signage"
+   ],
+   "src": "media/videos/digital-signage.mp4",
+   "poster": "media/videos/digital-signage.webp",
+   "width": 1920,
+   "height": 1080,
+   "duration": 14.0,
+   "muted": true,
+   "chapters": [
+    {
+     "start": 0.0,
+     "project": "digital-signage",
+     "feature": "Device groups & playlist subscriptions",
+     "chip": "TTG · 2019",
+     "employer": "ttg"
+    }
+   ]
+  },
+  {
+   "id": "ici",
+   "kind": "project",
+   "title": "ICI",
+   "project": "ici",
+   "employer": null,
+   "projects": [
+    "ici"
+   ],
+   "src": "media/videos/ici.mp4",
+   "poster": "media/videos/ici.webp",
+   "width": 1920,
+   "height": 1080,
+   "duration": 10.2,
+   "muted": true,
+   "chapters": [
+    {
+     "start": 0.0,
+     "project": "ici",
+     "feature": "Travel insurance quote & purchase flow",
+     "chip": "TTG · 2023",
+     "employer": "ttg"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "id": "insightout-sales-dashboard-kpi-rings-sales-and-funnel-chart",
+   "project": "insightout",
+   "caption": "Sales dashboard: KPI rings, sales and funnel charts",
+   "chip": "TTG · 2020",
+   "employer": "ttg",
+   "year": 2020,
+   "src": "media/shots/insightout-sales-dashboard-kpi-rings-sales-and-funnel-chart.webp",
+   "thumb": "media/shots/insightout-sales-dashboard-kpi-rings-sales-and-funnel-chart-thumb.webp",
+   "width": 1920,
+   "height": 949,
+   "alt": "InsightOut: Sales dashboard: KPI rings, sales and funnel charts"
+  },
+  {
+   "id": "insightout-campaign-dashboard-combo-chart-and-conversions-b",
+   "project": "insightout",
+   "caption": "Campaign dashboard: combo chart and conversions by device",
+   "chip": "TTG · 2021",
+   "employer": "ttg",
+   "year": 2021,
+   "src": "media/shots/insightout-campaign-dashboard-combo-chart-and-conversions-b.webp",
+   "thumb": "media/shots/insightout-campaign-dashboard-combo-chart-and-conversions-b-thumb.webp",
+   "width": 1920,
+   "height": 936,
+   "alt": "InsightOut: Campaign dashboard: combo chart and conversions by device"
+  },
+  {
+   "id": "insightout-campaign-kpis-and-weekly-impressions",
+   "project": "insightout",
+   "caption": "Campaign KPIs and weekly impressions",
+   "chip": "TTG · 2021",
+   "employer": "ttg",
+   "year": 2021,
+   "src": "media/shots/insightout-campaign-kpis-and-weekly-impressions.webp",
+   "thumb": "media/shots/insightout-campaign-kpis-and-weekly-impressions-thumb.webp",
+   "width": 1920,
+   "height": 975,
+   "alt": "InsightOut: Campaign KPIs and weekly impressions"
+  },
+  {
+   "id": "insightout-chart-code-editor-with-live-preview",
+   "project": "insightout",
+   "caption": "Chart code editor with live preview",
+   "chip": "TTG · 2023",
+   "employer": "ttg",
+   "year": 2023,
+   "src": "media/shots/insightout-chart-code-editor-with-live-preview.webp",
+   "thumb": "media/shots/insightout-chart-code-editor-with-live-preview-thumb.webp",
+   "width": 1920,
+   "height": 947,
+   "alt": "InsightOut: Chart code editor with live preview"
+  },
+  {
+   "id": "insightout-planning-dashboard-with-range-filters",
+   "project": "insightout",
+   "caption": "Planning dashboard with range filters",
+   "chip": "TTG · 2023",
+   "employer": "ttg",
+   "year": 2023,
+   "src": "media/shots/insightout-planning-dashboard-with-range-filters.webp",
+   "thumb": "media/shots/insightout-planning-dashboard-with-range-filters-thumb.webp",
+   "width": 1903,
+   "height": 744,
+   "alt": "InsightOut: Planning dashboard with range filters"
+  },
+  {
+   "id": "insightout-etl-configuration-with-webhook-triggers",
+   "project": "insightout",
+   "caption": "ETL configuration with webhook triggers",
+   "chip": "Wolf & Co · 2024",
+   "employer": "wolf",
+   "year": 2024,
+   "src": "media/shots/insightout-etl-configuration-with-webhook-triggers.webp",
+   "thumb": "media/shots/insightout-etl-configuration-with-webhook-triggers-thumb.webp",
+   "width": 1826,
+   "height": 571,
+   "alt": "InsightOut: ETL configuration with webhook triggers"
+  },
+  {
+   "id": "insightout-scheduled-report-emails",
+   "project": "insightout",
+   "caption": "Scheduled report emails",
+   "chip": "Wolf & Co · 2025",
+   "employer": "wolf",
+   "year": 2025,
+   "src": "media/shots/insightout-scheduled-report-emails.webp",
+   "thumb": "media/shots/insightout-scheduled-report-emails-thumb.webp",
+   "width": 1810,
+   "height": 453,
+   "alt": "InsightOut: Scheduled report emails"
+  },
+  {
+   "id": "insightout-mission-control-promote-configuration-between-environments",
+   "project": "insightout-mission-control",
+   "caption": "Promote configuration between environments",
+   "chip": "Wolf & Co · 2025",
+   "employer": "wolf",
+   "year": 2025,
+   "src": "media/shots/insightout-mission-control-promote-configuration-between-environments.webp",
+   "thumb": "media/shots/insightout-mission-control-promote-configuration-between-environments-thumb.webp",
+   "width": 1552,
+   "height": 734,
+   "alt": "InsightOut Mission Control: Promote configuration between environments"
+  },
+  {
+   "id": "insightout-mission-control-entity-promotion-between-environments",
+   "project": "insightout-mission-control",
+   "caption": "Entity promotion between environments",
+   "chip": "Wolf & Co · 2025",
+   "employer": "wolf",
+   "year": 2025,
+   "src": "media/shots/insightout-mission-control-entity-promotion-between-environments.webp",
+   "thumb": "media/shots/insightout-mission-control-entity-promotion-between-environments-thumb.webp",
+   "width": 1056,
+   "height": 930,
+   "alt": "InsightOut Mission Control: Entity promotion between environments"
+  },
+  {
+   "id": "insightout-mission-control-property-level-diff-before-promoting",
+   "project": "insightout-mission-control",
+   "caption": "Property-level diff before promoting",
+   "chip": "Wolf & Co · 2025",
+   "employer": "wolf",
+   "year": 2025,
+   "src": "media/shots/insightout-mission-control-property-level-diff-before-promoting.webp",
+   "thumb": "media/shots/insightout-mission-control-property-level-diff-before-promoting-thumb.webp",
+   "width": 818,
+   "height": 609,
+   "alt": "InsightOut Mission Control: Property-level diff before promoting"
+  },
+  {
+   "id": "channel-dynamics-latest-research-reports-by-sector",
+   "project": "channel-dynamics",
+   "caption": "Latest research reports by sector",
+   "chip": "TTG · 2022",
+   "employer": "ttg",
+   "year": 2022,
+   "src": "media/shots/channel-dynamics-latest-research-reports-by-sector.webp",
+   "thumb": "media/shots/channel-dynamics-latest-research-reports-by-sector-thumb.webp",
+   "width": 1920,
+   "height": 952,
+   "alt": "Channel Dynamics: Latest research reports by sector"
+  },
+  {
+   "id": "channel-dynamics-reports-with-sentiment-and-earnings-scorecards",
+   "project": "channel-dynamics",
+   "caption": "Reports with sentiment and earnings scorecards",
+   "chip": "TTG · 2023",
+   "employer": "ttg",
+   "year": 2023,
+   "src": "media/shots/channel-dynamics-reports-with-sentiment-and-earnings-scorecards.webp",
+   "thumb": "media/shots/channel-dynamics-reports-with-sentiment-and-earnings-scorecards-thumb.webp",
+   "width": 1920,
+   "height": 1080,
+   "alt": "Channel Dynamics: Reports with sentiment and earnings scorecards"
+  },
+  {
+   "id": "channel-dynamics-report-editor-tickers-summary-sentiment",
+   "project": "channel-dynamics",
+   "caption": "Report editor: tickers, summary, sentiment",
+   "chip": "TTG · 2022",
+   "employer": "ttg",
+   "year": 2022,
+   "src": "media/shots/channel-dynamics-report-editor-tickers-summary-sentiment.webp",
+   "thumb": "media/shots/channel-dynamics-report-editor-tickers-summary-sentiment-thumb.webp",
+   "width": 1903,
+   "height": 952,
+   "alt": "Channel Dynamics: Report editor: tickers, summary, sentiment"
+  },
+  {
+   "id": "channel-dynamics-kpi-page-sectors-sub-segments-channels-and-kpis",
+   "project": "channel-dynamics",
+   "caption": "KPI page: sectors, sub-segments, channels and KPIs",
+   "chip": "TTG · 2020",
+   "employer": "ttg",
+   "year": 2020,
+   "src": "media/shots/channel-dynamics-kpi-page-sectors-sub-segments-channels-and-kpis.webp",
+   "thumb": "media/shots/channel-dynamics-kpi-page-sectors-sub-segments-channels-and-kpis-thumb.webp",
+   "width": 1920,
+   "height": 925,
+   "alt": "Channel Dynamics: KPI page: sectors, sub-segments, channels and KPIs"
+  },
+  {
+   "id": "channel-dynamics-company-profiles",
+   "project": "channel-dynamics",
+   "caption": "Company profiles",
+   "chip": "TTG · 2020",
+   "employer": "ttg",
+   "year": 2020,
+   "src": "media/shots/channel-dynamics-company-profiles.webp",
+   "thumb": "media/shots/channel-dynamics-company-profiles-thumb.webp",
+   "width": 1920,
+   "height": 976,
+   "alt": "Channel Dynamics: Company profiles"
+  },
+  {
+   "id": "channel-dynamics-thematic-podcasts",
+   "project": "channel-dynamics",
+   "caption": "Thematic podcasts",
+   "chip": "TTG · 2022",
+   "employer": "ttg",
+   "year": 2022,
+   "src": "media/shots/channel-dynamics-thematic-podcasts.webp",
+   "thumb": "media/shots/channel-dynamics-thematic-podcasts-thumb.webp",
+   "width": 1920,
+   "height": 934,
+   "alt": "Channel Dynamics: Thematic podcasts"
+  },
+  {
+   "id": "channel-dynamics-readership-analytics-unique-reads-by-customer-ty",
+   "project": "channel-dynamics",
+   "caption": "Readership analytics: unique reads by customer type",
+   "chip": "Wolf & Co · 2024",
+   "employer": "wolf",
+   "year": 2024,
+   "src": "media/shots/channel-dynamics-readership-analytics-unique-reads-by-customer-ty.webp",
+   "thumb": "media/shots/channel-dynamics-readership-analytics-unique-reads-by-customer-ty-thumb.webp",
+   "width": 1819,
+   "height": 676,
+   "alt": "Channel Dynamics: Readership analytics: unique reads by customer type"
+  },
+  {
+   "id": "digital-signage-playlist-builder-with-per-day-scheduling",
+   "project": "digital-signage",
+   "caption": "Playlist builder with per-day scheduling",
+   "chip": "TTG · 2019",
+   "employer": "ttg",
+   "year": 2019,
+   "src": "media/shots/digital-signage-playlist-builder-with-per-day-scheduling.webp",
+   "thumb": "media/shots/digital-signage-playlist-builder-with-per-day-scheduling-thumb.webp",
+   "width": 1845,
+   "height": 862,
+   "alt": "AllenTek Digital Signage: Playlist builder with per-day scheduling"
+  },
+  {
+   "id": "digital-signage-media-repository-with-folders",
+   "project": "digital-signage",
+   "caption": "Media repository with folders",
+   "chip": "TTG · 2019",
+   "employer": "ttg",
+   "year": 2019,
+   "src": "media/shots/digital-signage-media-repository-with-folders.webp",
+   "thumb": "media/shots/digital-signage-media-repository-with-folders-thumb.webp",
+   "width": 1920,
+   "height": 949,
+   "alt": "AllenTek Digital Signage: Media repository with folders"
+  },
+  {
+   "id": "digital-signage-subscribe-a-playlist-to-device-groups",
+   "project": "digital-signage",
+   "caption": "Subscribe a playlist to device groups",
+   "chip": "TTG · 2019",
+   "employer": "ttg",
+   "year": 2019,
+   "src": "media/shots/digital-signage-subscribe-a-playlist-to-device-groups.webp",
+   "thumb": "media/shots/digital-signage-subscribe-a-playlist-to-device-groups-thumb.webp",
+   "width": 1920,
+   "height": 977,
+   "alt": "AllenTek Digital Signage: Subscribe a playlist to device groups"
+  },
+  {
+   "id": "allentek-analytics-patient-satisfaction-dashboard",
+   "project": "allentek-analytics",
+   "caption": "Patient satisfaction dashboard",
+   "chip": "TTG · 2019",
+   "employer": "ttg",
+   "year": 2019,
+   "src": "media/shots/allentek-analytics-patient-satisfaction-dashboard.webp",
+   "thumb": "media/shots/allentek-analytics-patient-satisfaction-dashboard-thumb.webp",
+   "width": 1920,
+   "height": 978,
+   "alt": "AllenTek Analytics: Patient satisfaction dashboard"
+  },
+  {
+   "id": "allentek-analytics-quality-metrics-against-cms-benchmarks",
+   "project": "allentek-analytics",
+   "caption": "Quality metrics against CMS benchmarks",
+   "chip": "TTG · 2019",
+   "employer": "ttg",
+   "year": 2019,
+   "src": "media/shots/allentek-analytics-quality-metrics-against-cms-benchmarks.webp",
+   "thumb": "media/shots/allentek-analytics-quality-metrics-against-cms-benchmarks-thumb.webp",
+   "width": 1920,
+   "height": 976,
+   "alt": "AllenTek Analytics: Quality metrics against CMS benchmarks"
+  },
+  {
+   "id": "allentek-analytics-patient-education-dashboard",
+   "project": "allentek-analytics",
+   "caption": "Patient education dashboard",
+   "chip": "TTG · 2019",
+   "employer": "ttg",
+   "year": 2019,
+   "src": "media/shots/allentek-analytics-patient-education-dashboard.webp",
+   "thumb": "media/shots/allentek-analytics-patient-education-dashboard-thumb.webp",
+   "width": 1920,
+   "height": 976,
+   "alt": "AllenTek Analytics: Patient education dashboard"
+  },
+  {
+   "id": "allentek-analytics-patient-requests-word-cloud-and-trends",
+   "project": "allentek-analytics",
+   "caption": "Patient requests: word cloud and trends",
+   "chip": "TTG · 2019",
+   "employer": "ttg",
+   "year": 2019,
+   "src": "media/shots/allentek-analytics-patient-requests-word-cloud-and-trends.webp",
+   "thumb": "media/shots/allentek-analytics-patient-requests-word-cloud-and-trends-thumb.webp",
+   "width": 1920,
+   "height": 949,
+   "alt": "AllenTek Analytics: Patient requests: word cloud and trends"
+  },
+  {
+   "id": "envision-physician-recruiting-dashboard",
+   "project": "envision",
+   "caption": "Physician recruiting dashboard",
+   "chip": "TTG · 2019",
+   "employer": "ttg",
+   "year": 2019,
+   "src": "media/shots/envision-physician-recruiting-dashboard.webp",
+   "thumb": "media/shots/envision-physician-recruiting-dashboard-thumb.webp",
+   "width": 1920,
+   "height": 977,
+   "alt": "Envision: Physician recruiting dashboard"
+  },
+  {
+   "id": "envision-contract-log-with-inline-filters",
+   "project": "envision",
+   "caption": "Contract log with inline filters",
+   "chip": "TTG · 2019",
+   "employer": "ttg",
+   "year": 2019,
+   "src": "media/shots/envision-contract-log-with-inline-filters.webp",
+   "thumb": "media/shots/envision-contract-log-with-inline-filters-thumb.webp",
+   "width": 1920,
+   "height": 976,
+   "alt": "Envision: Contract log with inline filters"
+  },
+  {
+   "id": "obxcoin-wallet-balance-send-and-receive",
+   "project": "obxcoin",
+   "caption": "Wallet balance, send and receive",
+   "chip": "TTG · 2018",
+   "employer": "ttg",
+   "year": 2018,
+   "src": "media/shots/obxcoin-wallet-balance-send-and-receive.webp",
+   "thumb": "media/shots/obxcoin-wallet-balance-send-and-receive-thumb.webp",
+   "width": 1920,
+   "height": 960,
+   "alt": "OBXcoin: Wallet balance, send and receive"
+  },
+  {
+   "id": "obxcoin-wallet-login",
+   "project": "obxcoin",
+   "caption": "Wallet login",
+   "chip": "TTG · 2018",
+   "employer": "ttg",
+   "year": 2018,
+   "src": "media/shots/obxcoin-wallet-login.webp",
+   "thumb": "media/shots/obxcoin-wallet-login-thumb.webp",
+   "width": 1178,
+   "height": 987,
+   "alt": "OBXcoin: Wallet login"
+  },
+  {
+   "id": "obxcoin-key-backup-warning-on-account-creation",
+   "project": "obxcoin",
+   "caption": "Key backup warning on account creation",
+   "chip": "TTG · 2018",
+   "employer": "ttg",
+   "year": 2018,
+   "src": "media/shots/obxcoin-key-backup-warning-on-account-creation.webp",
+   "thumb": "media/shots/obxcoin-key-backup-warning-on-account-creation-thumb.webp",
+   "width": 1500,
+   "height": 987,
+   "alt": "OBXcoin: Key backup warning on account creation"
+  },
+  {
+   "id": "sentrics-ensure360-alarm-dashboard",
+   "project": "sentrics",
+   "caption": "Ensure360 alarm dashboard",
+   "chip": "TTG · 2020",
+   "employer": "ttg",
+   "year": 2020,
+   "src": "media/shots/sentrics-ensure360-alarm-dashboard.webp",
+   "thumb": "media/shots/sentrics-ensure360-alarm-dashboard-thumb.webp",
+   "width": 1920,
+   "height": 976,
+   "alt": "Sentrics Reporting: Ensure360 alarm dashboard"
+  },
+  {
+   "id": "sentrics-alarm-detail-with-response-timeline",
+   "project": "sentrics",
+   "caption": "Alarm detail with response timeline",
+   "chip": "TTG · 2020",
+   "employer": "ttg",
+   "year": 2020,
+   "src": "media/shots/sentrics-alarm-detail-with-response-timeline.webp",
+   "thumb": "media/shots/sentrics-alarm-detail-with-response-timeline-thumb.webp",
+   "width": 1920,
+   "height": 949,
+   "alt": "Sentrics Reporting: Alarm detail with response timeline"
+  },
+  {
+   "id": "sentrics-covid-19-case-management-dashboard",
+   "project": "sentrics",
+   "caption": "COVID-19 case management dashboard",
+   "chip": "TTG · 2020",
+   "employer": "ttg",
+   "year": 2020,
+   "src": "media/shots/sentrics-covid-19-case-management-dashboard.webp",
+   "thumb": "media/shots/sentrics-covid-19-case-management-dashboard-thumb.webp",
+   "width": 1920,
+   "height": 976,
+   "alt": "Sentrics Reporting: COVID-19 case management dashboard"
+  },
+  {
+   "id": "sentrics-edit-positive-case",
+   "project": "sentrics",
+   "caption": "Edit positive case",
+   "chip": "TTG · 2020",
+   "employer": "ttg",
+   "year": 2020,
+   "src": "media/shots/sentrics-edit-positive-case.webp",
+   "thumb": "media/shots/sentrics-edit-positive-case-thumb.webp",
+   "width": 1920,
+   "height": 976,
+   "alt": "Sentrics Reporting: Edit positive case"
+  },
+  {
+   "id": "sentrics-contact-tracing-quick-filters",
+   "project": "sentrics",
+   "caption": "Contact tracing: quick filters",
+   "chip": "TTG · 2020",
+   "employer": "ttg",
+   "year": 2020,
+   "src": "media/shots/sentrics-contact-tracing-quick-filters.webp",
+   "thumb": "media/shots/sentrics-contact-tracing-quick-filters-thumb.webp",
+   "width": 1920,
+   "height": 584,
+   "alt": "Sentrics Reporting: Contact tracing: quick filters"
+  },
+  {
+   "id": "sentrics-contact-tracing-direct-contacts-and-dwell-time",
+   "project": "sentrics",
+   "caption": "Contact tracing: direct contacts and dwell time",
+   "chip": "TTG · 2020",
+   "employer": "ttg",
+   "year": 2020,
+   "src": "media/shots/sentrics-contact-tracing-direct-contacts-and-dwell-time.webp",
+   "thumb": "media/shots/sentrics-contact-tracing-direct-contacts-and-dwell-time-thumb.webp",
+   "width": 1920,
+   "height": 951,
+   "alt": "Sentrics Reporting: Contact tracing: direct contacts and dwell time"
+  }
+ ]
+}
