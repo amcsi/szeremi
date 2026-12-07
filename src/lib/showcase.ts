@@ -117,7 +117,8 @@ export function videoUrl(
 ): string | null {
   if (!base) return null;
   if (!manifest[src]) throw new Error(`No media-manifest.json hash for ${src}; run scripts/sync-showcase.mjs`);
-  return `${base}/showcase/${src}?v=${manifest[src]}`;
+  // MEDIA_BASE_URL is typed by hand; a trailing slash would make R2 keys start with '/'.
+  return `${base.replace(/\/+$/, '')}/showcase/${src}?v=${manifest[src]}`;
 }
 
 export function staticUrl(src: string): string {

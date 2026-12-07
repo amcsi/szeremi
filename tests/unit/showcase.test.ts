@@ -76,6 +76,12 @@ describe('videoUrl', () => {
     expect(url).toMatch(/^https:\/\/media\.example\/showcase\/media\/videos\/ici\.mp4\?v=[0-9a-f]{8}$/);
   });
 
+  it('ignores trailing slashes on the media base', () => {
+    const expected = videoUrl('media/videos/ici.mp4', 'https://media.example', m);
+    expect(videoUrl('media/videos/ici.mp4', 'https://media.example/', m)).toBe(expected);
+    expect(videoUrl('media/videos/ici.mp4', 'https://media.example//', m)).toBe(expected);
+  });
+
   it('has a manifest entry for every video', () => {
     expect(Object.keys(m).sort()).toEqual(sc.videos.map((v) => v.src).sort());
   });
