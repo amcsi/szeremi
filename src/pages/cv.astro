@@ -1,7 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
+import CvPage from '../components/cv/CvPage.astro';
+import PersonJsonLd from '../components/PersonJsonLd.astro';
+import { getResume } from '../lib/resume';
+import { cvLabels } from '../lib/i18n';
+import { SITE_URL } from '../lib/site';
+
+const resume = getResume('en');
 ---
 
-<Base title="Cv" description="Cv placeholder." path="/cv" ogSlug="index">
-  <h1>Cv</h1>
+<Base
+  title={cvLabels.en.title}
+  description="CV of Attila Szeremi, full-stack web developer since 2009: Laravel, PHP, TypeScript, React and Vue."
+  path="/cv"
+  ogSlug="cv"
+  alternates={[
+    { hreflang: 'en', href: `${SITE_URL}/cv` },
+    { hreflang: 'hu', href: `${SITE_URL}/cv/hu` },
+  ]}
+>
+  <PersonJsonLd slot="head" resume={resume} />
+  <CvPage lang="en" />
 </Base>

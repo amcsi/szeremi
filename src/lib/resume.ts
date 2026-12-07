@@ -13,6 +13,7 @@ const siteSchema = z.object({
     label: z.string().min(1),
     image: z.string().min(1),
     email: z.string().min(1),
+    phone: z.string().optional(),
     url: z.string().min(1),
     summary: z.string().min(1),
     profiles: z.array(

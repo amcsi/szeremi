@@ -1,0 +1,37 @@
+---
+import type { Resume } from '../../lib/resume';
+
+interface Props {
+  project: Resume['projects'][number];
+}
+const { project } = Astro.props;
+const note = project.custom?.personal?.buildNote;
+---
+
+<article class="project">
+  <h3><a href={project.url}>{project.name}</a></h3>
+  <p>{project.summary}</p>
+  {note && <p class="note">{note}</p>}
+</article>
+
+<style>
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-media);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  h3 {
+    margin: 0 0 4px;
+    font-size: 1.15rem;
+  }
+  p {
+    margin: 4px 0;
+  }
+  .note {
+    color: var(--accent-2);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+</style>

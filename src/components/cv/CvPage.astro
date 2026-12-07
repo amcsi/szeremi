@@ -1,0 +1,154 @@
+---
+import type { Lang } from '../../lib/resume';
+import { getResume } from '../../lib/resume';
+import { cvLabels, formatFullDate } from '../../lib/i18n';
+import WorkEntry from './WorkEntry.astro';
+import ProjectEntry from './ProjectEntry.astro';
+import SkillGroup from './SkillGroup.astro';
+import ToptalBadge from '../ToptalBadge.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const resume = getResume(lang);
+const { basics } = resume;
+const labels = cvLabels[lang];
+const otherHref = lang === 'en' ? '/cv/hu' : '/cv';
+const contacts = [
+  basics.email && { label: basics.email, href: `mailto:${basics.email}` },
+  basics.phone && { label: basics.phone, href: `tel:${basics.phone.replace(/\s+/g, '')}` },
+  ...basics.profiles.map((p) => ({ label: p.network, href: p.url })),
+].filter((c): c is { label: string; href: string } => Boolean(c));
+const paragraphs = basics.summary.split(/\n{2,}/);
+---
+
+<article class="cv">
+  <header class="intro">
+    <img src={basics.image} alt={basics.name} width="140" height="140" />
+    <div>
+      <h1>{basics.name}</h1>
+      <p class="label">{basics.label}</p>
+      <ul class="contacts">
+        {contacts.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+      </ul>
+      <p class="meta">
+        <a class="switch" href={otherHref} hreflang={lang === 'en' ? 'hu' : 'en'}>{labels.otherLanguage}</a>
+        <span>
+          {labels.lastUpdated}:
+          <time datetime={resume.meta.lastModified}>{formatFullDate(resume.meta.lastModified, lang)}</time>
+        </span>
+      </p>
+    </div>
+  </header>
+
+  <section class="summary">
+    {paragraphs.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section>
+    <h2>{labels.work}</h2>
+    {resume.work.map((job) => <WorkEntry job={job} lang={lang} />)}
+  </section>
+
+  <section>
+    <h2>{labels.projects}</h2>
+    {resume.projects.map((project) => <ProjectEntry project={project} />)}
+  </section>
+
+  <section>
+    <h2>{labels.skills}</h2>
+    {resume.skills.map((group) => <SkillGroup group={group} />)}
+  </section>
+
+  <div class="two-col">
+    <section>
+      <h2>{labels.languages}</h2>
+      <ul class="plain">
+        {resume.languages.map((l) => <li><strong>{l.language}</strong> – {l.fluency}</li>)}
+      </ul>
+    </section>
+    <section>
+      <h2>{labels.interests}</h2>
+      <ul class="plain">
+        {resume.interests.map((i) => <li>{i.name}</li>)}
+      </ul>
+    </section>
+  </div>
+
+  <ToptalBadge />
+</article>
+
+<style>
+  .cv {
+    padding-block: 32px 48px;
+  }
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+  }
+  .intro img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border: 4px solid var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: 2.5rem;
+  }
+  .label {
+    margin: 4px 0 8px;
+    color: var(--accent-2);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .switch {
+    font-weight: 600;
+  }
+  h2 {
+    margin: 40px 0 16px;
+    font-size: 1.6rem;
+    border-bottom: 3px solid var(--accent-2);
+    display: inline-block;
+    padding-bottom: 2px;
+  }
+  .summary {
+    margin-top: 24px;
+    max-width: 70ch;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0 32px;
+  }
+  .plain {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .plain li {
+    margin-bottom: 4px;
+  }
+  .cv :global(.badge-wrap) {
+    margin-top: 48px;
+  }
+</style>

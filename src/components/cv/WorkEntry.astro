@@ -1,0 +1,74 @@
+---
+import type { Resume } from '../../lib/resume';
+import type { Lang } from '../../lib/resume';
+import { formatRange, renderInline } from '../../lib/i18n';
+
+interface Props {
+  job: Resume['work'][number];
+  lang: Lang;
+}
+const { job, lang } = Astro.props;
+---
+
+<article class="work">
+  <header>
+    <h3>
+      {job.url ? <a href={job.url}>{job.name}</a> : job.name}
+    </h3>
+    <p class="position">{job.position}</p>
+    <p class="dates">{formatRange(job.startDate, job.endDate, lang)}</p>
+  </header>
+  {job.summary && <p class="summary">{job.summary.trim()}</p>}
+  {
+    job.highlights && job.highlights.length > 0 && (
+      <ul>
+        {job.highlights.map((h) => (
+          <li set:html={renderInline(h)} />
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .work {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-media);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  h3 a:hover {
+    color: var(--accent);
+  }
+  .position {
+    margin: 2px 0 0;
+    font-weight: 600;
+  }
+  .dates {
+    margin: 0;
+    color: var(--accent-2);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .summary {
+    color: var(--text-muted);
+  }
+  ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+</style>

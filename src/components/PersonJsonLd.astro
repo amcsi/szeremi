@@ -1,0 +1,21 @@
+---
+import type { Resume } from '../lib/resume';
+import { SITE_URL } from '../lib/site';
+
+interface Props {
+  resume: Resume;
+}
+const { basics } = Astro.props.resume;
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: basics.name,
+  url: basics.url,
+  image: new URL(basics.image, SITE_URL).href,
+  jobTitle: 'Full-stack web developer',
+  sameAs: basics.profiles.map((p) => p.url),
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />
