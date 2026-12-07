@@ -16,7 +16,7 @@
     "years": "2019–2025"
   },
   "allentek-analytics": {
-    "owned": "Replaced placeholder data with real aggregated data on the Experience, Efficiency, Education and Patient Satisfaction dashboards, building the Laravel aggregation and the Vue and TypeScript filters and charts.",
+    "owned": "Built the whole platform from scratch: a Laravel API over the client's hospital data warehouse and a Vue and TypeScript front end. It covers the Engagement, Efficiency, Education, Patient Satisfaction and Quality Metrics dashboards (the last against CMS benchmarks), a word cloud of patient requests, facility, unit, room and date filters, group-based access to each hospital's data, and a mobile layout with swipeable charts.",
     "years": "2019"
   },
   "digital-signage": {
