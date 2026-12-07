@@ -6,16 +6,17 @@ interface Props {
   project: ShowcaseProject;
   label: string;
   years: string;
-  image: { src: string; alt: string; width: number; height: number };
+  image: { src: string; width: number; height: number };
 }
 
 const { project, label, years, image } = Astro.props;
 ---
 
 <a class="project-card" href={`/work/${project.id}`}>
+  {/* Decorative: the link is named by the project name and tagline below. */}
   <img
     src={image.src}
-    alt={image.alt}
+    alt=""
     width={image.width}
     height={image.height}
     loading="lazy"

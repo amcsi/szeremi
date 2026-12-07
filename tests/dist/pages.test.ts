@@ -26,6 +26,10 @@ describe('dist/index.html', () => {
 
 describe('dist/about.html', () => {
   const html = readFileSync(dist('about.html'), 'utf8');
+  it('sizes the photo so it does not shift the layout', () => {
+    const img = parse(html).querySelector('img[src="/img/attila-szeremi-about.jpg"]')!;
+    expect({ width: img.getAttribute('width'), height: img.getAttribute('height') }).toEqual({ width: '350', height: '573' });
+  });
   it('has the quote and paragraphs p1, p2, p4', () => {
     expect(html).toContain("It's time to code and chew bubble gum. And I'm all out of gum.");
     expect(html).toContain('I have been fascinated with computers');
@@ -50,6 +54,30 @@ describe('dist/404.html', () => {
     const hrefs = root.querySelector('main')!.querySelectorAll('a').map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('/');
     expect(hrefs).toContain('/work');
+  });
+});
+
+describe('header navigation', () => {
+  const current = (file: string) =>
+    read(file)
+      .querySelectorAll('header nav a')
+      .filter((a) => a.hasAttribute('aria-current'))
+      .map((a) => [a.getAttribute('href'), a.getAttribute('aria-current')]);
+  it('marks the current page and section', () => {
+    expect(current('work.html')).toEqual([['/work', 'page']]);
+    expect(current('work/insightout.html')).toEqual([['/work', 'true']]);
+    expect(current('cv.html')).toEqual([['/cv', 'page']]);
+    expect(current('cv/hu.html')).toEqual([['/cv', 'true']]);
+    expect(current('about.html')).toEqual([['/about', 'page']]);
+    expect(current('404.html')).toEqual([]);
+  });
+});
+
+describe('skip link', () => {
+  it.each(['index.html', 'work.html', 'cv.html', 'cv/hu.html', '404.html'])('%s starts with a link to <main>', (file) => {
+    const root = read(file);
+    expect(root.querySelector('body a')!.getAttribute('href')).toBe('#main');
+    expect(root.querySelector('main')!.id).toBe('main');
   });
 });
 

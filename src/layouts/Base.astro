@@ -59,8 +59,9 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
     <slot name="head" />
   </head>
   <body>
-    {showHeader && <Header siteName={siteName} />}
-    <main class="container">
+    <a class="skip-link" href="#main">{lang === 'hu' ? 'Ugrás a tartalomra' : 'Skip to content'}</a>
+    {showHeader && <Header path={path} siteName={siteName} />}
+    <main id="main" class="container">
       <slot />
     </main>
     <Footer />

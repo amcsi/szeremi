@@ -33,6 +33,15 @@ describe('theme tokens', () => {
     expect([...darkProps].sort()).toEqual([...lightProps].sort());
   });
 
+  it('does not hide horizontal overflow on body', () => {
+    expect(css).not.toMatch(/overflow-x:\s*hidden/);
+  });
+
+  it('lets fixed-minimum grid tracks shrink on narrow screens', () => {
+    // minmax(320px, 1fr) overflows a 320 px phone; minmax(min(320px, 100%), 1fr) does not.
+    expect(css.match(/minmax\(\s*\d+px/g) ?? []).toEqual([]);
+  });
+
   it('loads a font subset covering Hungarian double-acute letters', () => {
     const covers = (range: string, cp: number) =>
       range.split(',').some((part) => {

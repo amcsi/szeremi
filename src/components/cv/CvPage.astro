@@ -45,8 +45,7 @@ const projectsByEmployer = new Map(
       <p class="meta">
         <a class="switch" href={otherHref} hreflang={lang === 'en' ? 'hu' : 'en'}>{labels.otherLanguage}</a>
         <span>
-          {labels.lastUpdated}:
-          <time datetime={resume.meta.lastModified}>{formatFullDate(resume.meta.lastModified, lang)}</time>
+          {labels.lastUpdated}{' '}<time datetime={resume.meta.lastModified}>{formatFullDate(resume.meta.lastModified, lang)}</time>
         </span>
       </p>
     </div>
@@ -165,7 +164,7 @@ const projectsByEmployer = new Map(
   }
   .two-col {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: 0 32px;
   }
   .plain {

@@ -56,6 +56,9 @@ describe('dist/work/insightout.html', () => {
       expect(img.getAttribute('height')).toBeTruthy();
     }
   });
+  it('gives the dialog image a placeholder src until a thumbnail is opened', () => {
+    expect(root.querySelector('dialog img')!.getAttribute('src')).toMatch(/^data:image\/gif;base64,/);
+  });
   it('has one dialog', () => {
     expect(root.querySelectorAll('dialog')).toHaveLength(1);
   });

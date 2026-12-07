@@ -34,13 +34,14 @@ describe('dist/work.html without MEDIA_BASE_URL', () => {
     expect(cardLinks).toHaveLength(8);
     expect(projectsWithMedia(loadShowcase(), { videosEnabled: false }).map((p) => `/work/${p.id}`)).toEqual(expected);
   });
-  it('gives each card a sized thumbnail with alt text', () => {
+  it('gives each card a sized, decorative thumbnail', () => {
     const cards = main.querySelectorAll('a').filter((a) => /^\/work\/[^/]+$/.test(a.getAttribute('href') ?? ''));
     expect(cards).toHaveLength(8);
     for (const card of cards) {
       const img = card.querySelector('img')!;
       expect(img.getAttribute('src')).toMatch(/^\/showcase\/media\/shots\/.+-thumb\.webp$/);
-      expect(img.getAttribute('alt')).toBeTruthy();
+      // The link is named by the project name and tagline; the screenshot alt would only repeat it.
+      expect(img.getAttribute('alt')).toBe('');
       expect(img.getAttribute('width')).toBeTruthy();
       expect(img.getAttribute('height')).toBeTruthy();
     }

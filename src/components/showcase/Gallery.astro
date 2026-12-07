@@ -32,7 +32,8 @@ const { shots } = Astro.props;
   </ul>
   <dialog aria-label="Screenshot">
     <figure>
-      <img alt="" />
+      {/* A blank GIF until the first click sets the real src: <img> requires one. */}
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
       <figcaption></figcaption>
     </figure>
     <button type="button" class="close" data-close>Close</button>
@@ -78,7 +79,7 @@ const { shots } = Astro.props;
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
     gap: 24px;
   }
   .grid button {

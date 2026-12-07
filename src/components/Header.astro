@@ -2,18 +2,24 @@
 import { SITE_NAME } from '../lib/site';
 
 interface Props {
+  path: string;
   siteName?: string;
 }
-const { siteName = SITE_NAME } = Astro.props;
+const { path, siteName = SITE_NAME } = Astro.props;
+const links = [
+  { href: '/work', label: 'Work' },
+  { href: '/cv', label: 'CV' },
+  { href: '/about', label: 'About' },
+];
+// "page" on the linked page itself, "true" on pages inside its section (/work/<id>, /cv/hu).
+const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 ---
 
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href="/">{siteName}</a>
     <nav aria-label="Main">
-      <a href="/work">Work</a>
-      <a href="/cv">CV</a>
-      <a href="/about">About</a>
+      {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
     </nav>
   </div>
 </header>
@@ -47,5 +53,12 @@ const { siteName = SITE_NAME } = Astro.props;
   }
   nav a:hover {
     color: var(--accent-text);
+  }
+  nav a[aria-current] {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-2);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
   }
 </style>

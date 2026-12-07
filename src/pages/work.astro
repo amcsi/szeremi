@@ -46,12 +46,11 @@ const mixes = (['mix-ttg', 'mix-wolf'] as const).flatMap((id) => {
 
 function cardImage(project: ShowcaseProject) {
   const [shot] = screenshotsFor(sc, project.id);
-  if (shot) return { src: staticUrl(shot.thumb), alt: shot.alt, width: shot.width, height: shot.height };
+  if (shot) return { src: staticUrl(shot.thumb), width: shot.width, height: shot.height };
   const [video] = videosFor(sc, project.id);
   if (!video) throw new Error(`${project.id} has neither a screenshot nor a video`);
   return {
     src: staticUrl(video.poster),
-    alt: `Still from the ${project.name} video`,
     width: video.width,
     height: video.height,
   };
@@ -201,7 +200,7 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
     gap: 24px;
   }
   .continuity {
@@ -216,7 +215,7 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
   }
   .mixes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 32px;
     margin-top: 32px;
   }

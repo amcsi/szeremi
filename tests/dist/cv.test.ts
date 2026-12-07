@@ -25,8 +25,13 @@ describe('dist/cv.html', () => {
     expect(wolf).toBeGreaterThan(-1);
     expect(tree).toBeGreaterThan(wolf);
   });
-  it('shows Last updated', () => {
-    expect(root.text).toContain('Last updated');
+  it('shows Last updated, with a space before the date', () => {
+    expect(root.text).toMatch(/Last updated: [A-Z][a-z]+ \d{1,2}, \d{4}/);
+  });
+  it('does not mark the Toptal badge text as a heading', () => {
+    const headings = root.querySelectorAll('h1, h2, h3, h4, h5, h6').map((h) => h.text);
+    expect(headings.some((t) => t.includes('TOP 3% TALENT'))).toBe(false);
+    expect(root.text).toContain('TOP 3% TALENT');
   });
   it('links to the Hungarian CV', () => {
     const labels = root
@@ -77,6 +82,9 @@ describe('dist/cv/hu.html', () => {
     expect(huRoot.querySelector('meta[property="og:title"]')!.getAttribute('content')).toBe('Önéletrajz · Szeremi Attila');
     expect(huRoot.querySelector('meta[property="og:site_name"]')!.getAttribute('content')).toBe('Szeremi Attila');
     expect(huHtml).not.toContain('Attila Szeremi');
+  });
+  it('shows the last-updated date after a space', () => {
+    expect(huRoot.text).toMatch(/Utoljára frissítve: \d{4}\./);
   });
 });
 

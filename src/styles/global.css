@@ -20,7 +20,6 @@ body {
   font-family: var(--font-sans);
   font-weight: 400;
   line-height: 1.6;
-  overflow-x: hidden;
 }
 
 h1,
@@ -39,6 +38,22 @@ video {
   max-width: 100%;
   height: auto;
   border-radius: var(--radius-media);
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--accent-text);
+  color: var(--bg);
+  font-weight: 600;
+  transform: translateY(calc(-100% - 16px));
+}
+.skip-link:focus {
+  transform: none;
 }
 
 .container {
