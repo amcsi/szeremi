@@ -2,7 +2,7 @@ import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { assertOutside, buildManifest, hashFile } from '../../scripts/sync-showcase.mjs';
+import { assertOutside, buildManifest, hashFile, preflightUpload } from '../../scripts/sync-showcase.mjs';
 import { videoUrl } from '../../src/lib/showcase';
 
 let dir: string;
@@ -72,5 +72,46 @@ describe('assertOutside', () => {
     await mkdir(forbidden);
     await mkdir(join(dir, 'input-other'));
     await expect(assertOutside(join(dir, 'input-other'), forbidden)).resolves.toBeUndefined();
+  });
+});
+
+describe('preflightUpload', () => {
+  const forbidden = () => join(dir, 'input');
+
+  it('returns the videos directory when it holds only real files', async () => {
+    await mkdir(join(dir, 'dist/media/videos'), { recursive: true });
+    await writeFile(join(dir, 'dist/media/videos/a.mp4'), 'abc');
+    await expect(preflightUpload(join(dir, 'dist'), forbidden())).resolves.toBe(
+      join(dir, 'dist/media/videos'),
+    );
+  });
+
+  it('refuses a symlinked file inside the videos directory', async () => {
+    await mkdir(join(dir, 'dist/media/videos'), { recursive: true });
+    await writeFile(join(dir, 'elsewhere.mp4'), 'private');
+    await writeFile(join(dir, 'dist/media/videos/a.mp4'), 'abc');
+    await symlink(join(dir, 'elsewhere.mp4'), join(dir, 'dist/media/videos/b.mp4'));
+    await expect(preflightUpload(join(dir, 'dist'), forbidden())).rejects.toThrow(/symlink/i);
+  });
+
+  it('refuses a symlink nested deeper in the videos directory', async () => {
+    await mkdir(join(dir, 'dist/media/videos/sub'), { recursive: true });
+    await mkdir(join(dir, 'elsewhere'));
+    await symlink(join(dir, 'elsewhere'), join(dir, 'dist/media/videos/sub/link'));
+    await expect(preflightUpload(join(dir, 'dist'), forbidden())).rejects.toThrow(/symlink/i);
+  });
+
+  it('refuses a videos directory that is itself a symlink', async () => {
+    await mkdir(join(dir, 'dist/media'), { recursive: true });
+    await mkdir(join(dir, 'elsewhere'));
+    await symlink(join(dir, 'elsewhere'), join(dir, 'dist/media/videos'));
+    await expect(preflightUpload(join(dir, 'dist'), forbidden())).rejects.toThrow(/symlink/i);
+  });
+
+  it('refuses a videos directory that resolves inside the forbidden tree', async () => {
+    await mkdir(join(dir, 'input/videos'), { recursive: true });
+    await mkdir(join(dir, 'dist/media'), { recursive: true });
+    await symlink(join(dir, 'input/videos'), join(dir, 'dist/media/videos'));
+    await expect(preflightUpload(join(dir, 'dist'), forbidden())).rejects.toThrow(/refusing/i);
   });
 });

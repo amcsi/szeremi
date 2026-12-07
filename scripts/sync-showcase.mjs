@@ -9,7 +9,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { copyFile, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
+import { copyFile, lstat, mkdir, readdir, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -52,15 +52,37 @@ export async function assertOutside(path, forbidden = FORBIDDEN) {
  * Resolves a package-relative path, refusing escapes from the package and the forbidden tree.
  * @param {string} distDir
  * @param {string} rel
+ * @param {string} [forbidden]
  * @returns {Promise<string>}
  */
-async function sourcePath(distDir, rel) {
+async function sourcePath(distDir, rel, forbidden = FORBIDDEN) {
   const path = resolve(distDir, rel);
   if (isAbsolute(rel) || !isInside(path, resolve(distDir))) {
     throw new Error(`Refusing ${rel}: not inside the showcase package`);
   }
-  await assertOutside(path);
+  await assertOutside(path, forbidden);
   return path;
+}
+
+/**
+ * Guards the directory that `--upload` syncs as a whole. `aws s3 sync` follows symlinks and
+ * uploads unlisted files too, so the directory itself and everything under it must be a real
+ * file or directory: any symlink is refused. Returns the directory to sync.
+ * @param {string} distDir
+ * @param {string} [forbidden]
+ * @returns {Promise<string>}
+ */
+export async function preflightUpload(distDir, forbidden = FORBIDDEN) {
+  const videosDir = await sourcePath(distDir, 'media/videos', forbidden);
+  if ((await lstat(videosDir)).isSymbolicLink()) {
+    throw new Error(`Refusing to upload ${videosDir}: it is a symlink`);
+  }
+  for (const entry of await readdir(videosDir, { recursive: true, withFileTypes: true })) {
+    if (entry.isSymbolicLink()) {
+      throw new Error(`Refusing to upload: ${join(entry.parentPath, entry.name)} is a symlink`);
+    }
+  }
+  return videosDir;
 }
 
 /**
@@ -97,15 +119,16 @@ async function copyAll(distDir, files) {
   }
 }
 
-function upload(distDir) {
+async function upload(distDir) {
   const { R2_BUCKET, R2_ACCOUNT_ID } = process.env;
   if (!R2_BUCKET || !R2_ACCOUNT_ID) {
     throw new Error('--upload needs R2_BUCKET and R2_ACCOUNT_ID in the environment');
   }
+  const videosDir = await preflightUpload(distDir);
   const result = spawnSync(
     'aws',
     [
-      's3', 'sync', join(distDir, 'media/videos'), `s3://${R2_BUCKET}/showcase/media/videos`,
+      's3', 'sync', videosDir, `s3://${R2_BUCKET}/showcase/media/videos`,
       '--exclude', '*', '--include', '*.mp4',
       '--endpoint-url', `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
       '--cache-control', 'public, max-age=31536000',
@@ -139,7 +162,7 @@ async function main() {
       `manifest has ${Object.keys(manifest).length} videos.`,
   );
 
-  if (process.argv.includes('--upload')) upload(distDir);
+  if (process.argv.includes('--upload')) await upload(distDir);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
