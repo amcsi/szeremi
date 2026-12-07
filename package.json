@@ -18,6 +18,9 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/sitemap": "^3.7.7",
     "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@jsonresume/schema": "~1.11.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
     "astro": "~7.4.14",
     "typescript": "^6.0.3"
   },

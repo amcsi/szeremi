@@ -1,0 +1,280 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/jsonresume.org/master/packages/schema/schema.json",
+  "basics": {
+    "name": "Attila Szeremi",
+    "label": "Web Programmer (backend and frontend)",
+    "image": "/img/attila-szeremi.jpg",
+    "email": "a@szeremi.org",
+    "phone": "",
+    "url": "https://www.szeremi.org",
+    "summary": "My name is Attila Szeremi and am a professional in both backend and frontend programming for the web. I started learning programming in 2007 with the help of a paid PHP course and that brought me to turn my own static HTML Dreamweaver websites dynamic. I got my first PHP job in 2009 during the summer of my education, and moved to work in London near the end of 2012.\n\nThroughout my career I've been very passionate about programming; there doesn't seem to be any end to the ways I find to improve myself, being able to keep myself up-to-date with the latest web technologies and practices. Although I've had more backend experience than frontend, I am nearly as good in frontend and I'm especially keen on doing that too.",
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "amcsi",
+        "url": "https://github.com/amcsi"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "Attila Szeremi",
+        "url": "https://www.linkedin.com/in/attila-szeremi-2733b525"
+      },
+      {
+        "network": "StackOverflow",
+        "username": "Attila Szeremi",
+        "url": "http://stackoverflow.com/users/1381550/attila-szeremi"
+      },
+      {
+        "network": "Facebook",
+        "username": "amcsi",
+        "url": "https://facebook.com/amcsi"
+      },
+      {
+        "network": "Twitter",
+        "username": "amcsi_san",
+        "url": "https://twitter.com/amcsi_san"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Wolf & Company",
+      "position": "Full stack developer and DevOps engineer",
+      "url": "https://wolfandco.com/",
+      "startDate": "2024-05",
+      "summary": "Wolf & Company, P.C. is a top accounting and advisory firm providing assurance, tax, risk management, and business consulting services, known for delivering industry-specific solutions and trusted client partnerships since 1911.",
+      "highlights": [
+        "Rebuilt a CLI application into a Laravel web application within a week using Cursor.",
+        "Extensive use of AI for accelerating work, aiding development, and debugging.",
+        "Implemented OAuth two-factor authentication in a large PHP-Laravel backend with 200-300 routes.",
+        "Ensured complex React & Redux-Toolkit project safety with TypeScript.",
+        "Created multi-environment Terraform projects for AWS with CI and push-to-deploy.",
+        "Used Bitbucket Pipelines as CI to build our apps, run tests, and deploy front-end to S3.",
+        "Covered existing Python ETL projects to use healthcheck monitoring.",
+        "Provided data-accepting API utilizing atomic database upserts to ensure safe concurrency."
+      ]
+    },
+    {
+      "name": "Treehouse Technology Group",
+      "position": "Full stack developer",
+      "url": "https://treehousetechgroup.com/",
+      "startDate": "2018-04",
+      "endDate": "2024-04",
+      "summary": " Treehouse Technology Group is a technology strategy and custom solutions development firm.",
+      "highlights": [
+        "Developed an ERC-20 crypto token wallet SPA with Laravel/Vue.",
+        "Configured AWS Front-End services using S3, CloudFront, and ACM (certificates).",
+        "Used Bitbucket Pipelines as CI to build our apps, run tests, and deploy front-end to S3.",
+        "Created charts in chart.js and Recharts for a hospital patient survey data aggregation SPA.",
+        "Implemented websocket-based job status and progress updating using Pusher channels.",
+        "Managed servers running Laravel using Laravel Forge for configuration and deployment.",
+        "Implemented JWT OAuth token-based two-factor authentication.",
+        "Dynamically generated styled spreadsheets for a physician practice management service."
+      ]
+    },
+    {
+      "name": "Toptal",
+      "position": "Freelance full stack developer",
+      "url": "https://toptal.com/",
+      "startDate": "2018-04",
+      "summary": " Toptal is a company who hires the most talented individuals for doing quality freelance work for quality clients.",
+      "highlights": [
+        "See Treehouse Technology Group above."
+      ]
+    },
+    {
+      "name": "LifeWorks",
+      "position": "Backend PHP developer",
+      "url": "http://workangel.com/",
+      "startDate": "2015-01",
+      "endDate": "2018-12",
+      "summary": "LifeWorks (formally known as WorkAngel) located in London is a company producing a platform for a benefit system and achieving workplace social engagement in a fun way with the help of gaining achievements and badges. This has been where I have been gaining the most knowledge, being surrounded by very talented and inspirational fellow programmer colleagues, and being exposed to many different points of view for problem solving.",
+      "highlights": [
+        "Develop with PHP the backend side of the JSON REST API which is used by the Web frontend, Android and iOS",
+        "Use ReactJS and jQuery to enrich the frontend our administration platform which is a separate project using the same API.",
+        "Migrate administration project's JavaScript tooling from Gulp and Bower to NPM and Webpack.",
+        "Write unit and end-to-end tests to ensure future extensibility of the platform",
+        "Receive and write code reviews"
+      ]
+    },
+    {
+      "name": "NetEfficiency",
+      "position": "PHP and JavaScript developer",
+      "url": "http://netefficiency.co.uk/",
+      "startDate": "2012-11",
+      "endDate": "2014-11",
+      "summary": "NetEfficiency Ltd. is a web development agency and was the first company in London I was working for. Here I was responsible for development of various websites, among which was Smallcharities and various worldwide versions of Autoglass.",
+      "highlights": [
+        "Use both PHP and JavaScript to create full interactive booking processes for car windscreen repair",
+        "Migrate a legacy PHP project from ZF1 to using ZF2",
+        "Rewrite from scratch a booking management tool such that it be completely decoupled from the fixed booking process, making it extensible and its decoupled API usable by many projects",
+        "Migrate an old booking administration system to using Bootstrap and AngularJS",
+        "Help all colleagues move from the legacy SVN VCS to using Git"
+      ]
+    },
+    {
+      "name": "Stylers Ltd.",
+      "position": "PHP and JavaScript developer",
+      "url": "http://stylers.hu/",
+      "startDate": "2011-04",
+      "endDate": "2012-10",
+      "summary": "Stylers is a web development agency located in Budapest, Hungary. Here I was developing from scratch many different kinds of websites including promotional Facebook web apps.",
+      "highlights": [
+        "Develop in PHP and JavaScript many smaller website projects using an in-house CMS and deliver under tight deadlines",
+        "Work with Facebook's OAuth and other social networks' APIs to create Facebook apps and integrate with our platform",
+        "Refactor parts of the CMS to vastly reduce the steps needed to start on a new project",
+        "Maintain high knowledge of each browser's quirks, especially IE7"
+      ]
+    },
+    {
+      "name": "PPT Group Ltd.",
+      "position": "ExtJS developer",
+      "url": "http://ppt.eu/",
+      "startDate": "2010-09",
+      "endDate": "2011-04",
+      "summary": "PPT Group is a web development company in Budapest that also had in-house project. I was responsible for their biggest in-house project.",
+      "highlights": [
+        "Get up to a professional level of JavaScript in half a year from having very little knowledge",
+        "Develop a UI-rich social network platform using ExtJS 3",
+        "Dive deep in the depths of the source code of the framework for purposes of debugging"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Japanese card game fan translation website",
+      "url": "https://lycee-tcg.eu/",
+      "summary": "My open-source website made with Laravel and VueJS. I make heavy use of regular expressions to replace patterns in Japanese text for translating to English.",
+      "custom": {
+        "personal": {
+          "buildNote": "Hand-built with Laravel and Vue.js, and maintained for years."
+        }
+      }
+    },
+    {
+      "name": "Jogging website",
+      "url": "https://jogging.szeremi.org/",
+      "summary": "An open-source website I made with Laravel and VueJS. You can register a user and you can enter how much you jog each day. You can then aggregate data.",
+      "custom": {
+        "personal": {
+          "buildNote": "Hand-built with Laravel and Vue.js."
+        }
+      }
+    },
+    {
+      "name": "Yu-Gi-Oh! tournament locator",
+      "url": "https://yugiohverseny.netlify.app/",
+      "summary": "A website for finding Yu-Gi-Oh! tournaments.",
+      "custom": {
+        "personal": {
+          "buildNote": "Built with React and TypeScript using Cursor."
+        }
+      }
+    }
+  ],
+  "skills": [
+    {
+      "name": "Web Programming",
+      "level": "Master",
+      "keywords": [
+        "TypeScript",
+        "JavaScript",
+        "CSS",
+        "PHP"
+      ]
+    },
+    {
+      "name": "PHP frameworks",
+      "level": "Master",
+      "keywords": [
+        "Laravel"
+      ]
+    },
+    {
+      "name": "JavaScript technologies",
+      "level": "Advanced",
+      "keywords": [
+        "Vue.js",
+        "Node.js"
+      ]
+    },
+    {
+      "name": "Databases",
+      "level": "Advanced",
+      "keywords": [
+        "MySQL",
+        "SQL Server",
+        "PostgreSQL",
+        "MongoDB"
+      ]
+    },
+    {
+      "name": "DevOps",
+      "level": "Advanced",
+      "keywords": [
+        "Terraform",
+        "AWS",
+        "Docker",
+        "Linux"
+      ]
+    },
+    {
+      "name": "Other web technologies",
+      "level": "Advanced",
+      "keywords": [
+        "Security",
+        "Git",
+        "Testing"
+      ]
+    },
+    {
+      "name": "Other programming languages",
+      "level": "Intermediate",
+      "keywords": [
+        "Python"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Hungarian",
+      "fluency": "Native speaker"
+    },
+    {
+      "language": "English",
+      "fluency": "Full professional proficiency"
+    },
+    {
+      "language": "Spanish",
+      "fluency": "Limited professional proficiency"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Spanish language"
+    },
+    {
+      "name": "Hispanic culture"
+    },
+    {
+      "name": "Travel"
+    },
+    {
+      "name": "Programming"
+    },
+    {
+      "name": "Anime"
+    }
+  ],
+  "meta": {
+    "version": "v1.11.0",
+    "lastModified": "2026-12-07T14:02:50.273Z",
+    "language": "en",
+    "translations": [
+      {
+        "language": "hu",
+        "url": "https://www.szeremi.org/cv/hu"
+      }
+    ]
+  }
+}
