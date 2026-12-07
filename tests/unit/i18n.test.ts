@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cvLabels, formatMonth, formatRange, renderInline } from '../../src/lib/i18n';
+import { cvLabels, formatLocation, formatMonth, formatRange, renderInline } from '../../src/lib/i18n';
 
 describe('formatMonth', () => {
   it('formats in English', () => {
@@ -19,6 +19,21 @@ describe('formatRange', () => {
   });
   it('joins two dates', () => {
     expect(formatRange('2018-04', '2024-04', 'en')).toBe('Apr 2018 – Apr 2024');
+  });
+});
+
+describe('formatLocation', () => {
+  it('names the country in the page language and appends the work mode', () => {
+    expect(formatLocation({ city: 'Budapest', countryCode: 'HU' }, 'remote / hybrid', 'en')).toBe(
+      'Budapest, Hungary (remote / hybrid)',
+    );
+    expect(formatLocation({ city: 'Budapest', countryCode: 'HU' }, 'távmunka / hibrid', 'hu')).toBe(
+      'Budapest, Magyarország (távmunka / hibrid)',
+    );
+  });
+  it('leaves out missing parts', () => {
+    expect(formatLocation({ city: 'Budapest' }, undefined, 'en')).toBe('Budapest');
+    expect(formatLocation(undefined, undefined, 'en')).toBe('');
   });
 });
 

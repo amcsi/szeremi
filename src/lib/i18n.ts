@@ -16,6 +16,7 @@ export const cvLabels: Record<
     badgeVettedBy: string;
     badgeHire: string;
     showcase: string;
+    technologies: string;
   }
 > = {
   en: {
@@ -32,6 +33,7 @@ export const cvLabels: Record<
     badgeVettedBy: 'Vetted by',
     badgeHire: 'Hire me',
     showcase: 'Project showcase:',
+    technologies: 'Technologies:',
   },
   hu: {
     title: 'Önéletrajz',
@@ -47,6 +49,7 @@ export const cvLabels: Record<
     badgeVettedBy: 'Ellenőrizte:',
     badgeHire: 'Szerződtess',
     showcase: 'Projektbemutató:',
+    technologies: 'Technológiák:',
   },
 };
 
@@ -62,6 +65,19 @@ export function formatMonth(iso: string, lang: Lang): string {
 export function formatRange(start: string, end: string | null | undefined, lang: Lang): string {
   const to = end ? formatMonth(end, lang) : cvLabels[lang].present;
   return `${formatMonth(start, lang)} – ${to}`;
+}
+
+/** "Budapest, Hungary (remote / hybrid)", with the country named in the page language. */
+export function formatLocation(
+  location: { city?: string; countryCode?: string } | undefined,
+  workMode: string | undefined,
+  lang: Lang,
+): string {
+  const country = location?.countryCode
+    ? new Intl.DisplayNames(lang, { type: 'region' }).of(location.countryCode)
+    : undefined;
+  const place = [location?.city, country].filter(Boolean).join(', ');
+  return workMode ? `${place} (${workMode})` : place;
 }
 
 export function formatFullDate(iso: string, lang: Lang): string {

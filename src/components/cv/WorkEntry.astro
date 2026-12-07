@@ -1,13 +1,15 @@
 ---
-import type { Resume } from '../../lib/resume';
-import type { Lang } from '../../lib/resume';
-import { formatRange, renderInline } from '../../lib/i18n';
+import type { Lang, WorkEntry } from '../../lib/resume';
+import { groupHighlights } from '../../lib/resume';
+import { cvLabels, formatRange, renderInline } from '../../lib/i18n';
 
 interface Props {
-  job: Resume['work'][number];
+  job: WorkEntry;
   lang: Lang;
 }
 const { job, lang } = Astro.props;
+const details = [job.type, job.location].filter(Boolean).join(' · ');
+const groups = groupHighlights(job);
 ---
 
 <article class="work">
@@ -15,17 +17,29 @@ const { job, lang } = Astro.props;
     <h3>
       {job.url ? <a href={job.url}>{job.name}</a> : job.name}
     </h3>
+    {job.custom?.note && <p class="note" set:html={renderInline(job.custom.note)} />}
     <p class="position">{job.position}</p>
     <p class="dates">{formatRange(job.startDate, job.endDate, lang)}</p>
+    {details && <p class="details">{details}</p>}
   </header>
-  {job.summary && <p class="summary">{job.summary.trim()}</p>}
+  {job.summary && <p class="summary" set:html={renderInline(job.summary.trim())} />}
   {
-    job.highlights && job.highlights.length > 0 && (
-      <ul>
-        {job.highlights.map((h) => (
-          <li set:html={renderInline(h)} />
-        ))}
-      </ul>
+    groups.map((group) => (
+      <>
+        {group.name && <h4>{group.name}</h4>}
+        <ul>
+          {group.highlights.map((h) => (
+            <li set:html={renderInline(h)} />
+          ))}
+        </ul>
+      </>
+    ))
+  }
+  {
+    job.keywords && job.keywords.length > 0 && (
+      <p class="tech">
+        <span>{cvLabels[lang].technologies}</span> {job.keywords.join(', ')}
+      </p>
     )
   }
   <slot />
@@ -52,6 +66,11 @@ const { job, lang } = Astro.props;
   h3 a:hover {
     color: var(--accent-text);
   }
+  .note {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
   .position {
     margin: 2px 0 0;
     font-weight: 600;
@@ -62,14 +81,34 @@ const { job, lang } = Astro.props;
     font-weight: 600;
     font-size: 0.9rem;
   }
+  .details {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
   .summary {
     color: var(--text-muted);
   }
+  h4 {
+    margin: 16px 0 0;
+    font-size: 1rem;
+  }
   ul {
     padding-left: 20px;
-    margin-bottom: 0;
+    margin: 12px 0 0;
+  }
+  h4 + ul {
+    margin-top: 6px;
   }
   li {
     margin-bottom: 4px;
+  }
+  .tech {
+    margin: 12px 0 0;
+    font-size: 0.95rem;
+  }
+  .tech span {
+    color: var(--text-muted);
+    font-weight: 600;
   }
 </style>

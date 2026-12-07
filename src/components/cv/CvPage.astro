@@ -1,7 +1,7 @@
 ---
 import type { Lang } from '../../lib/resume';
 import { getResume } from '../../lib/resume';
-import { cvLabels, formatFullDate } from '../../lib/i18n';
+import { cvLabels, formatFullDate, formatLocation } from '../../lib/i18n';
 import WorkEntry from './WorkEntry.astro';
 import ProjectEntry from './ProjectEntry.astro';
 import SkillGroup from './SkillGroup.astro';
@@ -22,6 +22,7 @@ const contacts = [
   ...basics.profiles.map((p) => ({ label: p.network, href: p.url })),
 ].filter((c): c is { label: string; href: string } => Boolean(c));
 const paragraphs = basics.summary.split(/\n{2,}/);
+const location = formatLocation(basics.location, basics.custom?.workMode, lang);
 
 // Showcase projects that have a /work page, keyed by the resume.json employer name.
 const showcaseProjects = projectsWithMedia(loadShowcase(), { videosEnabled: videosEnabled() });
@@ -39,6 +40,7 @@ const projectsByEmployer = new Map(
     <div>
       <h1>{basics.name}</h1>
       <p class="label">{basics.label}</p>
+      {location && <p class="location">{location}</p>}
       <ul class="contacts">
         {contacts.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
       </ul>
@@ -131,6 +133,10 @@ const projectsByEmployer = new Map(
     color: var(--accent-2-text);
     font-weight: 600;
     font-size: 1.1rem;
+  }
+  .location {
+    margin: 0 0 8px;
+    color: var(--text-muted);
   }
   .contacts {
     display: flex;

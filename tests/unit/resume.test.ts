@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import en from '../../src/data/resume/en.json';
 import hu from '../../src/data/resume/hu.json';
-import { getResume, PERSONAL_PROJECT_ORDER, validateResume } from '../../src/lib/resume';
+import { getResume, groupHighlights, PERSONAL_PROJECT_ORDER, validateResume } from '../../src/lib/resume';
 
 describe('resume en.json', () => {
   it('validates', () => {
@@ -71,6 +71,34 @@ describe('resume en.json', () => {
   it('getResume returns the validated, memoised resume', () => {
     expect(getResume('en')).toBe(getResume('en'));
     expect(getResume('en').basics.name).toBe('Attila Szeremi');
+  });
+});
+
+describe('highlight groups', () => {
+  const job = {
+    name: 'X',
+    position: 'Dev',
+    startDate: '2020-01',
+    highlights: ['a', 'b', 'c'],
+  };
+
+  it('keeps ungrouped highlights as one unnamed group', () => {
+    expect(groupHighlights(job)).toEqual([{ highlights: ['a', 'b', 'c'] }]);
+    expect(groupHighlights({ ...job, highlights: undefined })).toEqual([]);
+  });
+
+  it('slices highlights into the named groups in order', () => {
+    const grouped = { ...job, custom: { highlightGroups: [{ name: 'One', count: 1 }, { name: 'Two', count: 2 }] } };
+    expect(groupHighlights(grouped)).toEqual([
+      { name: 'One', highlights: ['a'] },
+      { name: 'Two', highlights: ['b', 'c'] },
+    ]);
+  });
+
+  it('rejects groups that do not add up to the highlights', () => {
+    const bad = { ...job, custom: { highlightGroups: [{ name: 'One', count: 1 }] } };
+    const errors = validateResume({ ...en, work: [bad] });
+    expect(errors.some((e) => e.includes('highlightGroups'))).toBe(true);
   });
 });
 
