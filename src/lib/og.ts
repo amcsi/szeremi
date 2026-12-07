@@ -27,6 +27,7 @@ function projectPages(): OgPage[] {
 export const OG_PAGES: OgPage[] = [
   { slug: 'index', title: PITCH_HEADLINE, subtitle: PITCH_LINE },
   { slug: 'about', title: 'About', subtitle: PITCH_HEADLINE },
+  { slug: 'not-found', title: 'Page not found', subtitle: PITCH_HEADLINE },
   {
     slug: 'work',
     title: 'Work',

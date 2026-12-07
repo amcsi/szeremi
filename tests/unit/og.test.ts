@@ -29,6 +29,7 @@ describe('OG_PAGES', () => {
     expect(OG_PAGES.map((p) => p.slug)).toEqual([
       'index',
       'about',
+      'not-found',
       'work',
       'cv',
       'cv-hu',

@@ -1,14 +1,49 @@
 ---
 import Base from '../layouts/Base.astro';
-import { PITCH_HEADLINE, PITCH_LINE } from '../lib/site';
+import { PITCH_HEADLINE } from '../lib/site';
 ---
 
-<Base
-  title="Attila Szeremi"
-  description="Full-stack web developer since 2009."
-  path="/"
-  ogSlug="index"
->
-  <h1>{PITCH_HEADLINE}</h1>
-  <p>{PITCH_LINE}</p>
+<Base title="Attila Szeremi" description={PITCH_HEADLINE} path="/" ogSlug="index" showHeader={false}>
+  <div class="home">
+    <h1>Full-Stack Web Developer</h1>
+    <a href="/about" class="photo-link">
+      <img
+        src="/img/attila-szeremi-home.jpg"
+        alt="Photo of Attila Szeremi"
+        title="About"
+        width="263"
+        height="263"
+      />
+    </a>
+    <h2>Attila Szeremi</h2>
+    <a class="work-link" href="/work">See my work →</a>
+  </div>
 </Base>
+
+<style>
+  .home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 48px 0;
+  }
+  .photo-link img {
+    display: block;
+    border: 4px solid var(--accent);
+    border-radius: var(--radius-media);
+    box-shadow: var(--shadow);
+    opacity: 0.9;
+    transition: opacity 0.3s;
+  }
+  .photo-link:hover img {
+    opacity: 1;
+  }
+  h2 {
+    margin: 20px 0 12px;
+  }
+  .work-link {
+    font-weight: 600;
+    color: var(--accent-2);
+  }
+</style>
