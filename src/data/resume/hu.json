@@ -2,7 +2,7 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/jsonresume.org/master/packages/schema/schema.json",
   "basics": {
     "name": "Szeremi Attila",
-    "label": "Webprogramozó (backend és frontend)",
+    "label": "Full-Stack és DevOps mérnök | Laravel, React, AWS",
     "image": "/img/attila-szeremi.jpg",
     "email": "a@szeremi.org",
     "phone": "",
@@ -163,11 +163,21 @@
     },
     {
       "name": "Yu-Gi-Oh! versenykereső",
-      "url": "https://yugiohverseny.netlify.app/",
+      "url": "https://yugiohverseny.hu/",
       "summary": "Weboldal Yu-Gi-Oh! versenyek kereséséhez.",
       "custom": {
         "personal": {
           "buildNote": "React és TypeScript alapon, a Cursor segítségével készült."
+        }
+      }
+    },
+    {
+      "name": "Discord-bot Among Us lobbikódokhoz",
+      "url": "https://github.com/amcsi/discord-among-us-code-bot",
+      "summary": "Discord-bot, amely a játékosok által beküldött Among Us lobbikódokat egyetlen, folyamatosan frissülő üzenetbe gyűjti.",
+      "custom": {
+        "personal": {
+          "buildNote": "Kézzel írtam Laravellel, 2020-ban."
         }
       }
     }

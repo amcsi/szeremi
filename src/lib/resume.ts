@@ -64,6 +64,7 @@ export const PERSONAL_PROJECT_ORDER = [
   'Japanese card game fan translation website',
   'Jogging website',
   'Yu-Gi-Oh! tournament locator',
+  'Among Us lobby-code Discord bot',
 ];
 
 const ajv = new Ajv({ allErrors: true, strict: false });

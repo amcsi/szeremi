@@ -25,11 +25,29 @@ describe('resume en.json', () => {
       'Japanese card game fan translation website',
       'Jogging website',
       'Yu-Gi-Oh! tournament locator',
+      'Among Us lobby-code Discord bot',
     ]);
     expect(PERSONAL_PROJECT_ORDER).toEqual(en.projects.map((p) => p.name));
     for (const p of en.projects) {
       expect(p.custom.personal.buildNote).toBeTruthy();
     }
+  });
+
+  it('has the CV headline', () => {
+    expect(en.basics.label).toBe('Full-Stack & DevOps Engineer | Laravel, React, AWS');
+  });
+
+  it('has the Discord bot', () => {
+    expect(en.projects.find((p) => p.name === 'Among Us lobby-code Discord bot')).toEqual({
+      name: 'Among Us lobby-code Discord bot',
+      url: 'https://github.com/amcsi/discord-among-us-code-bot',
+      summary: 'A Discord bot that collects the Among Us lobby codes players post into one always-updated message.',
+      custom: { personal: { buildNote: 'Hand-built with Laravel in 2020.' } },
+    });
+  });
+
+  it('links the Yu-Gi-Oh! tournament locator on its own domain', () => {
+    expect(en.projects.find((p) => p.name === 'Yu-Gi-Oh! tournament locator')?.url).toBe('https://yugiohverseny.hu/');
   });
 
   it('keeps interests', () => {
@@ -77,5 +95,18 @@ describe('resume hu.json', () => {
 
   it('puts the surname first', () => {
     expect(hu.basics.name).toBe('Szeremi Attila');
+  });
+
+  it('has the Hungarian CV headline', () => {
+    expect(hu.basics.label).toBe('Full-Stack és DevOps mérnök | Laravel, React, AWS');
+  });
+
+  it('translates every personal project, with the English URLs in the same order', () => {
+    expect(hu.projects.map((p) => p.url)).toEqual(en.projects.map((p) => p.url));
+    hu.projects.forEach((p, i) => {
+      expect(p.name).not.toBe(en.projects[i].name);
+      expect(p.summary).not.toBe(en.projects[i].summary);
+      expect(p.custom.personal.buildNote).not.toBe(en.projects[i].custom.personal.buildNote);
+    });
   });
 });

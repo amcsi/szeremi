@@ -63,14 +63,23 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
       'Eight years on the same products: Treehouse Technology Group from 2018, then Wolf & Company from 2024.',
     );
   });
-  it('links each personal project with its build note', () => {
+  it('links each personal project with its host and build note, in order', () => {
     const projects = getResume('en').projects;
-    for (const url of ['https://lycee-tcg.eu/', 'https://jogging.szeremi.org/', 'https://yugiohverseny.netlify.app/']) {
-      const link = main.querySelectorAll('a').find((a) => a.getAttribute('href') === url);
-      expect(link, url).toBeDefined();
-      const note = projects.find((p) => p.url === url)!.custom!.personal.buildNote;
-      expect(link!.closest('li')!.text).toContain(note);
+    const urls = [
+      'https://lycee-tcg.eu/',
+      'https://jogging.szeremi.org/',
+      'https://yugiohverseny.hu/',
+      'https://github.com/amcsi/discord-among-us-code-bot',
+    ];
+    const section = main.querySelectorAll('section').find((s) => s.querySelector('h2')?.text.trim() === 'Personal projects')!;
+    expect(section.querySelectorAll('li > a').map((a) => a.getAttribute('href'))).toEqual(urls);
+    for (const url of urls) {
+      const li = section.querySelectorAll('li').find((l) => l.querySelector('a')?.getAttribute('href') === url)!;
+      expect(li.text).toContain(projects.find((p) => p.url === url)!.custom!.personal.buildNote);
+      expect(li.text).toContain(new URL(url).hostname);
     }
+    expect(section.text).toContain('Among Us lobby-code Discord bot');
+    expect(section.text).toContain('yugiohverseny.hu');
   });
   it('lists GitHub, LinkedIn and email from basics', () => {
     for (const network of ['GitHub', 'LinkedIn']) {
