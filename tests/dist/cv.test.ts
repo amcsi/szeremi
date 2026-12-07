@@ -39,6 +39,11 @@ describe('dist/cv.html', () => {
   it('links the Toptal badge to the old profile URL', () => {
     expect(root.querySelectorAll('a').some((a) => a.getAttribute('href') === toptalUrl)).toBe(true);
   });
+  it('shows the English badge text', () => {
+    expect(root.text).toContain('TOP 3% TALENT');
+    expect(root.text).toContain('Vetted by');
+    expect(root.text).toContain('Hire me');
+  });
   it('has the cv og:image', () => {
     const og = root.querySelector('meta[property="og:image"]')?.getAttribute('content') ?? '';
     expect(og.endsWith('/og/cv.png')).toBe(true);

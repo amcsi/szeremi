@@ -12,6 +12,9 @@ export const cvLabels: Record<
     present: string;
     lastUpdated: string;
     otherLanguage: string;
+    badgeTitle: string;
+    badgeVettedBy: string;
+    badgeHire: string;
   }
 > = {
   en: {
@@ -24,6 +27,9 @@ export const cvLabels: Record<
     present: 'Present',
     lastUpdated: 'Last updated',
     otherLanguage: 'Magyarul',
+    badgeTitle: 'TOP 3% TALENT',
+    badgeVettedBy: 'Vetted by',
+    badgeHire: 'Hire me',
   },
   hu: {
     title: 'Önéletrajz',
@@ -35,6 +41,9 @@ export const cvLabels: Record<
     present: 'jelenleg',
     lastUpdated: 'Utoljára frissítve',
     otherLanguage: 'English',
+    badgeTitle: 'TOP 3% TEHETSÉG',
+    badgeVettedBy: 'Ellenőrizte:',
+    badgeHire: 'Szerződtess',
   },
 };
 

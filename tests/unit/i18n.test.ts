@@ -31,6 +31,15 @@ describe('cvLabels', () => {
   });
 });
 
+describe('badge labels', () => {
+  it('exist for both languages', () => {
+    expect(cvLabels.hu.badgeTitle).toBe('TOP 3% TEHETSÉG');
+    expect(cvLabels.hu.badgeVettedBy).toBe('Ellenőrizte:');
+    expect(cvLabels.hu.badgeHire).toBe('Szerződtess');
+    expect(cvLabels.en.badgeHire).toBe('Hire me');
+  });
+});
+
 describe('renderInline', () => {
   it('escapes HTML', () => {
     expect(renderInline('<script>alert(1)</script>')).toBe('&lt;script&gt;alert(1)&lt;/script&gt;');
