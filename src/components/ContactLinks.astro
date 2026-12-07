@@ -1,0 +1,62 @@
+---
+import ToptalBadge from './ToptalBadge.astro';
+import type { Resume } from '../lib/resume';
+
+interface Props {
+  resume: Resume;
+}
+
+// The profiles a client or hiring manager needs; the CV lists the rest.
+const NETWORKS = ['GitHub', 'LinkedIn'];
+
+const { basics } = Astro.props.resume;
+const profiles = NETWORKS.map((network) => {
+  const profile = basics.profiles.find((p) => p.network === network);
+  if (!profile) throw new Error(`No ${network} profile in resume.json basics.profiles`);
+  return { label: network, href: profile.url };
+});
+const links = [{ label: basics.email, href: `mailto:${basics.email}` }, ...profiles];
+---
+
+<div class="contact">
+  <ul class="links">
+    {
+      links.map((l) => (
+        <li>
+          <a href={l.href}>{l.label}</a>
+        </li>
+      ))
+    }
+  </ul>
+  <ToptalBadge />
+</div>
+
+<style>
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .links a {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .links a:hover,
+  .links a:focus-visible {
+    background: var(--accent);
+    color: var(--bg);
+  }
+</style>

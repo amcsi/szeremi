@@ -1,0 +1,70 @@
+---
+import { PERSONAL_PROJECT_ORDER, type Resume } from '../lib/resume';
+
+interface Props {
+  resume: Resume;
+}
+
+const { resume } = Astro.props;
+const projects = PERSONAL_PROJECT_ORDER.map((name) => {
+  const project = resume.projects.find((p) => p.name === name);
+  if (!project?.custom?.personal) throw new Error(`No personal project "${name}" with a build note in resume.json`);
+  return { ...project, buildNote: project.custom.personal.buildNote };
+});
+---
+
+<ul class="personal-projects">
+  {
+    projects.map((p) => (
+      <li>
+        <a class="name" href={p.url}>
+          {p.name}
+        </a>
+        <span class="host">{new URL(p.url).hostname}</span>
+        <p class="summary">{p.summary}</p>
+        <p class="note">{p.buildNote}</p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .personal-projects {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  li {
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent-2);
+    border-radius: var(--radius-media);
+    background: var(--surface);
+  }
+  .name {
+    font-size: 1.1rem;
+    font-weight: var(--heading-weight);
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  .name:hover {
+    text-decoration: underline;
+  }
+  .host {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+  }
+  p {
+    margin: 8px 0 0;
+    line-height: 1.5;
+  }
+  .note {
+    color: var(--chip-text);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+</style>

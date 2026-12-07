@@ -15,6 +15,7 @@ export const cvLabels: Record<
     badgeTitle: string;
     badgeVettedBy: string;
     badgeHire: string;
+    showcase: string;
   }
 > = {
   en: {
@@ -30,6 +31,7 @@ export const cvLabels: Record<
     badgeTitle: 'TOP 3% TALENT',
     badgeVettedBy: 'Vetted by',
     badgeHire: 'Hire me',
+    showcase: 'Project showcase:',
   },
   hu: {
     title: 'Önéletrajz',
@@ -44,6 +46,7 @@ export const cvLabels: Record<
     badgeTitle: 'TOP 3% TEHETSÉG',
     badgeVettedBy: 'Ellenőrizte:',
     badgeHire: 'Szerződtess',
+    showcase: 'Projektbemutató:',
   },
 };
 

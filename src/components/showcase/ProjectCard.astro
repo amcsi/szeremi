@@ -1,0 +1,94 @@
+---
+import EmployerChip from './EmployerChip.astro';
+import type { ShowcaseProject } from '../../lib/showcase';
+
+interface Props {
+  project: ShowcaseProject;
+  label: string;
+  years: string;
+  image: { src: string; alt: string; width: number; height: number };
+}
+
+const { project, label, years, image } = Astro.props;
+---
+
+<a class="project-card" href={`/work/${project.id}`}>
+  <img
+    src={image.src}
+    alt={image.alt}
+    width={image.width}
+    height={image.height}
+    loading="lazy"
+    decoding="async"
+  />
+  <span class="body">
+    <span class="name">{project.name}</span>
+    <span class="tagline">{project.tagline}</span>
+    <EmployerChip label={`${label} · ${years}`} />
+  </span>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-media);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition:
+      transform 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .project-card:hover,
+  .project-card:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .project-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  img {
+    display: block;
+    width: 100%;
+    /* One shape for every card keeps the grid rows even. */
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 14px 16px 16px;
+  }
+  .name {
+    font-size: 1.15rem;
+    font-weight: var(--heading-weight);
+    line-height: 1.2;
+  }
+  .tagline {
+    flex: 1;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-card {
+      transition: none;
+    }
+    .project-card:hover,
+    .project-card:focus-visible {
+      transform: none;
+    }
+  }
+</style>

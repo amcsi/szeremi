@@ -6,6 +6,7 @@ import WorkEntry from './WorkEntry.astro';
 import ProjectEntry from './ProjectEntry.astro';
 import SkillGroup from './SkillGroup.astro';
 import ToptalBadge from '../ToptalBadge.astro';
+import { EMPLOYER_WORK_NAMES, loadShowcase, projectsWithMedia, videosEnabled } from '../../lib/showcase';
 
 interface Props {
   lang: Lang;
@@ -21,6 +22,15 @@ const contacts = [
   ...basics.profiles.map((p) => ({ label: p.network, href: p.url })),
 ].filter((c): c is { label: string; href: string } => Boolean(c));
 const paragraphs = basics.summary.split(/\n{2,}/);
+
+// Showcase projects that have a /work page, keyed by the resume.json employer name.
+const showcaseProjects = projectsWithMedia(loadShowcase(), { videosEnabled: videosEnabled() });
+const projectsByEmployer = new Map(
+  Object.entries(EMPLOYER_WORK_NAMES).map(([key, name]) => [
+    name,
+    showcaseProjects.filter((p) => p.employers.includes(key)),
+  ]),
+);
 ---
 
 <article class="cv">
@@ -48,7 +58,25 @@ const paragraphs = basics.summary.split(/\n{2,}/);
 
   <section>
     <h2>{labels.work}</h2>
-    {resume.work.map((job) => <WorkEntry job={job} lang={lang} />)}
+    {
+      resume.work.map((job) => {
+        const projects = projectsByEmployer.get(job.name) ?? [];
+        return (
+          <WorkEntry job={job} lang={lang}>
+            {projects.length > 0 && (
+              <p class="showcase">
+                <span>{labels.showcase}</span>
+                {projects.map((p) => (
+                  <a href={`/work/${p.id}`} hreflang={lang === 'en' ? undefined : 'en'}>
+                    {p.name}
+                  </a>
+                ))}
+              </p>
+            )}
+          </WorkEntry>
+        );
+      })
+    }
   </section>
 
   <section>
@@ -147,6 +175,21 @@ const paragraphs = basics.summary.split(/\n{2,}/);
   }
   .plain li {
     margin-bottom: 4px;
+  }
+  .showcase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+    margin: 12px 0 0;
+    font-size: 0.95rem;
+  }
+  .showcase span {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .showcase a {
+    font-weight: 600;
   }
   .cv :global(.badge-wrap) {
     margin-top: 48px;
