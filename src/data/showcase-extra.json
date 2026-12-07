@@ -28,7 +28,7 @@
     "years": "2018–2020"
   },
   "obxcoin": {
-    "owned": "Built the whole Vue front end from scratch: sign-up and login, wallet creation with a key backup warning, the balance page with a coin/USD toggle, sending with amount validation and a USD estimate, receiving by QR code, and transaction history, all responsive down to small phones.",
+    "owned": "Built the whole Vue front end from scratch: sign-up and login, wallet creation with a key backup warning, the balance page with a coin/USD toggle, sending with amount validation and a USD estimate, receiving by QR code, and transaction history, all responsive down to small phones. Also built the Laravel API layer behind it: sign-up and JWT login, wallet accounts with key-pair generation, transaction history, a proxy to the main wallet backend, and Swagger documentation.",
     "years": "2018"
   },
   "ici": {
