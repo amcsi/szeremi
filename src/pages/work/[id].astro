@@ -44,7 +44,7 @@ const description = `${project.name}: ${project.tagline}. What Attila Szeremi bu
 
 <Base title={project.name} description={description} path={`/work/${project.id}`} ogSlug={`work-${project.id}`}>
   <article class="project">
-    <a class="back" href="/work">← All work</a>
+    <a class="back" href="/">← All work</a>
     <h1>{project.name}</h1>
     <p class="tagline">{project.tagline}</p>
     <EmployerChip label={`${employerLabel(sc, project)} · ${extra.years}`} />

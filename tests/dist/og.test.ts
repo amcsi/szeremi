@@ -24,7 +24,7 @@ const pages = htmlFiles
 describe('og:image in dist/', () => {
   it('is set on the content pages', () => {
     expect(pages.map((p) => p.file)).toEqual(
-      expect.arrayContaining(['index.html', 'about.html', 'work.html', 'cv.html', 'cv/hu.html']),
+      expect.arrayContaining(['index.html', 'about.html', 'cv.html', 'cv/hu.html']),
     );
   });
   it.each(pages)('$file points at a 1200x630 PNG', ({ og }) => {
@@ -58,7 +58,7 @@ describe('link-preview metadata in dist/', () => {
 
   it('covers every page', () => {
     expect(meta.length).toBe(htmlFiles.length);
-    expect(meta.length).toBeGreaterThanOrEqual(14);
+    expect(meta.length).toBeGreaterThanOrEqual(13);
   });
   it.each(meta)('$file declares the og:image size, alt, site name and locale', (m) => {
     expect({ width: m.width, height: m.height }).toEqual({ width: '1200', height: '630' });

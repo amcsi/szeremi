@@ -12,7 +12,6 @@ interface Props {
   ogSlug: string;
   alternates?: { hreflang: string; href: string }[];
   noindex?: boolean;
-  showHeader?: boolean;
   /** Name in the title suffix and og:site_name; /cv/hu passes the Hungarian name order. */
   siteName?: string;
 }
@@ -25,7 +24,6 @@ const {
   ogSlug,
   alternates = [],
   noindex = false,
-  showHeader = true,
   siteName = SITE_NAME,
 } = Astro.props;
 
@@ -60,7 +58,7 @@ const ogImage = `${SITE_URL}/og/${ogSlug}.png`;
   </head>
   <body>
     <a class="skip-link" href="#main">{lang === 'hu' ? 'Ugrás a tartalomra' : 'Skip to content'}</a>
-    {showHeader && <Header path={path} siteName={siteName} />}
+    <Header path={path} siteName={siteName} />
     <main id="main" class="container">
       <slot />
     </main>

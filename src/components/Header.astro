@@ -6,20 +6,21 @@ interface Props {
   siteName?: string;
 }
 const { path, siteName = SITE_NAME } = Astro.props;
+// The work hub is the homepage, but its project pages live under /work/.
 const links = [
-  { href: '/work', label: 'Work' },
-  { href: '/cv', label: 'CV' },
-  { href: '/about', label: 'About' },
+  { href: '/', section: '/work', label: 'Work' },
+  { href: '/cv', section: '/cv', label: 'CV' },
 ];
 // "page" on the linked page itself, "true" on pages inside its section (/work/<id>, /cv/hu).
-const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
+const current = ({ href, section }: (typeof links)[number]) =>
+  path === href ? 'page' : path.startsWith(`${section}/`) ? 'true' : undefined;
 ---
 
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href="/">{siteName}</a>
     <nav aria-label="Main">
-      {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+      {links.map((l) => <a href={l.href} aria-current={current(l)}>{l.label}</a>)}
     </nav>
   </div>
 </header>

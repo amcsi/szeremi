@@ -6,15 +6,19 @@ import { getResume } from '../../src/lib/resume';
 import { loadShowcase, projectsWithMedia } from '../../src/lib/showcase';
 import { PITCH_HEADLINE, PITCH_LINE } from '../../src/lib/site';
 
-// Built without MEDIA_BASE_URL. The media build is covered in tests/media-dist/work.test.ts.
+// Built without MEDIA_BASE_URL. The media build is covered in tests/media-dist/home.test.ts.
 const read = (file: string) => parse(readFileSync(join(process.cwd(), 'dist', file), 'utf8'));
-const root = read('work.html');
+const root = read('index.html');
 const main = root.querySelector('main')!;
 const hrefs = main.querySelectorAll('a').map((a) => a.getAttribute('href'));
 const howIWork = readFileSync(join(process.cwd(), 'src/data/how-i-work.md'), 'utf8').trim();
 const basics = getResume('en').basics;
 
-describe('dist/work.html without MEDIA_BASE_URL', () => {
+describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
+  it('is served at the bare origin', () => {
+    expect(root.querySelector('link[rel="canonical"]')!.getAttribute('href')).toBe('https://www.szeremi.org');
+    expect(root.querySelector('title')!.text).toBe('Attila Szeremi');
+  });
   it('has the pitch headline as h1 and the pitch line', () => {
     expect(root.querySelectorAll('h1')).toHaveLength(1);
     expect(root.querySelector('h1')!.text.trim()).toBe(PITCH_HEADLINE);
@@ -93,9 +97,9 @@ describe('dist/work.html without MEDIA_BASE_URL', () => {
     const script = root.querySelector('script[type="application/ld+json"]');
     expect(JSON.parse(script!.text)['@type']).toBe('Person');
   });
-  it('has the work og:image', () => {
+  it('has the index og:image', () => {
     const og = root.querySelector('meta[property="og:image"]')?.getAttribute('content') ?? '';
-    expect(og.endsWith('/og/work.png')).toBe(true);
+    expect(og.endsWith('/og/index.png')).toBe(true);
   });
 });
 

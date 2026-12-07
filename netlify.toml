@@ -9,3 +9,8 @@ NODE_VERSION = "24"
 from = "/hu"
 to = "/cv/hu"
 status = 301
+
+[[redirects]]
+from = "/work"
+to = "/"
+status = 301

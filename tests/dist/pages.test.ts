@@ -7,20 +7,14 @@ import { loadShowcase } from '../../src/lib/showcase';
 const dist = (f: string) => join(process.cwd(), 'dist', f);
 const read = (f: string) => parse(readFileSync(dist(f), 'utf8'));
 
-describe('dist/index.html', () => {
-  const root = read('index.html');
-  it('has no header nav', () => {
-    expect(root.querySelector('header')).toBeNull();
-    expect(root.querySelector('nav')).toBeNull();
+describe('the work hub at /', () => {
+  it('is built as index.html, and /work is not built', () => {
+    expect(existsSync(dist('index.html'))).toBe(true);
+    expect(existsSync(dist('work.html'))).toBe(false);
+    expect(existsSync(dist('work/index.html'))).toBe(false);
   });
-  it('has the headline, name, photo linking to /about and one /work link', () => {
-    expect(root.querySelector('h1')!.text.trim()).toBe('Full-Stack Web Developer');
-    expect(root.querySelector('main')!.text).toContain('Attila Szeremi');
-    const photo = root.querySelector('a[href="/about"] img')!;
-    expect(photo.getAttribute('src')).toBe('/img/attila-szeremi-home.jpg');
-    const work = root.querySelector('main')!.querySelectorAll('a').filter((a) => a.getAttribute('href') === '/work');
-    expect(work).toHaveLength(1);
-    expect(work[0].text).toContain('See my work');
+  it('drops the old landing photo', () => {
+    expect(existsSync(dist('img/attila-szeremi-home.jpg'))).toBe(false);
   });
 });
 
@@ -49,13 +43,15 @@ describe('dist/404.html', () => {
     expect(root.querySelector('link[rel="canonical"]')).toBeNull();
     expect(root.querySelector('meta[property="og:url"]')).toBeNull();
   });
-  it('is noindex and links home and to /work', () => {
+  it('is noindex and links home and to the CV', () => {
     expect(root.querySelector('meta[name="robots"]')!.getAttribute('content')).toBe('noindex');
     const hrefs = root.querySelector('main')!.querySelectorAll('a').map((a) => a.getAttribute('href'));
     expect(hrefs).toContain('/');
-    expect(hrefs).toContain('/work');
+    expect(hrefs).toContain('/cv');
   });
 });
+
+const PAGES = ['index.html', 'about.html', 'work/insightout.html', 'cv.html', 'cv/hu.html', '404.html'];
 
 describe('header navigation', () => {
   const current = (file: string) =>
@@ -63,18 +59,37 @@ describe('header navigation', () => {
       .querySelectorAll('header nav a')
       .filter((a) => a.hasAttribute('aria-current'))
       .map((a) => [a.getAttribute('href'), a.getAttribute('aria-current')]);
+  it.each(PAGES)('%s links Work to / and then CV, without About', (file) => {
+    const links = read(file)
+      .querySelectorAll('header nav a')
+      .map((a) => [a.text.trim(), a.getAttribute('href')]);
+    expect(links).toEqual([
+      ['Work', '/'],
+      ['CV', '/cv'],
+    ]);
+  });
   it('marks the current page and section', () => {
-    expect(current('work.html')).toEqual([['/work', 'page']]);
-    expect(current('work/insightout.html')).toEqual([['/work', 'true']]);
+    expect(current('index.html')).toEqual([['/', 'page']]);
+    expect(current('work/insightout.html')).toEqual([['/', 'true']]);
     expect(current('cv.html')).toEqual([['/cv', 'page']]);
     expect(current('cv/hu.html')).toEqual([['/cv', 'true']]);
-    expect(current('about.html')).toEqual([['/about', 'page']]);
+    expect(current('about.html')).toEqual([]);
     expect(current('404.html')).toEqual([]);
   });
 });
 
+describe('footer', () => {
+  it.each(PAGES)('%s links to About and to the source', (file) => {
+    const hrefs = read(file)
+      .querySelectorAll('footer a')
+      .map((a) => [a.text.trim(), a.getAttribute('href')]);
+    expect(hrefs).toContainEqual(['About', '/about']);
+    expect(hrefs).toContainEqual(['This site is open source', 'https://github.com/amcsi/szeremi']);
+  });
+});
+
 describe('skip link', () => {
-  it.each(['index.html', 'work.html', 'cv.html', 'cv/hu.html', '404.html'])('%s starts with a link to <main>', (file) => {
+  it.each(PAGES)('%s starts with a link to <main>', (file) => {
     const root = read(file);
     expect(root.querySelector('body a')!.getAttribute('href')).toBe('#main');
     expect(root.querySelector('main')!.id).toBe('main');
@@ -99,9 +114,10 @@ describe('sitemap', () => {
     const origin = 'https://www.szeremi.org';
     const projects = loadShowcase().projects.filter((p) => p.id !== 'ici').map((p) => `${origin}/work/${p.id}`);
     expect(projects).toHaveLength(8);
-    for (const url of [`${origin}/`, `${origin}/about`, `${origin}/work`, `${origin}/cv`, `${origin}/cv/hu`, ...projects]) {
+    for (const url of [`${origin}/`, `${origin}/about`, `${origin}/cv`, `${origin}/cv/hu`, ...projects]) {
       expect(locs).toContain(url);
     }
+    expect(locs).not.toContain(`${origin}/work`);
     expect(locs.filter((l) => l.endsWith('/') && l !== `${origin}/`)).toEqual([]);
     expect(locs.some((l) => l.includes('404'))).toBe(false);
   });

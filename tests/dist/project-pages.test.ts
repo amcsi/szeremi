@@ -42,8 +42,10 @@ describe('dist/work/insightout.html', () => {
     expect(root.text).toContain(extras.insightout.years);
     expect(root.text).toContain(extras.insightout.owned);
   });
-  it('links back to /work', () => {
-    expect(root.querySelectorAll('main a').some((a) => a.getAttribute('href') === '/work')).toBe(true);
+  it('links back to the work hub at /', () => {
+    const back = root.querySelectorAll('main a').find((a) => a.text.includes('All work'));
+    expect(back?.getAttribute('href')).toBe('/');
+    expect(root.querySelectorAll('a').some((a) => a.getAttribute('href') === '/work')).toBe(false);
   });
   it('has 7 lazy gallery thumbnails inside buttons', () => {
     const thumbs = root.querySelectorAll('button[type="button"] img');

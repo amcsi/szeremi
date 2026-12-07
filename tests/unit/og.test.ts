@@ -45,7 +45,6 @@ describe('OG_PAGES', () => {
       'index',
       'about',
       'not-found',
-      'work',
       'cv',
       'cv-hu',
       ...projectIds.map((id) => `work-${id}`),
