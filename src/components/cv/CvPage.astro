@@ -7,6 +7,7 @@ import ProjectEntry from './ProjectEntry.astro';
 import SkillGroup from './SkillGroup.astro';
 import ToptalBadge from '../ToptalBadge.astro';
 import HuFlag from '../HuFlag.astro';
+import ShowcaseCards from './ShowcaseCards.astro';
 import {
   COMPANY_REELS,
   EMPLOYER_NAMES,
@@ -74,16 +75,7 @@ const reelsFor = (workName: string) =>
         const reels = reelsFor(job.name);
         return (
           <WorkEntry job={job} lang={lang}>
-            {projects.length > 0 && (
-              <p class="showcase">
-                <span>{labels.showcase}</span>
-                {projects.map((p) => (
-                  <a href={`/work/${p.id}`} hreflang={lang === 'en' ? undefined : 'en'}>
-                    {p.name}
-                  </a>
-                ))}
-              </p>
-            )}
+            {projects.length > 0 && <ShowcaseCards projects={projects} lang={lang} />}
             {reels.length > 0 && (
               <p class="showcase">
                 <span>{labels.reels}</span>

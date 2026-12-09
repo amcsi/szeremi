@@ -1,0 +1,130 @@
+---
+import type { Lang } from '../../lib/resume';
+import { cvLabels } from '../../lib/i18n';
+import { cardImage, loadShowcase, videosEnabled, videosFor, type ShowcaseProject } from '../../lib/showcase';
+
+interface Props {
+  projects: ShowcaseProject[];
+  lang: Lang;
+}
+
+const { projects, lang } = Astro.props;
+const sc = loadShowcase();
+const labels = cvLabels[lang];
+const withVideos = videosEnabled();
+const cards = projects.map((project) => ({
+  project,
+  image: cardImage(sc, project),
+  hasVideo: withVideos && videosFor(sc, project.id).length > 0,
+}));
+---
+
+<div class="showcase-cards">
+  <p class="label">{labels.showcase}</p>
+  <ul>
+    {
+      cards.map(({ project, image, hasVideo }) => (
+        <li>
+          {/* The project pages are English-only. */}
+          <a href={`/work/${project.id}`} hreflang={lang === 'en' ? undefined : 'en'}>
+            {/* Decorative: the project name names the link. */}
+            <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" />
+            <span class="name">{project.name}</span>
+            {hasVideo && <span class="video">▶ {labels.video}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .showcase-cards {
+    margin-top: 16px;
+  }
+  .label {
+    margin: 0 0 8px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+    gap: 10px;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    transition:
+      transform 0.15s ease,
+      border-color 0.15s ease;
+  }
+  a:hover,
+  a:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .name {
+    padding: 6px 8px 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .video {
+    padding: 2px 8px 0;
+    color: var(--accent-2-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  a > :last-child {
+    padding-bottom: 8px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+    a:hover,
+    a:focus-visible {
+      transform: none;
+    }
+  }
+  /* On paper the thumbnails waste space; keep the project names as a plain list. */
+  @media print {
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+    }
+    a {
+      border: 0;
+      background: none;
+    }
+    img,
+    .video {
+      display: none;
+    }
+    .name {
+      padding: 0;
+    }
+  }
+</style>

@@ -11,17 +11,15 @@ import VideoPlayer from '../components/showcase/VideoPlayer.astro';
 import manifest from '../data/showcase/media-manifest.json';
 import { getResume } from '../lib/resume';
 import {
+  cardImage,
   employerLabel,
   extraFor,
   loadShowcase,
   projectsWithMedia,
   reel,
-  screenshotsFor,
-  staticUrl,
   videoUrl,
   videosEnabled,
   videosFor,
-  type ShowcaseProject,
 } from '../lib/showcase';
 import { PITCH_HEADLINE, PITCH_LINE } from '../lib/site';
 
@@ -44,17 +42,6 @@ const showreelVideo = reel(sc, 'mix-all');
 if (!showreelVideo) throw new Error('showcase.json has no mix-all reel');
 const showreelUrl = videoUrl(showreelVideo.src, base, manifest);
 
-function cardImage(project: ShowcaseProject) {
-  const [shot] = screenshotsFor(sc, project.id);
-  if (shot) return { src: staticUrl(shot.thumb), width: shot.width, height: shot.height };
-  const [video] = videosFor(sc, project.id);
-  if (!video) throw new Error(`${project.id} has neither a screenshot nor a video`);
-  return {
-    src: staticUrl(video.poster),
-    width: video.width,
-    height: video.height,
-  };
-}
 const withVideos = videosEnabled();
 const cards = projectsWithMedia(sc, { videosEnabled: withVideos })
   .filter((p) => !FEATURED.includes(p.id))
@@ -62,7 +49,7 @@ const cards = projectsWithMedia(sc, { videosEnabled: withVideos })
     project,
     label: employerLabel(sc, project),
     years: extraFor(project.id).years,
-    image: cardImage(project),
+    image: cardImage(sc, project),
     hasVideo: withVideos && videosFor(sc, project.id).length > 0,
   }));
 ---

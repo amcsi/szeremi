@@ -155,3 +155,12 @@ export function extraFor(projectId: string): { owned: string; years: string } {
 }
 
 export { formatTimestamp } from './time';
+
+/** The thumbnail a project card shows: its first screenshot, or the poster of a video-only project. */
+export function cardImage(sc: Showcase, project: ShowcaseProject): { src: string; width: number; height: number } {
+  const [shot] = screenshotsFor(sc, project.id);
+  if (shot) return { src: staticUrl(shot.thumb), width: shot.width, height: shot.height };
+  const [video] = videosFor(sc, project.id);
+  if (!video) throw new Error(`${project.id} has neither a screenshot nor a video`);
+  return { src: staticUrl(video.poster), width: video.width, height: video.height };
+}

@@ -56,6 +56,24 @@ describe('company reel pages', () => {
     expect(videos[0].getAttribute('src')).toMatch(video(id));
     expect(page.querySelectorAll('button[data-start]').length).toBeGreaterThan(0);
   });
+  it('marks the CV showcase cards that have a video, in each language', () => {
+    for (const [file, label] of [
+      ['cv.html', '▶ Video'],
+      ['cv/hu.html', '▶ Videó'],
+    ]) {
+      const labelled = parse(read(file))
+        .querySelectorAll('.showcase-cards a')
+        .filter((a) => a.text.includes(label))
+        .map((a) => a.getAttribute('href'));
+      expect(labelled, file).toEqual([
+        '/work/insightout',
+        '/work/sentrics',
+        '/work/channel-dynamics',
+        '/work/digital-signage',
+        '/work/ici',
+      ]);
+    }
+  });
   it('is linked from the Wolf & Company entry on both CVs', () => {
     for (const file of ['cv.html', 'cv/hu.html']) {
       const entry = parse(read(file))

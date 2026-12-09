@@ -190,6 +190,19 @@ describe('CV entries link to the showcase', () => {
     expect(hu.text).toContain('Projektbemutató:');
     expect(hu.text).not.toContain('Project showcase');
   });
+  it('shows each showcase link as a card with a sized, decorative thumbnail and the project name', () => {
+    const cards = workEntry('cv.html', 'Wolf & Company').querySelectorAll('.showcase-cards a');
+    expect(cards).toHaveLength(8);
+    for (const card of cards) {
+      const img = card.querySelector('img')!;
+      expect(img.getAttribute('src')).toMatch(/^\/showcase\/media\/shots\/.+-thumb\.webp$/);
+      expect(img.getAttribute('alt')).toBe('');
+      expect(img.getAttribute('loading')).toBe('lazy');
+      expect(img.getAttribute('width')).toBeTruthy();
+      expect(card.querySelector('.name')?.text.trim()).toBeTruthy();
+      expect(card.text).not.toContain('Video');
+    }
+  });
   it('has no video reel links or pages when videos are off', () => {
     expect(workEntry('cv.html', 'Wolf & Company').text).not.toContain('Video reels:');
     expect(existsSync(join(process.cwd(), 'dist/work/reel'))).toBe(false);

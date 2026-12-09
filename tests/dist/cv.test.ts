@@ -41,7 +41,8 @@ describe('dist/cv.html', () => {
       'Front-end & product',
       'Backend, auth & infrastructure',
     ]);
-    expect(wolf.querySelectorAll('ul').map((u) => u.querySelectorAll('li').length)).toEqual([3, 4, 3]);
+    const bulletLists = wolf.querySelectorAll('ul').filter((u) => !u.closest('.showcase-cards'));
+    expect(bulletLists.map((u) => u.querySelectorAll('li').length)).toEqual([3, 4, 3]);
   });
   it('lists technologies per role', () => {
     const lifeworks = root.querySelectorAll('article.work')[1];

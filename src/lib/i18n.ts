@@ -17,6 +17,7 @@ export const cvLabels: Record<
     badgeHire: string;
     showcase: string;
     reels: string;
+    video: string;
     technologies: string;
   }
 > = {
@@ -35,6 +36,7 @@ export const cvLabels: Record<
     badgeHire: 'Hire me',
     showcase: 'Project showcase:',
     reels: 'Video reels:',
+    video: 'Video',
     technologies: 'Technologies:',
   },
   hu: {
@@ -52,6 +54,7 @@ export const cvLabels: Record<
     badgeHire: 'Szerződtess',
     showcase: 'Projektbemutató:',
     reels: 'Videók:',
+    video: 'Videó',
     technologies: 'Technológiák:',
   },
 };
