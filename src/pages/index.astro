@@ -1,14 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactLinks from '../components/ContactLinks.astro';
+import ExperienceTimeline from '../components/home/ExperienceTimeline.astro';
+import FeaturedProject from '../components/home/FeaturedProject.astro';
 import PersonalProjects from '../components/PersonalProjects.astro';
 import PersonJsonLd from '../components/PersonJsonLd.astro';
 import ProjectCard from '../components/showcase/ProjectCard.astro';
+import ToptalBadge from '../components/ToptalBadge.astro';
 import VideoPlayer from '../components/showcase/VideoPlayer.astro';
 import manifest from '../data/showcase/media-manifest.json';
 import { getResume } from '../lib/resume';
 import {
-  EMPLOYER_NAMES,
   employerLabel,
   extraFor,
   loadShowcase,
@@ -19,7 +21,6 @@ import {
   videoUrl,
   videosEnabled,
   videosFor,
-  type ReelId,
   type ShowcaseProject,
 } from '../lib/showcase';
 import { PITCH_HEADLINE, PITCH_LINE } from '../lib/site';
@@ -29,18 +30,19 @@ const { basics } = resume;
 const sc = loadShowcase();
 const base = import.meta.env.MEDIA_BASE_URL;
 
-// Without MEDIA_BASE_URL videoUrl() is null, so the reel and mixes are left out entirely.
-function reelWithUrl(id: ReelId) {
-  const video = reel(sc, id);
-  if (!video) throw new Error(`showcase.json has no ${id} reel`);
-  const url = videoUrl(video.src, base, manifest);
-  return url ? { video, url } : null;
-}
-const showreel = reelWithUrl('mix-all');
-const mixes = (['mix-ttg', 'mix-wolf'] as const).flatMap((id) => {
-  const mix = reelWithUrl(id);
-  return mix ? [mix] : [];
-});
+// The three projects that lead the page; the rest go in the compact grid below.
+const FEATURED = ['insightout', 'sentrics', 'digital-signage'];
+const project = (id: string) => {
+  const found = sc.projects.find((p) => p.id === id);
+  if (!found) throw new Error(`showcase.json has no project "${id}"`);
+  return found;
+};
+const featured = FEATURED.map(project);
+
+// Without MEDIA_BASE_URL videoUrl() is null, so the reel is left out entirely.
+const showreelVideo = reel(sc, 'mix-all');
+if (!showreelVideo) throw new Error('showcase.json has no mix-all reel');
+const showreelUrl = videoUrl(showreelVideo.src, base, manifest);
 
 function cardImage(project: ShowcaseProject) {
   const [shot] = screenshotsFor(sc, project.id);
@@ -53,12 +55,16 @@ function cardImage(project: ShowcaseProject) {
     height: video.height,
   };
 }
-const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((project) => ({
-  project,
-  label: employerLabel(sc, project),
-  years: extraFor(project.id).years,
-  image: cardImage(project),
-}));
+const withVideos = videosEnabled();
+const cards = projectsWithMedia(sc, { videosEnabled: withVideos })
+  .filter((p) => !FEATURED.includes(p.id))
+  .map((project) => ({
+    project,
+    label: employerLabel(sc, project),
+    years: extraFor(project.id).years,
+    image: cardImage(project),
+    hasVideo: withVideos && videosFor(sc, project.id).length > 0,
+  }));
 ---
 
 <Base
@@ -73,23 +79,46 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
     <span class="photo">
       <img src={basics.image} alt={basics.name} width="180" height="180" />
     </span>
-    <div>
+    <div class="intro">
       <p class="name">{basics.name}</p>
       <h1>{PITCH_HEADLINE}</h1>
       <p class="pitch">{PITCH_LINE}</p>
+      <p class="actions">
+        <a class="button primary" href="/cv">CV</a>
+        <a class="button" href="#contact-heading">Contact</a>
+      </p>
     </div>
+    <ToptalBadge />
   </header>
 
+  <section aria-labelledby="featured-heading">
+    <h2 class="accent-underline" id="featured-heading">Featured work</h2>
+    <div class="featured">
+      {featured.map((p) => <FeaturedProject project={p} />)}
+    </div>
+  </section>
+
   {
-    showreel && (
-      <div class="showreel">
-        <VideoPlayer video={showreel.video} url={showreel.url} />
-      </div>
+    showreelUrl && (
+      <section aria-labelledby="reel-heading">
+        <h2 class="accent-underline" id="reel-heading">Highlights reel</h2>
+        <p class="intro-line">Short clips from across these projects; pick a chapter to jump to it.</p>
+        <VideoPlayer video={showreelVideo} url={showreelUrl} />
+      </section>
     )
   }
 
+  <section aria-labelledby="experience-heading">
+    <h2 class="accent-underline" id="experience-heading">Experience</h2>
+    <p class="continuity">
+      Eight years on the same products, 2018–2026: first at Treehouse Technology Group, then at Wolf & Company after it acquired Treehouse in 2024.
+    </p>
+    <ExperienceTimeline resume={resume} />
+    <p class="cv-link"><a href="/cv">Full CV →</a></p>
+  </section>
+
   <section aria-labelledby="work-heading">
-    <h2 class="accent-underline" id="work-heading">Work</h2>
+    <h2 class="accent-underline" id="work-heading">Other client work</h2>
     <ul class="cards">
       {
         cards.map((card) => (
@@ -99,21 +128,6 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
         ))
       }
     </ul>
-    <p class="continuity">
-      Eight years on the same products, 2018–2026: first at Treehouse Technology Group, then at Wolf & Company after it acquired Treehouse in 2024.
-    </p>
-    {
-      mixes.length > 0 && (
-        <div class="mixes">
-          {mixes.map(({ video, url }) => (
-            <div>
-              <h3>{EMPLOYER_NAMES[video.employer ?? ''] ?? video.title}</h3>
-              <VideoPlayer video={video} url={url} />
-            </div>
-          ))}
-        </div>
-      )
-    }
   </section>
 
   <section aria-labelledby="personal-heading">
@@ -121,12 +135,10 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
     <PersonalProjects resume={resume} />
   </section>
 
-  <section aria-labelledby="contact-heading">
+  <section aria-labelledby="contact-heading" class="last">
     <h2 class="accent-underline" id="contact-heading">Contact</h2>
-    <ContactLinks resume={resume} />
+    <ContactLinks resume={resume} badge={false} />
   </section>
-
-  <p class="cv-link"><a href="/cv">Full CV →</a></p>
 </Base>
 
 <style>
@@ -135,7 +147,7 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
     flex-wrap: wrap;
     align-items: center;
     gap: 24px 32px;
-    padding-block: 48px 32px;
+    padding-block: 48px 16px;
   }
   .photo {
     flex: none;
@@ -151,7 +163,7 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
     border: 4px solid var(--bg);
     border-radius: 50%;
   }
-  .hero > div {
+  .intro {
     flex: 1 1 320px;
   }
   .name {
@@ -170,32 +182,61 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
     color: var(--text-muted);
     font-size: 1.2rem;
   }
-  .showreel {
-    margin-bottom: 16px;
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0 0;
+  }
+  .button {
+    display: inline-block;
+    padding: 8px 22px;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .button.primary {
+    border-color: var(--accent-text);
+    background: var(--accent-text);
+    color: var(--bg);
+  }
+  .button:hover,
+  .button:focus-visible {
+    border-color: var(--accent-text);
+    background: var(--accent-text);
+    color: var(--bg);
+  }
+  .button.primary:hover,
+  .button.primary:focus-visible {
+    background: var(--accent-2-text);
+    border-color: var(--accent-2-text);
+  }
+  .hero :global(.badge-wrap) {
+    flex: none;
+    margin-inline: auto;
   }
   section {
     margin-top: 56px;
+  }
+  section.last {
+    margin-bottom: 64px;
   }
   h2 {
     display: inline-block;
     margin: 0 0 30px;
     font-size: 1.8rem;
   }
-  h3 {
-    margin: 0 0 12px;
-    color: var(--accent-text);
-    font-size: 1.2rem;
-  }
-  .cards {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+  .featured {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-    gap: 24px;
+    gap: 48px;
+  }
+  .intro-line {
+    margin: -14px 0 16px;
+    color: var(--text-muted);
   }
   .continuity {
-    margin: 40px 0 0;
+    margin: 0 0 28px;
     padding: 16px 20px;
     border-left: 4px solid var(--accent);
     border-radius: 0 var(--radius-media) var(--radius-media) 0;
@@ -204,15 +245,17 @@ const cards = projectsWithMedia(sc, { videosEnabled: videosEnabled() }).map((pro
     font-size: 1.1rem;
     font-weight: 600;
   }
-  .mixes {
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-    gap: 32px;
-    margin-top: 32px;
+    grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+    gap: 20px;
   }
   .cv-link {
-    margin: 56px 0 64px;
-    font-size: 1.25rem;
+    margin: 28px 0 0;
+    font-size: 1.2rem;
     font-weight: var(--heading-weight);
   }
   .cv-link a {

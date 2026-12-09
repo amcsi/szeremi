@@ -88,6 +88,12 @@ export const EMPLOYER_WORK_NAMES: Record<string, string> = {
   wolf: 'Wolf & Company',
 };
 
+// Each employer's mix reel gets its own page at /work/reel/<slug>, linked from that CV entry.
+export const COMPANY_REELS: { employer: string; slug: string; reel: ReelId }[] = [
+  { employer: 'ttg', slug: 'treehouse', reel: 'mix-ttg' },
+  { employer: 'wolf', slug: 'wolf', reel: 'mix-wolf' },
+];
+
 let cached: Showcase | undefined;
 
 export function loadShowcase(): Showcase {

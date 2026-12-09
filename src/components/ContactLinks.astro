@@ -4,12 +4,15 @@ import type { Resume } from '../lib/resume';
 
 interface Props {
   resume: Resume;
+  /** The homepage shows the badge in its hero instead. */
+  badge?: boolean;
 }
 
 // The profiles a client or hiring manager needs; the CV lists the rest.
 const NETWORKS = ['GitHub', 'LinkedIn'];
 
-const { basics } = Astro.props.resume;
+const { resume, badge = true } = Astro.props;
+const { basics } = resume;
 const profiles = NETWORKS.map((network) => {
   const profile = basics.profiles.find((p) => p.network === network);
   if (!profile) throw new Error(`No ${network} profile in resume.json basics.profiles`);
@@ -28,7 +31,7 @@ const links = [{ label: basics.email, href: `mailto:${basics.email}` }, ...profi
       ))
     }
   </ul>
-  <ToptalBadge />
+  {badge && <ToptalBadge />}
 </div>
 
 <style>

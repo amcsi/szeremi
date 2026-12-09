@@ -4,7 +4,16 @@ import { Resvg } from '@resvg/resvg-js';
 import satori, { type SatoriOptions } from 'satori';
 import sharp from 'sharp';
 import { getResume } from './resume';
-import { loadShowcase, projectsWithMedia, screenshotsFor, staticUrl, videosFor } from './showcase';
+import {
+  COMPANY_REELS,
+  EMPLOYER_NAMES,
+  loadShowcase,
+  projectsWithMedia,
+  reel,
+  screenshotsFor,
+  staticUrl,
+  videosFor,
+} from './showcase';
 import { PITCH_HEADLINE, PITCH_LINE, SITE_NAME } from './site';
 
 export interface OgPage {
@@ -26,6 +35,15 @@ function projectPages(): OgPage[] {
   });
 }
 
+function reelPages(): OgPage[] {
+  const sc = loadShowcase();
+  return COMPANY_REELS.map(({ employer, slug, reel: id }) => {
+    const video = reel(sc, id);
+    if (!video) throw new Error(`showcase.json has no ${id} reel`);
+    return { slug: `reel-${slug}`, title: `${EMPLOYER_NAMES[employer]} reel`, subtitle: PITCH_HEADLINE, imageFile: staticUrl(video.poster) };
+  });
+}
+
 const huBasics = getResume('hu').basics;
 
 export const OG_PAGES: OgPage[] = [
@@ -35,6 +53,7 @@ export const OG_PAGES: OgPage[] = [
   { slug: 'cv', title: `${SITE_NAME} — CV`, subtitle: getResume('en').basics.label },
   { slug: 'cv-hu', title: `${huBasics.name} — Önéletrajz`, subtitle: huBasics.label, name: huBasics.name },
   ...projectPages(),
+  ...reelPages(),
 ];
 
 const WIDTH = 1200;

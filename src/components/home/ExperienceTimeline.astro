@@ -1,0 +1,76 @@
+---
+import type { Resume } from '../../lib/resume';
+
+interface Props {
+  resume: Resume;
+}
+
+const { resume } = Astro.props;
+
+// "2018–2026", or "2009" for a role that started and ended in the same year.
+function years(start: string, end: string | null | undefined): string {
+  const from = start.slice(0, 4);
+  const to = end ? end.slice(0, 4) : 'now';
+  return from === to ? from : `${from}–${to}`;
+}
+
+const jobs = resume.work.map((job) => {
+  if (!job.custom?.tagline) throw new Error(`resume.json work entry "${job.name}" has no custom.tagline`);
+  return { name: job.name, position: job.position, years: years(job.startDate, job.endDate), line: job.custom.tagline };
+});
+---
+
+<ol class="timeline">
+  {
+    jobs.map((job) => (
+      <li>
+        <span class="years">{job.years}</span>
+        <div>
+          <p class="role">
+            <strong>{job.name}</strong> <span class="position">· {job.position}</span>
+          </p>
+          <p class="line">{job.line}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 2px 16px;
+  }
+  .years {
+    padding-top: 2px;
+    color: var(--accent-2-text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  p {
+    margin: 0;
+  }
+  .role strong {
+    font-size: 1.1rem;
+  }
+  .position {
+    color: var(--text-muted);
+  }
+  .line {
+    margin-top: 2px;
+    color: var(--text-muted);
+  }
+  @media (max-width: 520px) {
+    li {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

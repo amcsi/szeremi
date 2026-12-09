@@ -1,9 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse, type HTMLElement } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
 import { getResume } from '../../src/lib/resume';
-import { loadShowcase, projectsWithMedia } from '../../src/lib/showcase';
+import { extraFor, loadShowcase, projectsWithMedia } from '../../src/lib/showcase';
 import { PITCH_HEADLINE, PITCH_LINE } from '../../src/lib/site';
 
 // Built without MEDIA_BASE_URL. The media build is covered in tests/media-dist/home.test.ts.
@@ -34,18 +34,40 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
       true,
     );
   });
-  it('links the 8 project cards in showcase.json order', () => {
-    const cardLinks = hrefs.filter((h) => /^\/work\/[^/]+$/.test(h ?? ''));
-    const expected = loadShowcase()
-      .projects.filter((p) => p.id !== 'ici')
-      .map((p) => `/work/${p.id}`);
-    expect(cardLinks).toEqual(expected);
-    expect(cardLinks).toHaveLength(8);
-    expect(projectsWithMedia(loadShowcase(), { videosEnabled: false }).map((p) => `/work/${p.id}`)).toEqual(expected);
+  const FEATURED = ['/work/insightout', '/work/sentrics', '/work/digital-signage'];
+  const section = (heading: string) =>
+    main.querySelectorAll('section').find((s) => s.querySelector('h2')?.text.trim() === heading)!;
+  const workLinksIn = (heading: string) => [
+    ...new Set(
+      section(heading)
+        .querySelectorAll('a')
+        .map((a) => a.getAttribute('href'))
+        .filter((h) => /^\/work\/[^/]+$/.test(h ?? '')),
+    ),
+  ];
+  it('features InsightOut, Sentrics and Digital Signage, each with what Attila built', () => {
+    expect(workLinksIn('Featured work')).toEqual(FEATURED);
+    const text = section('Featured work').text;
+    for (const id of ['insightout', 'sentrics', 'digital-signage']) {
+      expect(text).toContain(extraFor(id).owned.slice(0, 40));
+    }
   });
-  it('gives each card a sized, decorative thumbnail', () => {
-    const cards = main.querySelectorAll('a').filter((a) => /^\/work\/[^/]+$/.test(a.getAttribute('href') ?? ''));
-    expect(cards).toHaveLength(8);
+  it('shows a screenshot for each featured project when videos are off', () => {
+    const imgs = section('Featured work').querySelectorAll('img');
+    expect(imgs).toHaveLength(3);
+    for (const img of imgs) expect(img.getAttribute('src')).toMatch(/^\/showcase\/media\/shots\/.+-thumb\.webp$/);
+  });
+  it('lists the other 5 projects with screenshots in the grid, in showcase.json order', () => {
+    const expected = loadShowcase()
+      .projects.filter((p) => p.id !== 'ici' && !FEATURED.includes(`/work/${p.id}`))
+      .map((p) => `/work/${p.id}`);
+    expect(workLinksIn('Other client work')).toEqual(expected);
+    expect(expected).toHaveLength(5);
+    expect(projectsWithMedia(loadShowcase(), { videosEnabled: false }).map((p) => p.id)).not.toContain('ici');
+  });
+  it('gives each grid card a sized, decorative thumbnail and no video label', () => {
+    const cards = section('Other client work').querySelectorAll('a.project-card');
+    expect(cards).toHaveLength(5);
     for (const card of cards) {
       const img = card.querySelector('img')!;
       expect(img.getAttribute('src')).toMatch(/^\/showcase\/media\/shots\/.+-thumb\.webp$/);
@@ -53,7 +75,21 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
       expect(img.getAttribute('alt')).toBe('');
       expect(img.getAttribute('width')).toBeTruthy();
       expect(img.getAttribute('height')).toBeTruthy();
+      expect(card.text).not.toContain('Video');
     }
+  });
+  it('has an experience timeline from the CV, newest first, with a one-line tagline each', () => {
+    const text = section('Experience').text;
+    const work = getResume('en').work;
+    let last = -1;
+    for (const job of work) {
+      const at = text.indexOf(job.name);
+      expect(at).toBeGreaterThan(last);
+      last = at;
+      expect(text).toContain(job.custom!.tagline!);
+    }
+    expect(text).toContain('2018–2026');
+    expect(text).toContain('2009');
   });
   it('has no video', () => {
     expect(root.querySelectorAll('video')).toHaveLength(0);
@@ -92,13 +128,24 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
     expect(hrefs.some((h) => h?.startsWith('https://www.toptal.com/developers/resume/attila-szeremi'))).toBe(true);
     expect(main.text).toContain('TOP 3% TALENT');
   });
-  it('links to the full CV', () => {
-    const cv = main.querySelectorAll('a').find((a) => a.getAttribute('href') === '/cv');
-    expect(cv?.text.trim()).toBe('Full CV →');
+  it('has CV and Contact buttons in the hero, and a full CV link under the timeline', () => {
+    const hero = main.querySelector('.hero')!;
+    const buttons = hero.querySelectorAll('a.button').map((a) => [a.text.trim(), a.getAttribute('href')]);
+    expect(buttons).toEqual([
+      ['CV', '/cv'],
+      ['Contact', '#contact-heading'],
+    ]);
+    expect(main.querySelector('#contact-heading')).toBeTruthy();
+    const full = section('Experience').querySelectorAll('a').find((a) => a.getAttribute('href') === '/cv');
+    expect(full?.text.trim()).toBe('Full CV →');
   });
-  it('orders the sections: work, personal projects, contact', () => {
+  it('shows the Toptal badge once, in the hero', () => {
+    expect(main.querySelectorAll('.toptal')).toHaveLength(1);
+    expect(main.querySelector('.hero .toptal')).toBeTruthy();
+  });
+  it('orders the sections without the reel when videos are off', () => {
     const headings = main.querySelectorAll('h2').map((h) => h.text.trim());
-    expect(headings).toEqual(['Work', 'Personal projects', 'Contact']);
+    expect(headings).toEqual(['Featured work', 'Experience', 'Other client work', 'Personal projects', 'Contact']);
   });
   it('has Person JSON-LD', () => {
     const script = root.querySelector('script[type="application/ld+json"]');
@@ -142,5 +189,9 @@ describe('CV entries link to the showcase', () => {
     expect(workLinks(hu)).toContain('/work/insightout');
     expect(hu.text).toContain('Projektbemutató:');
     expect(hu.text).not.toContain('Project showcase');
+  });
+  it('has no video reel links or pages when videos are off', () => {
+    expect(workEntry('cv.html', 'Wolf & Company').text).not.toContain('Video reels:');
+    expect(existsSync(join(process.cwd(), 'dist/work/reel'))).toBe(false);
   });
 });

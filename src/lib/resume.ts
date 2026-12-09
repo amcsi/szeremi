@@ -31,6 +31,8 @@ const workEntry = z
     custom: z
       .object({
         note: z.string().min(1).optional(),
+        /** One line for the homepage experience timeline. */
+        tagline: z.string().min(1).optional(),
         highlightGroups: z.array(highlightGroup).min(1).optional(),
       })
       .optional(),

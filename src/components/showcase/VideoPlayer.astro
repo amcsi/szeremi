@@ -4,9 +4,11 @@ import { formatTimestamp, staticUrl, type ShowcaseVideo } from '../../lib/showca
 interface Props {
   video: ShowcaseVideo;
   url: string;
+  /** List the chapter buttons under the video; compact spots link to a page that has them. */
+  chapters?: boolean;
 }
 
-const { video, url } = Astro.props;
+const { video, url, chapters = true } = Astro.props;
 const total = formatTimestamp(video.duration);
 ---
 
@@ -64,7 +66,7 @@ const total = formatTimestamp(video.duration);
     </button>
   </div>
   {
-    video.chapters.length > 0 && (
+    chapters && video.chapters.length > 0 && (
       <ol class="chapters" aria-label={`Chapters of ${video.title}`}>
         {video.chapters.map((c) => (
           <li>

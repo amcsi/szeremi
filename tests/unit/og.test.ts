@@ -48,6 +48,8 @@ describe('OG_PAGES', () => {
       'cv',
       'cv-hu',
       ...projectIds.map((id) => `work-${id}`),
+      'reel-treehouse',
+      'reel-wolf',
     ]);
   });
   it('titles the Hungarian CV in Hungarian', () => {
@@ -56,8 +58,8 @@ describe('OG_PAGES', () => {
   it('uses the Hungarian name order in the Hungarian CV header', () => {
     expect(OG_PAGES.find((p) => p.slug === 'cv-hu')?.name).toBe('Szeremi Attila');
   });
-  it('gives every project an image that exists under public/', () => {
-    for (const page of OG_PAGES.filter((p) => p.slug.startsWith('work-'))) {
+  it('gives every project and reel an image that exists under public/', () => {
+    for (const page of OG_PAGES.filter((p) => p.slug.startsWith('work-') || p.slug.startsWith('reel-'))) {
       expect(page.imageFile, page.slug).toBeDefined();
       expect(existsSync(join(process.cwd(), 'public', page.imageFile!)), page.imageFile).toBe(true);
     }

@@ -1,0 +1,97 @@
+---
+import EmployerChip from '../showcase/EmployerChip.astro';
+import VideoPlayer from '../showcase/VideoPlayer.astro';
+import manifest from '../../data/showcase/media-manifest.json';
+import { renderInline } from '../../lib/i18n';
+import {
+  employerLabel,
+  extraFor,
+  loadShowcase,
+  screenshotsFor,
+  staticUrl,
+  videoUrl,
+  videosFor,
+  type ShowcaseProject,
+} from '../../lib/showcase';
+
+interface Props {
+  project: ShowcaseProject;
+}
+
+const { project } = Astro.props;
+const sc = loadShowcase();
+const extra = extraFor(project.id);
+const href = `/work/${project.id}`;
+
+// The project's own video when videos are on; otherwise its first screenshot.
+const [firstVideo] = videosFor(sc, project.id);
+const url = firstVideo ? videoUrl(firstVideo.src, import.meta.env.MEDIA_BASE_URL, manifest) : null;
+const video = firstVideo && url ? { video: firstVideo, url } : null;
+const [shot] = screenshotsFor(sc, project.id);
+if (!video && !shot) throw new Error(`Featured project ${project.id} has nothing to show`);
+---
+
+<article class="featured">
+  <div class="media">
+    {
+      video ? (
+        <VideoPlayer video={video.video} url={video.url} chapters={false} />
+      ) : (
+        <a href={href} tabindex="-1" aria-hidden="true">
+          <img src={staticUrl(shot!.thumb)} alt="" width={shot!.width} height={shot!.height} loading="lazy" decoding="async" />
+        </a>
+      )
+    }
+  </div>
+  <div class="text">
+    <h3><a href={href}>{project.name}</a></h3>
+    <p class="tagline">{project.tagline}</p>
+    <EmployerChip label={`${employerLabel(sc, project)} · ${extra.years}`} />
+    <p class="owned" set:html={renderInline(extra.owned)} />
+    <a class="more" href={href}>{video ? 'Chapters, screenshots and details →' : 'Screenshots and details →'}</a>
+  </div>
+</article>
+
+<style>
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 20px 32px;
+    align-items: start;
+  }
+  .media img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    box-shadow: var(--shadow);
+  }
+  h3 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  h3 a:hover,
+  h3 a:focus-visible {
+    color: var(--accent-text);
+  }
+  .tagline {
+    margin: 2px 0 10px;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+  .owned {
+    margin: 14px 0 12px;
+  }
+  .more {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .more:hover {
+    text-decoration: underline;
+  }
+</style>

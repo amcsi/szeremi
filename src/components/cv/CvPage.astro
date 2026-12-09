@@ -6,7 +6,15 @@ import WorkEntry from './WorkEntry.astro';
 import ProjectEntry from './ProjectEntry.astro';
 import SkillGroup from './SkillGroup.astro';
 import ToptalBadge from '../ToptalBadge.astro';
-import { loadShowcase, projectsForWork, projectsWithMedia, videosEnabled } from '../../lib/showcase';
+import {
+  COMPANY_REELS,
+  EMPLOYER_NAMES,
+  EMPLOYER_WORK_NAMES,
+  loadShowcase,
+  projectsForWork,
+  projectsWithMedia,
+  videosEnabled,
+} from '../../lib/showcase';
 
 interface Props {
   lang: Lang;
@@ -26,6 +34,9 @@ const location = formatLocation(basics.location, basics.custom?.workMode, lang);
 
 // Showcase projects that have a /work page; each CV entry links back to its own.
 const showcaseProjects = projectsWithMedia(loadShowcase(), { videosEnabled: videosEnabled() });
+// Company reel pages exist only when videos are on.
+const reelsFor = (workName: string) =>
+  videosEnabled() ? COMPANY_REELS.filter((r) => EMPLOYER_WORK_NAMES[r.employer] === workName) : [];
 ---
 
 <article class="cv">
@@ -56,6 +67,7 @@ const showcaseProjects = projectsWithMedia(loadShowcase(), { videosEnabled: vide
     {
       resume.work.map((job) => {
         const projects = projectsForWork(showcaseProjects, job.name);
+        const reels = reelsFor(job.name);
         return (
           <WorkEntry job={job} lang={lang}>
             {projects.length > 0 && (
@@ -64,6 +76,16 @@ const showcaseProjects = projectsWithMedia(loadShowcase(), { videosEnabled: vide
                 {projects.map((p) => (
                   <a href={`/work/${p.id}`} hreflang={lang === 'en' ? undefined : 'en'}>
                     {p.name}
+                  </a>
+                ))}
+              </p>
+            )}
+            {reels.length > 0 && (
+              <p class="showcase">
+                <span>{labels.reels}</span>
+                {reels.map((r) => (
+                  <a href={`/work/reel/${r.slug}`} hreflang={lang === 'en' ? undefined : 'en'}>
+                    {EMPLOYER_NAMES[r.employer]}
                   </a>
                 ))}
               </p>

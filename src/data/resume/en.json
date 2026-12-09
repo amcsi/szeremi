@@ -80,7 +80,8 @@
             "name": "Backend, auth & infrastructure",
             "count": 3
           }
-        ]
+        ],
+        "tagline": "Long-lived Laravel and React products for clients in business intelligence, senior care, healthcare and equity research, plus their AWS infrastructure."
       }
     },
     {
@@ -111,7 +112,10 @@
         "ReactJS",
         "MongoDB",
         "Vagrant"
-      ]
+      ],
+      "custom": {
+        "tagline": "Senior backend developer, one of nearly 20, on an employee recognition, benefits and well-being platform in PHP 7 and Zend Framework 2."
+      }
     },
     {
       "name": "Net Efficiency Ltd",
@@ -136,7 +140,10 @@
         "Git",
         "SVN",
         "Debian"
-      ]
+      ],
+      "custom": {
+        "tagline": "A vehicle-glass repair booking wizard rolled out across several countries, in Zend Framework 2, jQuery and AngularJS."
+      }
     },
     {
       "name": "Stylers Group",
@@ -157,7 +164,10 @@
         "HTML",
         "Git",
         "JavaScript"
-      ]
+      ],
+      "custom": {
+        "tagline": "PHP and jQuery web applications with Facebook, Twitter and YouTube integrations."
+      }
     },
     {
       "name": "PPT Consulting",
@@ -172,7 +182,10 @@
         "JavaScript",
         "CSS",
         "XML"
-      ]
+      ],
+      "custom": {
+        "tagline": "A JavaScript-heavy Ext JS social network for college students."
+      }
     },
     {
       "name": "Ingatlannet.hu",
@@ -181,7 +194,10 @@
       "endDate": "2009-09",
       "highlights": [
         "Built and unit-tested new features in PHP for an established real-estate listings platform."
-      ]
+      ],
+      "custom": {
+        "tagline": "New features, with unit tests, for an established real-estate listings platform."
+      }
     }
   ],
   "projects": [

@@ -1,0 +1,56 @@
+---
+import Base from '../../../layouts/Base.astro';
+import VideoPlayer from '../../../components/showcase/VideoPlayer.astro';
+import manifest from '../../../data/showcase/media-manifest.json';
+import { COMPANY_REELS, EMPLOYER_NAMES, loadShowcase, reel, videoUrl } from '../../../lib/showcase';
+
+// Without MEDIA_BASE_URL there is no video to show, so the reel pages are not built at all.
+export function getStaticPaths() {
+  const sc = loadShowcase();
+  return COMPANY_REELS.flatMap(({ employer, slug, reel: id }) => {
+    const video = reel(sc, id);
+    if (!video) throw new Error(`showcase.json has no ${id} reel`);
+    const url = videoUrl(video.src, import.meta.env.MEDIA_BASE_URL, manifest);
+    return url ? [{ params: { slug }, props: { company: EMPLOYER_NAMES[employer], video, url } }] : [];
+  });
+}
+
+const { company, video, url } = Astro.props;
+const title = `${company} reel`;
+---
+
+<Base
+  title={title}
+  description={`Video highlights of what Attila Szeremi built at ${company}, with chapters for each feature.`}
+  path={`/work/reel/${Astro.params.slug}`}
+  ogSlug={`reel-${Astro.params.slug}`}
+>
+  <article class="reel">
+    <p class="back"><a href="/cv">← CV</a> · <a href="/">All work</a></p>
+    <h1>{title}</h1>
+    <p class="intro">Highlights of features Attila built at {company}. Pick a chapter to jump to it.</p>
+    <VideoPlayer video={video} url={url} />
+  </article>
+</Base>
+
+<style>
+  .reel {
+    padding-block: 32px 64px;
+  }
+  .back {
+    margin: 0;
+    font-weight: 600;
+  }
+  .back a {
+    text-decoration: none;
+  }
+  h1 {
+    margin: 16px 0 4px;
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .intro {
+    margin: 0 0 24px;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+  }
+</style>
