@@ -29,7 +29,6 @@ describe('dist/cv.html', () => {
     const note = jobs[0].querySelector('.note')!;
     expect(note.text).toBe('Formerly Treehouse Technology Group; engagement began via Toptal.');
     expect(note.querySelectorAll('a').map((a) => a.getAttribute('href'))).toEqual([
-      'https://treehousetechgroup.com/',
       'https://toptal.com/',
     ]);
     expect(jobs[0].text).toContain('May 2018 – Oct 2026');

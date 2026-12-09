@@ -47,7 +47,7 @@
     {
       "name": "Wolf & Company",
       "position": "Remote Full-Stack Developer",
-      "url": "https://wolfandco.com/",
+      "url": "https://www.wolfandco.com/",
       "location": "Budapest, Hungary · Remote",
       "type": "Full-time",
       "startDate": "2018-05",
@@ -66,7 +66,7 @@
         "Built multi-environment Terraform projects for AWS with CI and push-to-deploy; managed Laravel servers with Forge and front-end hosting on S3/CloudFront/ACM."
       ],
       "custom": {
-        "note": "Formerly [Treehouse Technology Group](https://treehousetechgroup.com/); engagement began via [Toptal](https://toptal.com/).",
+        "note": "Formerly Treehouse Technology Group; engagement began via [Toptal](https://toptal.com/).",
         "highlightGroups": [
           {
             "name": "Data & platform",
@@ -87,7 +87,6 @@
     {
       "name": "LifeWorks",
       "position": "Remote Senior Backend API Developer",
-      "url": "http://workangel.com/",
       "location": "London",
       "startDate": "2015-01",
       "endDate": "2017-12",
@@ -120,7 +119,6 @@
     {
       "name": "Net Efficiency Ltd",
       "position": "Full Stack Developer",
-      "url": "http://netefficiency.co.uk/",
       "location": "London, United Kingdom",
       "startDate": "2012-11",
       "endDate": "2014-11",
@@ -148,7 +146,7 @@
     {
       "name": "Stylers Group",
       "position": "Full-stack web developer",
-      "url": "http://stylers.hu/",
+      "url": "https://stylersgroup.com/",
       "location": "Budapest, Hungary",
       "startDate": "2011-04",
       "endDate": "2012-10",
@@ -172,7 +170,6 @@
     {
       "name": "PPT Consulting",
       "position": "ExtJS Frontend Developer",
-      "url": "http://ppt.eu/",
       "location": "Budapest",
       "startDate": "2010-09",
       "endDate": "2011-04",

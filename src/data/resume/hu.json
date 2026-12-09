@@ -47,7 +47,7 @@
     {
       "name": "Wolf & Company",
       "position": "Full-stack fejlesztő (távmunka)",
-      "url": "https://wolfandco.com/",
+      "url": "https://www.wolfandco.com/",
       "location": "Budapest, Magyarország · távmunka",
       "type": "Teljes munkaidő",
       "startDate": "2018-05",
@@ -66,7 +66,7 @@
         "Több környezetet kezelő Terraform-projekteket hoztam létre AWS-re, CI-jal és push-to-deploy telepítéssel; a Laravel-szervereket a Laravel Forge segítségével üzemeltettem, a frontendet pedig S3/CloudFront/ACM-en hosztoltam."
       ],
       "custom": {
-        "note": "Korábban [Treehouse Technology Group](https://treehousetechgroup.com/); az együttműködés a [Toptal](https://toptal.com/) révén indult.",
+        "note": "Korábban Treehouse Technology Group; az együttműködés a [Toptal](https://toptal.com/) révén indult.",
         "highlightGroups": [
           {
             "name": "Adat és platform",
@@ -86,7 +86,6 @@
     {
       "name": "LifeWorks",
       "position": "Senior backend API-fejlesztő (távmunka)",
-      "url": "http://workangel.com/",
       "location": "London",
       "startDate": "2015-01",
       "endDate": "2017-12",
@@ -116,7 +115,6 @@
     {
       "name": "Net Efficiency Ltd",
       "position": "Full-stack fejlesztő",
-      "url": "http://netefficiency.co.uk/",
       "location": "London, Egyesült Királyság",
       "startDate": "2012-11",
       "endDate": "2014-11",
@@ -141,7 +139,7 @@
     {
       "name": "Stylers Group",
       "position": "Full-stack webfejlesztő",
-      "url": "http://stylers.hu/",
+      "url": "https://stylersgroup.com/",
       "location": "Budapest, Magyarország",
       "startDate": "2011-04",
       "endDate": "2012-10",
@@ -162,7 +160,6 @@
     {
       "name": "PPT Consulting",
       "position": "ExtJS frontendfejlesztő",
-      "url": "http://ppt.eu/",
       "location": "Budapest",
       "startDate": "2010-09",
       "endDate": "2011-04",
