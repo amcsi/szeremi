@@ -7,20 +7,62 @@ interface Props {
 }
 
 const { video, url } = Astro.props;
+const total = formatTimestamp(video.duration);
 ---
 
-<div class="video-player" data-video-player>
-  <video
-    src={url}
-    poster={staticUrl(video.poster)}
-    width={video.width}
-    height={video.height}
-    controls
-    preload="none"
-    muted={video.muted}
-    playsinline
-    aria-label={video.title}
-  ></video>
+<div class="video-player" data-video-player data-duration={video.duration}>
+  <div class="frame">
+    <!-- Native controls are the no-JavaScript fallback; the script swaps them for the bar below,
+         which sits under the video so it never covers the captions burned into its bottom edge. -->
+    <video
+      src={url}
+      poster={staticUrl(video.poster)}
+      width={video.width}
+      height={video.height}
+      controls
+      preload="none"
+      muted={video.muted}
+      playsinline
+      aria-label={video.title}
+    ></video>
+    <button type="button" class="big-play" data-big-play hidden aria-label={`Play ${video.title}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+    </button>
+  </div>
+  <div class="bar" data-bar hidden>
+    <button type="button" class="icon" data-play aria-label="Play">
+      <svg class="when-paused" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+      <svg class="when-playing" viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg
+      >
+    </button>
+    <input
+      type="range"
+      class="seek"
+      data-seek
+      min="0"
+      max={video.duration}
+      step="0.1"
+      value="0"
+      aria-label="Seek"
+      aria-valuetext={`0:00 of ${total}`}
+    />
+    <span class="clock"><span data-current>0:00</span> / {total}</span>
+    {
+      !video.muted && (
+        <button type="button" class="icon" data-mute aria-label="Mute" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" />
+          </svg>
+        </button>
+      )
+    }
+    <button type="button" class="icon" data-fullscreen aria-label="Full screen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"
+        ><path d="M5 5h5v2H7v3H5zm9 0h5v5h-2V7h-3zM5 14h2v3h3v2H5zm12 0h2v5h-5v-2h3z"></path></svg
+      >
+    </button>
+  </div>
   {
     video.chapters.length > 0 && (
       <ol class="chapters" aria-label={`Chapters of ${video.title}`}>
@@ -39,30 +81,194 @@ const { video, url } = Astro.props;
 </div>
 
 <script>
+  import { formatTimestamp } from '../../lib/time';
+
+  type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+
   for (const player of document.querySelectorAll<HTMLElement>('[data-video-player]')) {
-    const video = player.querySelector('video')!;
+    const video = player.querySelector<FullscreenVideo>('video')!;
+    const bar = player.querySelector<HTMLElement>('[data-bar]')!;
+    const bigPlay = player.querySelector<HTMLButtonElement>('[data-big-play]')!;
+    const playButton = player.querySelector<HTMLButtonElement>('[data-play]')!;
+    const seek = player.querySelector<HTMLInputElement>('[data-seek]')!;
+    const current = player.querySelector<HTMLElement>('[data-current]')!;
+    const muteButton = player.querySelector<HTMLButtonElement>('[data-mute]');
+    const fullscreenButton = player.querySelector<HTMLButtonElement>('[data-fullscreen]')!;
+    let total = formatTimestamp(Number(player.dataset.duration));
+
+    // Swap the native overlay controls for the bar under the video.
+    video.controls = false;
+    bar.hidden = false;
+    bigPlay.hidden = false;
+    player.classList.add('custom-controls');
+
+    const seekTo = (time: number) => {
+      // With preload="none" there is nothing to seek in yet: play() starts loading, then seek.
+      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+        video.currentTime = time;
+      } else {
+        video.addEventListener('loadedmetadata', () => (video.currentTime = time), { once: true });
+      }
+    };
+    // The element shows its own error state if the file can't load.
+    const play = () => video.play().catch(() => {});
+    const togglePlay = () => (video.paused ? play() : video.pause());
+
+    const showTime = (time: number) => {
+      current.textContent = formatTimestamp(time);
+      seek.setAttribute('aria-valuetext', `${formatTimestamp(time)} of ${total}`);
+    };
+    const syncPlaying = () => {
+      player.classList.toggle('playing', !video.paused);
+      playButton.setAttribute('aria-label', video.paused ? 'Play' : 'Pause');
+    };
+
+    playButton.addEventListener('click', togglePlay);
+    video.addEventListener('click', togglePlay);
+    bigPlay.addEventListener('click', play);
+    video.addEventListener('play', () => {
+      bigPlay.hidden = true;
+      syncPlaying();
+    });
+    video.addEventListener('pause', syncPlaying);
+
+    video.addEventListener('loadedmetadata', () => {
+      seek.max = String(video.duration);
+      total = formatTimestamp(video.duration);
+    });
+    video.addEventListener('timeupdate', () => {
+      if (document.activeElement !== seek) seek.value = String(video.currentTime);
+      showTime(video.currentTime);
+    });
+    seek.addEventListener('input', () => {
+      seekTo(Number(seek.value));
+      showTime(Number(seek.value));
+    });
+
+    muteButton?.addEventListener('click', () => {
+      video.muted = !video.muted;
+      muteButton.setAttribute('aria-pressed', String(video.muted));
+      muteButton.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
+    });
+
+    // Full screen has room for the native controls, so they come back there.
+    fullscreenButton.addEventListener('click', () => {
+      if (video.requestFullscreen) {
+        video.requestFullscreen().catch(() => {});
+      } else {
+        // iPhone Safari only supports its own full-screen player.
+        video.webkitEnterFullscreen?.();
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      video.controls = document.fullscreenElement === video;
+    });
+
     player.addEventListener('click', (event) => {
       const button = (event.target as Element).closest<HTMLButtonElement>('button[data-start]');
       if (!button) return;
-      const start = Number(button.dataset.start);
-      // With preload="none" there is nothing to seek in yet: play() starts loading, then seek.
-      if (video.readyState >= HTMLMediaElement.HAVE_METADATA) {
-        video.currentTime = start;
-      } else {
-        video.addEventListener('loadedmetadata', () => (video.currentTime = start), { once: true });
-      }
-      // The element shows its own error state if the file can't load.
-      video.play().catch(() => {});
+      seekTo(Number(button.dataset.start));
+      play();
     });
   }
 </script>
 
 <style>
+  .frame {
+    position: relative;
+  }
   .video-player video {
     display: block;
     width: 100%;
     background: var(--surface);
     box-shadow: var(--shadow);
+  }
+  .custom-controls video {
+    cursor: pointer;
+  }
+  .big-play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(20, 16, 40, 0.65);
+    color: #fff;
+    cursor: pointer;
+  }
+  .big-play[hidden] {
+    display: none;
+  }
+  .big-play svg {
+    width: 40px;
+    height: 40px;
+    fill: currentColor;
+  }
+  .big-play:hover,
+  .big-play:focus-visible {
+    background: var(--accent-text);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .bar[hidden] {
+    display: none;
+  }
+  .icon {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .icon svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+  .icon:hover,
+  .icon:focus-visible {
+    color: var(--accent-text);
+  }
+  .icon[aria-pressed='true'] {
+    color: var(--text-muted);
+  }
+  .when-playing,
+  .playing .when-paused {
+    display: none;
+  }
+  .playing .when-playing {
+    display: block;
+  }
+  .seek {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .clock {
+    flex: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
   }
   .chapters {
     list-style: none;

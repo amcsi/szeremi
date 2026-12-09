@@ -148,9 +148,4 @@ export function extraFor(projectId: string): { owned: string; years: string } {
   return extra;
 }
 
-export function formatTimestamp(sec: number): string {
-  const whole = Math.floor(sec);
-  const minutes = Math.floor(whole / 60);
-  const seconds = whole % 60;
-  return `${minutes}:${String(seconds).padStart(2, '0')}`;
-}
+export { formatTimestamp } from './time';
