@@ -21,7 +21,7 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
   it('has a plain, factual description that does not mention AI', () => {
     const desc = root.querySelector('meta[name="description"]')!.getAttribute('content')!;
     expect(desc).toMatch(/^Attila Szeremi, full-stack web developer since 2009/);
-    expect(desc).toContain('Laravel and React');
+    expect(desc).toContain('Laravel, React and TypeScript');
     expect(desc).not.toMatch(/\bAI\b/);
   });
   it('has the pitch headline as h1 and the pitch line', () => {

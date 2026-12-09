@@ -6,7 +6,7 @@ describe('pitch copy', () => {
   it('is verbatim', () => {
     expect(PITCH_HEADLINE).toBe('Full-stack web developer since 2009.');
     expect(PITCH_LINE).toBe(
-      '15+ years in PHP and JavaScript, eight of them owning long-lived production systems in Laravel and React.',
+      '15+ years in PHP and JavaScript, eight of them owning long-lived production systems in Laravel, React and TypeScript.',
     );
   });
   it('titles the homepage link preview', () => {
