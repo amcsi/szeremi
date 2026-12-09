@@ -1,12 +1,15 @@
 ---
 // Suggests the Hungarian CV to visitors whose browser prefers Hungarian. Never redirects.
 // The markup ships hidden; only the script below reveals it, so it stays hidden without JS.
+import HuFlag from './HuFlag.astro';
 ---
 
 <aside class="hu-banner" lang="hu" hidden data-hu-banner>
-  <a href="/cv/hu" hreflang="hu">Magyarul is elérhető →</a>
+  <a href="/cv/hu" hreflang="hu"><HuFlag />Magyarul is elérhető →</a>
   <button type="button" aria-label="Bezárás" title="Bezárás" data-hu-banner-dismiss>
-    <span aria-hidden="true">×</span>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+    </svg>
   </button>
 </aside>
 
@@ -49,15 +52,15 @@
   }
   button {
     flex: none;
+    display: grid;
+    place-items: center;
     width: 32px;
     height: 32px;
+    padding: 0;
     border: 0;
     border-radius: 50%;
     background: transparent;
     color: inherit;
-    font: inherit;
-    font-size: 1.4rem;
-    line-height: 1;
     cursor: pointer;
   }
   button:hover,
