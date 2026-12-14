@@ -84,6 +84,9 @@ describe('dist/cv.html', () => {
     const og = root.querySelector('meta[property="og:image"]')?.getAttribute('content') ?? '';
     expect(og.endsWith('/og/cv.png')).toBe(true);
   });
+  it('names both CV and résumé in the meta description', () => {
+    expect(root.querySelector('meta[name="description"]')!.getAttribute('content')).toMatch(/^CV \(résumé\) of Attila Szeremi/);
+  });
   it('does not render empty contact fields', () => {
     expect(html).not.toContain('tel:');
   });
