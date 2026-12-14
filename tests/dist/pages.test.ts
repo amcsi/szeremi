@@ -60,6 +60,7 @@ describe('dist/404.html', () => {
 });
 
 const PAGES = ['index.html', 'about.html', 'work/insightout.html', 'cv.html', 'cv/hu.html', '404.html'];
+const EN_PAGES = PAGES.filter((p) => p !== 'cv/hu.html');
 
 describe('header navigation', () => {
   const current = (file: string) =>
@@ -67,7 +68,7 @@ describe('header navigation', () => {
       .querySelectorAll('header nav a')
       .filter((a) => a.hasAttribute('aria-current'))
       .map((a) => [a.getAttribute('href'), a.getAttribute('aria-current')]);
-  it.each(PAGES)('%s links Work to / and then CV, without About', (file) => {
+  it.each(EN_PAGES)('%s links Work to / and then CV, without About', (file) => {
     const links = read(file)
       .querySelectorAll('header nav a')
       .map((a) => [a.text.trim(), a.getAttribute('href')]);
@@ -76,11 +77,21 @@ describe('header navigation', () => {
       ['CV', '/cv'],
     ]);
   });
+  it('is in Hungarian on the Hungarian CV, with CV pointing at /cv/hu', () => {
+    const links = read('cv/hu.html')
+      .querySelectorAll('header nav a')
+      .map((a) => [a.text.trim(), a.getAttribute('href'), a.getAttribute('hreflang')]);
+    expect(links).toEqual([
+      ['Munkáim', '/', 'en'],
+      ['Önéletrajz', '/cv/hu', undefined],
+    ]);
+    expect(read('cv/hu.html').querySelector('header nav')!.getAttribute('aria-label')).toBe('Fő menü');
+  });
   it('marks the current page and section', () => {
     expect(current('index.html')).toEqual([['/', 'page']]);
     expect(current('work/insightout.html')).toEqual([['/', 'true']]);
     expect(current('cv.html')).toEqual([['/cv', 'page']]);
-    expect(current('cv/hu.html')).toEqual([['/cv', 'true']]);
+    expect(current('cv/hu.html')).toEqual([['/cv/hu', 'page']]);
     expect(current('about.html')).toEqual([]);
     expect(current('404.html')).toEqual([]);
   });
@@ -113,12 +124,21 @@ describe('accent underlines', () => {
 });
 
 describe('footer', () => {
-  it.each(PAGES)('%s links to About and to the source', (file) => {
+  it.each(EN_PAGES)('%s links to About and to the source', (file) => {
     const hrefs = read(file)
       .querySelectorAll('footer a')
       .map((a) => [a.text.trim(), a.getAttribute('href')]);
     expect(hrefs).toContainEqual(['About', '/about']);
     expect(hrefs).toContainEqual(['This site is open source', 'https://github.com/amcsi/szeremi']);
+  });
+  it('is in Hungarian on the Hungarian CV', () => {
+    const hrefs = read('cv/hu.html')
+      .querySelectorAll('footer a')
+      .map((a) => [a.text.trim(), a.getAttribute('href')]);
+    expect(hrefs).toEqual([
+      ['Rólam', '/about'],
+      ['Az oldal nyílt forráskódú', 'https://github.com/amcsi/szeremi'],
+    ]);
   });
 });
 

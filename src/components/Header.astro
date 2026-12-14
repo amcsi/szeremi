@@ -4,12 +4,15 @@ import { SITE_NAME } from '../lib/site';
 interface Props {
   path: string;
   siteName?: string;
+  lang?: 'en' | 'hu';
 }
-const { path, siteName = SITE_NAME } = Astro.props;
-// The work hub is the homepage, but its project pages live under /work/.
+const { path, siteName = SITE_NAME, lang = 'en' } = Astro.props;
+const hu = lang === 'hu';
+// The work hub is the homepage, but its project pages live under /work/. Only the CV has a
+// Hungarian version, so on Hungarian pages the work link is marked as leading to English.
 const links = [
-  { href: '/', section: '/work', label: 'Work' },
-  { href: '/cv', section: '/cv', label: 'CV' },
+  { href: '/', section: '/work', label: hu ? 'Munkáim' : 'Work', hreflang: hu ? 'en' : undefined },
+  { href: hu ? '/cv/hu' : '/cv', section: '/cv', label: hu ? 'Önéletrajz' : 'CV', hreflang: undefined },
 ];
 // "page" on the linked page itself, "true" on pages inside its section (/work/<id>, /cv/hu).
 const current = ({ href, section }: (typeof links)[number]) =>
@@ -19,10 +22,15 @@ const current = ({ href, section }: (typeof links)[number]) =>
 <header class="site-header">
   <div class="container bar">
     <a class="brand" href="/">{siteName}</a>
-    <nav aria-label="Main">
+    <nav aria-label={hu ? 'Fő menü' : 'Main'}>
       {
         links.map((l) => (
-          <a href={l.href} aria-current={current(l)} class:list={[{ 'accent-underline': current(l) }]}>
+          <a
+            href={l.href}
+            hreflang={l.hreflang}
+            aria-current={current(l)}
+            class:list={[{ 'accent-underline': current(l) }]}
+          >
             {l.label}
           </a>
         ))

@@ -1,7 +1,14 @@
+---
+interface Props {
+  lang?: 'en' | 'hu';
+}
+const hu = Astro.props.lang === 'hu';
+---
+
 <footer class="site-footer">
   <div class="container links">
-    <a href="/about">About</a>
-    <a href="https://github.com/amcsi/szeremi">This site is open source</a>
+    <a href="/about" hreflang={hu ? 'en' : undefined}>{hu ? 'Rólam' : 'About'}</a>
+    <a href="https://github.com/amcsi/szeremi">{hu ? 'Az oldal nyílt forráskódú' : 'This site is open source'}</a>
   </div>
 </footer>
 
