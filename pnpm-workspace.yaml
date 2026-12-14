@@ -1,2 +1,7 @@
 allowBuilds:
   '@parcel/watcher': true
+
+# svgo 4.1 (via Astro) still pins css-what 7, which has three moderate advisories fixed in 8.1.
+# Drop this once svgo depends on css-what >=8.1.0.
+overrides:
+  css-what: ^8.1.0
