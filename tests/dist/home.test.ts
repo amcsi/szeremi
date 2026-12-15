@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse, type HTMLElement } from 'node-html-parser';
 import { describe, expect, it } from 'vitest';
@@ -138,6 +138,15 @@ describe('dist/index.html (the work hub) without MEDIA_BASE_URL', () => {
     expect(main.querySelector('#contact-heading')).toBeTruthy();
     const full = section('Experience').querySelectorAll('a').find((a) => a.getAttribute('href') === '/cv');
     expect(full?.text.trim()).toBe('Full CV →');
+  });
+  it('switches the Toptal badge to its dark variant in dark mode', () => {
+    const css = readdirSync(join(process.cwd(), 'dist/_astro'))
+      .filter((f) => f.endsWith('.css'))
+      .map((f) => readFileSync(join(process.cwd(), 'dist/_astro', f), 'utf8'))
+      .join('');
+    const dark = css.split('@media (prefers-color-scheme:dark)').slice(1).join('');
+    expect(dark).toMatch(/\.a\[data-astro-cid-[\w-]+\]\{color:#fff;[^}]*background:linear-gradient\(153deg,#0667ff 18%/);
+    expect(dark).toMatch(/\.logo-word\[data-astro-cid-[\w-]+\]\{fill:#fff\}/);
   });
   it('shows the Toptal badge once, in the hero', () => {
     expect(main.querySelectorAll('.toptal')).toHaveLength(1);
